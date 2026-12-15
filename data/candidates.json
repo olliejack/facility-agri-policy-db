@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15 12:37",
+  "generatedAt": "2026-12-15 04:38",
   "configVersion": "1.0",
   "provinces": [
     "全国",
@@ -26,56 +26,61 @@
   ],
   "summary": {
     "sourcesTotal": 11,
-    "sourcesOk": 9,
-    "sourcesFailed": 2,
-    "itemsTotal": 2,
-    "inLibrary": 1,
-    "newItems": 1
+    "sourcesOk": 3,
+    "sourcesFailed": 8,
+    "itemsTotal": 0,
+    "inLibrary": 0,
+    "newItems": 0
   },
   "failedSources": [
+    {
+      "id": "mnr",
+      "name": "自然资源部 · 通知公告",
+      "url": "https://www.mnr.gov.cn/gk/tzgg/",
+      "error": "HTTP 0 · curl: (6) Could not resolve host: www.mnr.gov.cn"
+    },
+    {
+      "id": "sd-yjzj",
+      "name": "山东省自然资源厅 · 意见征集",
+      "url": "http://dnr.shandong.gov.cn/online_30077/yjzj/",
+      "error": "HTTP 0 · curl: (28) Connection timed out after 20001 milliseconds"
+    },
+    {
+      "id": "sd-home",
+      "name": "山东省自然资源厅 · 首页",
+      "url": "http://dnr.shandong.gov.cn/",
+      "error": "HTTP 0 · curl: (28) Connection timed out after 20002 milliseconds"
+    },
+    {
+      "id": "js-home",
+      "name": "江苏省自然资源厅 · 首页",
+      "url": "https://zrzy.jiangsu.gov.cn/",
+      "error": "HTTP 0 · curl: (28) Connection timed out after 20002 milliseconds"
+    },
+    {
+      "id": "sc-home",
+      "name": "四川省自然资源厅 · 首页",
+      "url": "https://dnr.sc.gov.cn/",
+      "error": "HTTP 0 · curl: (28) Connection timed out after 20001 milliseconds"
+    },
+    {
+      "id": "zj-nynct",
+      "name": "浙江省农业农村厅 · 首页",
+      "url": "https://nynct.zj.gov.cn/",
+      "error": "HTTP 0 · curl: (28) Connection timed out after 20002 milliseconds"
+    },
     {
       "id": "ah-home",
       "name": "安徽省自然资源厅 · 首页",
       "url": "https://zrzyhghj.ah.gov.cn/",
-      "error": "HTTP 0 · curl: (7) CONNECT tunnel failed, response 502"
+      "error": "HTTP 0 · curl: (6) Could not resolve host: zrzyhghj.ah.gov.cn"
     },
     {
       "id": "nmg-home",
       "name": "内蒙古自治区自然资源厅 · 首页",
       "url": "https://zrzyhghj.nmg.gov.cn/",
-      "error": "HTTP 0 · curl: (7) CONNECT tunnel failed, response 502"
+      "error": "HTTP 0 · curl: (6) Could not resolve host: zrzyhghj.nmg.gov.cn"
     }
   ],
-  "items": [
-    {
-      "id": "cd3ba6e2b27c",
-      "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
-      "url": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
-      "sourceId": "sd-yjzj",
-      "sourceName": "山东省自然资源厅 · 意见征集",
-      "province": "山东省",
-      "level": "province",
-      "publishedDate": "2026-11-30",
-      "keywords": [
-        "设施农用地"
-      ],
-      "firstSeenAt": "2026-12-15 04:35",
-      "inLibrary": false
-    },
-    {
-      "id": "4e773f5723f5",
-      "title": "山东省自然资源厅关于公开征求《山东省设施农用地管理办法（征求意见稿）》意见的公告",
-      "url": "http://dnr.shandong.gov.cn/online_30077/yjzj/202610/t20261012_5010127.html",
-      "sourceId": "sd-yjzj",
-      "sourceName": "山东省自然资源厅 · 意见征集",
-      "province": "山东省",
-      "level": "province",
-      "publishedDate": "2026-10-12",
-      "keywords": [
-        "设施农用地"
-      ],
-      "firstSeenAt": "2026-12-15 04:35",
-      "inLibrary": true
-    }
-  ]
+  "items": []
 }
