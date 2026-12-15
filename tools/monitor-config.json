@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "updatedAt": "2026-12-15",
-  "description": "政策候选监测配置。provinces 为当前监测范围，sources 为每个范围的栏目入口；新增省份时在两处追加即可。首页地区筛选按 policies.json 自动聚合，录入新省份政策后筛选会自动出现该省。",
+  "description": "V2.2：政策候选监测配置。覆盖自然资源与农业农村两条线：国家部委 + 上海/山东/安徽/浙江/江苏/四川/内蒙古。provinces 为当前监测范围，sources 为每个范围的栏目入口；新增省份时在两处追加即可。首页地区筛选按 policies.json 自动聚合。",
   "provinces": [
     "全国",
     "上海市",
@@ -101,14 +101,6 @@
       "url": "https://www.pudong.gov.cn/zwgk/14518.gkml_zhzw_zcwj_qtzcxwj/"
     },
     {
-      "id": "zj-nynct",
-      "name": "浙江省农业农村厅 · 首页",
-      "province": "浙江省",
-      "level": "province",
-      "url": "https://nynct.zj.gov.cn/",
-      "maxItems": 12
-    },
-    {
       "id": "ah-home",
       "name": "安徽省自然资源厅 · 首页",
       "province": "安徽省",
@@ -122,6 +114,54 @@
       "province": "内蒙古自治区",
       "level": "province",
       "url": "https://zrzyhghj.nmg.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "sh-nyncw-dczj",
+      "name": "上海市农业农村委员会 · 调查征集",
+      "province": "上海市",
+      "level": "province",
+      "url": "https://nyncw.sh.gov.cn/dczj/",
+      "maxItems": 12
+    },
+    {
+      "id": "sh-nyncw-home",
+      "name": "上海市农业农村委员会 · 首页",
+      "province": "上海市",
+      "level": "province",
+      "url": "https://nyncw.sh.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "zj-nynct",
+      "name": "浙江省农业农村厅 · 首页",
+      "province": "浙江省",
+      "level": "province",
+      "url": "https://nynct.zj.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "js-nynct",
+      "name": "江苏省农业农村厅 · 首页",
+      "province": "江苏省",
+      "level": "province",
+      "url": "https://nynct.jiangsu.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "sc-nynct",
+      "name": "四川省农业农村厅 · 首页",
+      "province": "四川省",
+      "level": "province",
+      "url": "https://nynct.sc.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "nmg-nmt",
+      "name": "内蒙古自治区农牧厅 · 首页",
+      "province": "内蒙古自治区",
+      "level": "province",
+      "url": "https://nmt.nmg.gov.cn/",
       "maxItems": 12
     }
   ]
