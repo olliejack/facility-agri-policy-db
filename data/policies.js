@@ -5,10 +5,10 @@
 window.POLICIES = {
   "meta": {
     "dataset": "中国设施农业政策数据库（真实政策数据集）",
-    "version": "2.2.0",
+    "version": "3.0.0",
     "schemaVersion": "1.2",
     "updatedAt": "2026-12-15",
-    "recordCount": 13,
+    "recordCount": 46,
     "isDemo": false,
     "disclaimer": "本站仅收录现行有效及征求意见阶段的设施农业政策，全部来自各级政府部门官方原文并逐条核验；已失效政策不收录，归档仅供追溯。正式引用请以发文机关官网原文为准；本站不构成法律或行政审批依据。"
   },
@@ -778,6 +778,1672 @@ window.POLICIES = {
       ],
       "sourceType": "official_original",
       "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "henan-2025-01",
+      "title": "河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行）",
+      "agency": "河南省自然资源厅、河南省农业农村厅、河南省林业局",
+      "docNumber": "豫自然资规〔2025〕12号",
+      "publishDate": "2025-11-06",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "河南省",
+      "city": "",
+      "regionLabel": "河南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "河南省现行设施种植业用地保障文件（页面标注时效状态：现行有效）。明确设施种植业用地属于农用地管理范畴，区分生产设施、附属设施、配套设施；未破坏耕作层的日光温室/连栋温室等按耕地地类管理无需办理手续，破坏耕作层的按设施农用地办理；附属与配套设施用地规模控制在项目用地 10% 以内、最多不超过 30 亩。",
+      "keyPoints": [
+        {
+          "label": "用地性质与范围",
+          "content": "设施种植业用地属于农用地管理范畴，包括直接用于作物种植、育种育苗（含播种室、催芽室、嫁接愈合室、组培室、养菌室等）的生产设施用地，以及场内道路、看护房、农资农机具存放、监测检测、集成式水肥一体化首部、环控系统、配电室、堆肥场等附属设施用地，和与作物生产直接相关、必须配建的烘干晾晒、分拣包装、仓储保鲜等配套设施用地。"
+        },
+        {
+          "label": "地类认定",
+          "content": "未破坏耕作层在耕地上进行作物种植的各类生产设施用地（日光温室、连栋温室、连栋大棚、大跨度外保温大棚、大中小拱棚等）按耕地地类管理；破坏耕作层的生产设施用地以及附属、配套设施用地按设施农用地地类管理。耳房、独立看护房（单层、面积小于22.5平方米）等可合并至周边地块，不单独提取变更图斑。"
+        },
+        {
+          "label": "非农用地界限",
+          "content": "农业园区中涉及餐饮、住宿、会议、独立办公用房、大型停车场、工厂化农产品加工、科研、展销等用地，按照建设用地地类管理。"
+        },
+        {
+          "label": "分类保障",
+          "content": "未破坏耕作层、种植蔬菜/食用菌/草本瓜果及可按耕地认定的中药材和浅根系作物的，可使用耕地视为普通农业种植行为，无需办理设施农业用地手续；破坏耕作层的不得占用永久基本农田，使用一般耕地应落实占补平衡并办理手续；使用合法存量设施农业用地的不再重新办理，用途或期限变化时变更备案信息。"
+        },
+        {
+          "label": "未破坏耕作层判定",
+          "content": "棚室内耕作层未强夯压实、地表未硬化、无需工程措施即可恢复种植条件的可视为未破坏耕作层，包括宽度低于2米的道路、透水砖/砂砾/植草砖/木制平台等可渗透可拆卸材料铺装、棚室基础必要点线状局部硬化。"
+        },
+        {
+          "label": "用地规模",
+          "content": "设施种植业的附属、配套设施用地规模原则上控制在项目用地规模的10%以内，最多不超过30亩。"
+        },
+        {
+          "label": "备案流程",
+          "content": "乡镇政府协助选址并提请县级自然资源、农业农村主管部门联合现场勘查（涉及林地请林业部门参加）；备案材料初审后汇交县级部门，自然资源部门审核用地范围及用地/复垦协议，农业农村部门审核建设必要性与方案，林业部门审核占用林地情况；县级自然资源部门备案并及时上图入库。"
+        },
+        {
+          "label": "执法监管",
+          "content": "对符合设施农用地特征但未办手续、或已办手续但部分改变用途且情节轻微的，优先说服教育、劝导警示等非强制措施；未办合法手续且严重破坏耕作层搞非农建设的依法查处；以设施种植业为名搞大棚房的由农业农村部门牵头查处。"
+        }
+      ],
+      "tags": [
+        "设施种植业",
+        "河南",
+        "设施农用地",
+        "占补平衡",
+        "备案管理",
+        "30亩"
+      ],
+      "sourceUrl": "https://dnr.henan.gov.cn/2025/11-13/3245100.html",
+      "attachments": [
+        {
+          "name": "政策解读（河南省自然资源厅）",
+          "url": "https://dnr.henan.gov.cn/2025/11-13/3245103.html"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "cn-2026-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "jiangxi-2024-01",
+      "title": "江西省自然资源厅 江西省农业农村厅关于印发《江西省设施农业用地管理办法》的通知",
+      "agency": "江西省自然资源厅、江西省农业农村厅",
+      "docNumber": "赣自然资规〔2024〕1号",
+      "publishDate": "2024-02-01",
+      "effectiveDate": "2024-02-01",
+      "expiryDate": "2029-01-31",
+      "level": "province",
+      "province": "江西省",
+      "city": "",
+      "regionLabel": "江西省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "江西省现行设施农业用地管理办法，2024年2月1日印发施行，有效期5年。办法分总则、用地范围、选址与规模、备案与监管等章节，明确设施农业用地包括生产设施、辅助设施及配套设施用地，规定各级部门职责与备案程序。",
+      "keyPoints": [
+        {
+          "label": "制定依据与效力",
+          "content": "为落实最严格的耕地保护制度、规范设施农业用地管理、助推乡村振兴战略实施，依据自然资源部 农业农村部关于设施农业用地管理有关问题的通知等制定，自印发之日起施行，有效期5年。"
+        },
+        {
+          "label": "用地定义",
+          "content": "设施农业用地是指农业生产中直接用于作物种植和畜禽水产养殖的设施用地，按功能分为生产设施用地、辅助设施用地及配套设施用地。"
+        },
+        {
+          "label": "耕地保护",
+          "content": "坚持严格保护耕地、节约集约用地原则，设施农业用地应尽量利用未利用地、低效闲置建设用地和空闲土地，鼓励使用一般耕地，严格控制占用永久基本农田。"
+        },
+        {
+          "label": "备案管理",
+          "content": "设施农业用地由乡镇人民政府受理备案申请，县级自然资源主管部门会同农业农村主管部门审核，符合条件的上图入库纳入监管；改变用途或不再使用的应按程序办理变更或复垦。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "江西",
+        "管理办法",
+        "备案管理",
+        "耕地保护"
+      ],
+      "sourceUrl": "https://www.jiangxi.gov.cn/jxsrmzf/2024nd7qzd1245q/pc/content/content_1873552835619958784.html",
+      "attachments": [
+        {
+          "name": "一图读懂《江西省设施农业用地管理办法》",
+          "url": "https://bnr.jiangxi.gov.cn/jxszrzyt/jdcl109/pc/content/content_1894288791335829514.html"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "cn-2026-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "yunnan-2025-01",
+      "title": "云南省自然资源厅 云南省农业农村厅 云南省林业和草原局关于加强和优化设施农业用地管理的通知",
+      "agency": "云南省自然资源厅、云南省农业农村厅、云南省林业和草原局",
+      "docNumber": "云自然资〔2025〕172号",
+      "publishDate": "2025-10-16",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "云南省",
+      "city": "",
+      "regionLabel": "云南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "云南省现行设施农业用地管理文件，支撑高原特色农业发展。明确设施农业用地范围与不纳入情形，规范选址与占用耕地林地草原湿地，规定辅助设施用地控制在生产用地总规模15%以内、最多不超过30亩，建立乡镇备案与县级审核流程。",
+      "keyPoints": [
+        {
+          "label": "用地范围",
+          "content": "设施农业用地指农业生产中直接用于作物种植和畜禽水产、桑蚕养殖的用地，按功能划分为生产设施用地以及与农业生产直接关联的附属、配套等辅助设施用地。"
+        },
+        {
+          "label": "简易看护房",
+          "content": "不超过15平方米的农业生产简易看护类管理房可不办理设施农业用地备案，由各地通过动态巡查等方式监管。"
+        },
+        {
+          "label": "选址与占用",
+          "content": "引导项目合理选址，规范设施农业占用耕地、林地、草原、湿地，鼓励利用未利用地和存量建设用地，严格保护永久基本农田。"
+        },
+        {
+          "label": "项目规模",
+          "content": "辅助设施用地控制在生产用地（包括粮食生产、设施农业、林果业等各类农业生产用地）总规模的15%以内，最多不超过30亩。"
+        },
+        {
+          "label": "备案流程",
+          "content": "设施农业用地备案包括提出申请、乡镇备案、县级审核三个环节，县级审核通过后上图入库。"
+        },
+        {
+          "label": "使用管理",
+          "content": "强化设施农业用地管理，严禁用于二、三产业，严禁为违法占地行为违规办理设施农业用地备案；加强信息公开与监督巡查。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "云南",
+        "高原特色农业",
+        "辅助设施",
+        "30亩"
+      ],
+      "sourceUrl": "https://www.dhlh.gov.cn/myx/Web/_F0_0_6D4IW6KZ16CA149E12464D71BE.htm",
+      "attachments": [
+        {
+          "name": "征求意见稿全文（云南省自然资源厅）",
+          "url": "https://www.dhlh.gov.cn/myx/Attach/2510/28D04AK2U12510211531400F35E20E.docx"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "partial",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "cn-2026-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "guangdong-2020-01",
+      "title": "广东省自然资源厅 广东省农业农村厅关于加强和改进设施农业用地管理的通知",
+      "agency": "广东省自然资源厅、广东省农业农村厅",
+      "docNumber": "粤自然资规字〔2020〕7号",
+      "publishDate": "2020-10-22",
+      "effectiveDate": "2020-10-22",
+      "expiryDate": "2025-10-21",
+      "level": "province",
+      "province": "广东省",
+      "city": "",
+      "regionLabel": "广东省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "广东省原设施农业用地管理文件，自印发之日起施行、有效期5年，2025年10月届满。广东省政府2025-11-26网上咨询答复确认粤自然资规字〔2020〕7号已到期，同时明确「在新的政策文件出台之前，仍执行现行设施农业用地管理政策」。有效期已届满，标注为已失效，实际管理中仍参照执行直至新政策出台。",
+      "keyPoints": [
+        {
+          "label": "用地范围",
+          "content": "设施农业用地包括作物种植设施用地和畜禽水产养殖设施用地，分为生产设施用地和与生产直接关联的辅助设施用地；不包括屠宰和肉类加工等农村二三产业用地。"
+        },
+        {
+          "label": "种植辅助设施规模",
+          "content": "作物种植辅助设施用地规模原则上控制在项目用地规模的10%以内，最多不超过20亩；规模化粮食作物种植面积在500亩以上的，最多不超过30亩。"
+        },
+        {
+          "label": "养殖辅助设施规模",
+          "content": "畜禽水产养殖辅助设施用地规模原则上控制在项目用地规模的15%以内，最多不超过30亩；生猪和奶牛养殖辅助设施用地面积不受30亩限制。"
+        },
+        {
+          "label": "备案程序",
+          "content": "签订用地协议后10个工作日内到乡镇政府申请备案，乡镇政府10个工作日内予以备案，每月5日前汇交县级自然资源部门；县级部门10个工作日内上图入库，未按要求上图入库的管理中不予认可。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "种植设施不破坏耕地耕作层的可使用永久基本农田不需补划；养殖设施和破坏耕作层的种植设施确实无法避让的，允许使用少量永久基本农田，控制在项目用地规模15%以内、最多不超过30亩，并须落实补划。"
+        },
+        {
+          "label": "有效期",
+          "content": "本通知自印发之日起施行，有效期5年（2020-10-22 至 2025-10-21）；新政策未出台前不作为现行审批依据。"
+        },
+        {
+          "label": "到期后执行口径",
+          "content": "广东省政府2025-11-26网上咨询答复：两份文件（自然资规〔2019〕4号、粤自然资规字〔2020〕7号）都已到期，省内外开展调研并加快制定新政策；在新的政策文件出台之前，仍执行现行设施农业用地管理政策。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "广东",
+        "已失效",
+        "辅助设施",
+        "备案管理"
+      ],
+      "sourceUrl": "http://www.gd.gov.cn/zwgk/gongbao/2020/30/content/post_3366968.html",
+      "attachments": [
+        {
+          "name": "广东省设施农业用地协议（参考格式）",
+          "url": "http://www.gd.gov.cn/attachment/0/434/434575/3366968.doc"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [
+        {
+          "date": "2025-10-21",
+          "summary": "有效期5年届满；广东省政府2025-11-26答复确认已到期，新政策出台前仍执行现行管理政策",
+          "docNumber": "粤自然资规字〔2020〕7号",
+          "relatedId": null
+        }
+      ],
+      "isDemo": false
+    },
+    {
+      "id": "tianjin-2025-01",
+      "title": "市规划资源局 市农业农村委关于继续执行进一步规范设施农业用地管理的通知",
+      "agency": "天津市规划和自然资源局、天津市农业农村委员会",
+      "docNumber": "无文号（2025年9月9日继续执行通知）",
+      "publishDate": "2025-09-09",
+      "effectiveDate": "2025-09-09",
+      "expiryDate": "",
+      "level": "province",
+      "province": "天津市",
+      "city": "",
+      "regionLabel": "天津市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "天津市规划和自然资源局、农业农村委 2025-09-09 发布的继续执行通知（官网标注有效性：有效）。明确在国家和我市新政策出台前，津规资发〔2020〕2号《关于进一步规范设施农业用地管理的通知》继续执行。",
+      "keyPoints": [
+        {
+          "label": "继续执行依据",
+          "content": "目前自然资源部会同有关部门正在修订设施农业用地管理政策文件；在国家和我市新政策出台前，《市规划资源局 市农业农村委关于进一步规范设施农业用地管理的通知》（津规资发〔2020〕2号）继续执行。"
+        },
+        {
+          "label": "有效性",
+          "content": "天津市规划和自然资源局官网标注该通知有效性为「有效」，成文日期与发文日期均为2025年9月9日。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "天津",
+        "继续执行",
+        "备案管理"
+      ],
+      "sourceUrl": "https://ghhzrzy.tj.gov.cn/zwgk_143/zcwj/jjzcwj/202611/t20261125_7663548.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "beijing-2021-01",
+      "title": "北京市规划和自然资源委员会 北京市农业农村局 北京市园林绿化局关于加强和规范设施农业用地管理的通知",
+      "agency": "北京市规划和自然资源委员会、北京市农业农村局、北京市园林绿化局",
+      "docNumber": "京规自发〔2021〕62号",
+      "publishDate": "2021-02-18",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "北京市",
+      "city": "",
+      "regionLabel": "北京市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "北京市设施农业用地管理基础文件（京规自发〔2021〕62号），2021-02-18发布，原文有效期5年（至2026-02-18）。建立设施农业用地分类、备案与监管制度：耳房单层≤22.5㎡；作物种植辅助设施≤4%且≤10亩（30亩以上果品≤2%且≤10亩）、畜禽辅助设施≤8%且≤12亩、水产≤3%且≤4亩；内部道路≤3%、宽≤6米；管理用房≤辅助设施20%；构筑物≤2层、檐高≤7米。配套发布设施农业用地分类、备案表、复垦承诺书、备案告知单等附件。",
+      "keyPoints": [
+        {
+          "label": "用地分类与耳房",
+          "content": "设施农业用地＝生产设施＋辅助设施；耳房单层≤22.5㎡。"
+        },
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤项目用地4%且≤10亩；30亩以上果品种植≤2%且≤10亩。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽辅助设施≤8%且≤12亩；水产辅助设施≤3%且≤4亩。"
+        },
+        {
+          "label": "道路与管理用房",
+          "content": "内部道路≤3%、宽度≤6米；管理用房≤辅助设施面积的20%；构筑物不超过2层、檐高≤7米。"
+        },
+        {
+          "label": "备案程序",
+          "content": "申请→初审（公示≥5日）→部门联审→5日内备案→10日内上图入库；列5种撤销备案情形。京国土耕〔2015〕72号同时废止。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "北京",
+        "备案管理",
+        "分类管理"
+      ],
+      "sourceUrl": "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/qtwj/202409/t20240911_3864730.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "beijing-2021-02",
+      "title": "北京市规划自然资源委 北京市农业农村局关于加强耕地和永久基本农田保护促进种植类设施农业高质量发展的指导意见",
+      "agency": "北京市规划和自然资源委员会、北京市农业农村局",
+      "docNumber": "京规自函〔2023〕2289号",
+      "publishDate": "2023-11-01",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "北京市",
+      "city": "",
+      "regionLabel": "北京市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "北京市现行种植类设施农业指导意见：永久基本农田内严禁新建连栋温室、新增日光/柔性温室及辅助设施，仅允许表土塑料大棚及既有设施翻改建（耳房≤22.5㎡）；储备区可新建翻扩建；备案程序与京规自发〔2021〕62号不一致的以本意见为准。",
+      "keyPoints": [
+        {
+          "label": "永久基本农田管控",
+          "content": "永久基本农田内严禁新建连栋温室、新增日光温室、柔性温室及辅助设施，仅允许表土塑料大棚及既有设施翻改建（耳房≤22.5㎡）。"
+        },
+        {
+          "label": "储备区支持",
+          "content": "永久基本农田储备区内可按规定新建、翻建、扩建设施农业。"
+        },
+        {
+          "label": "备案衔接",
+          "content": "备案程序与京规自发〔2021〕62号不一致的，以本指导意见为准。"
+        }
+      ],
+      "tags": [
+        "设施农业",
+        "北京",
+        "永久基本农田",
+        "种植类"
+      ],
+      "sourceUrl": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202404/t20240403_3609277.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "beijing-2021-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "tianjin-2020-01",
+      "title": "市规划资源局 市农业农村委关于进一步规范设施农业用地管理的通知",
+      "agency": "天津市规划和自然资源局、天津市农业农村委员会",
+      "docNumber": "津规资发〔2020〕2号",
+      "publishDate": "2020-06-29",
+      "effectiveDate": "2020-07-01",
+      "expiryDate": "",
+      "level": "province",
+      "province": "天津市",
+      "city": "",
+      "regionLabel": "天津市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "天津市设施农业用地管理基础文件，2020-07-01 施行，原文有效期5年（至2025-06-30），但2025-09-09市规划资源局、农业农村委发布继续执行通知，在国家和我市新政策出台前继续执行。分生产设施与辅助设施，明确作物种植、畜禽、水产辅助设施比例与面积上限。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施用地≤项目用地规模的10%、≤15亩（地面沉降区≤12%）；50亩以上粮食生产辅助设施≤0.5%、≤15亩；看护房单层≤22.5㎡，单栋棚≥0.5亩方可配。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽辅助设施用地≤10%、≤15亩（生猪、奶牛不受15亩限制）；水产辅助设施≤7%、≤10亩。传统生产方式除看护房外无辅助设施的不属设施农用地。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10日→签订协议→乡镇10个工作日内备案→备案后10个工作日内汇交县级部门。津国土房发〔2017〕7号已废止。"
+        },
+        {
+          "label": "继续执行",
+          "content": "2025-09-09通知明确：因国家层面政策正在修订，在国家和我市新政策出台前本通知继续执行。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "天津",
+        "继续执行",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://ghhzrzy.tj.gov.cn/ztzl_143/gzjwqhg0812/gdbh/202012/t20201206_4590641.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "tianjin-2025-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "hebei-2020-02",
+      "title": "河北省自然资源厅 河北省农业农村厅关于进一步改进和完善设施农业用地管理的实施意见",
+      "agency": "河北省自然资源厅、河北省农业农村厅",
+      "docNumber": "冀自然资规〔2020〕3号",
+      "publishDate": "2020-04-14",
+      "effectiveDate": "2020-04-14",
+      "expiryDate": "",
+      "level": "province",
+      "province": "河北省",
+      "city": "",
+      "regionLabel": "河北省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "河北省官方政策库标注「现行有效」。分生产设施与辅助设施，作物种植辅助设施≤10%、≤15亩；1000亩内粮食生产≤0.5%、≤5亩；畜禽辅助设施≤10%、≤15亩（生猪、奶牛不限15亩）；水产≤7%、≤10亩。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植（含工厂化栽培）和食用菌生产辅助设施用地≤项目用地规模10%、≤15亩；1000亩以内粮食生产≤0.5%、≤5亩，超1000亩每增加1000亩增加5亩、最多≤15亩；看护房单层22.5㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽辅助设施≤10%、≤15亩（生猪、奶牛不限15亩）；水产辅助设施≤7%、≤10亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "规模化生猪、奶牛设施占用永久基本农田≤15%、≤30亩；其他畜禽≤10%、≤20亩；水产设施禁止占用永久基本农田。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→签协议后15个工作日内向乡镇备案→乡镇备案后10个工作日内汇交县级部门。冀国土资规〔2017〕1号废止。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "河北",
+        "辅助设施",
+        "15亩"
+      ],
+      "sourceUrl": "https://zrzy.hebei.gov.cn/heb/gongk/gkml/zcwj/zcfgk/zck/101597139577814.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "shanxi-2020-02",
+      "title": "山西省自然资源厅 山西省农业农村厅关于加强设施农业用地管理的通知",
+      "agency": "山西省自然资源厅、山西省农业农村厅",
+      "docNumber": "晋自然资发〔2020〕42号",
+      "publishDate": "2020-09-18",
+      "effectiveDate": "2020-10-01",
+      "expiryDate": "",
+      "level": "province",
+      "province": "山西省",
+      "city": "",
+      "regionLabel": "山西省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "山西省设施农业用地管理文件，2020-10-01 施行。有效期虽至2024-12-17届满，但省自然资源厅2025-08-01公开答复明确「仍参照执行，待国家新政出台后制定省级配套」，故按现行参照执行收录。作物种植辅助设施≤生产设施面积5%、≤10亩；畜禽水产≤10%、≤15亩。",
+      "keyPoints": [
+        {
+          "label": "用地规模",
+          "content": "作物种植辅助设施用地≤生产设施用地面积5%、≤10亩，看护房单层22.5㎡；畜禽水产辅助设施≤生产设施面积10%、≤15亩（生猪不限15亩）。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "规模化生猪设施占用永久基本农田≤15%、≤30亩；其他畜禽≤10%、≤20亩；水产设施禁止占用永久基本农田。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→签协议后10个工作日内向乡镇备案→乡镇备案后15个工作日内汇交县级部门。"
+        },
+        {
+          "label": "参照执行",
+          "content": "省自然资源厅2025-08-01答复：仍参照执行，待国家新政出台后制定省级配套文件。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "山西",
+        "辅助设施",
+        "参照执行"
+      ],
+      "sourceUrl": "http://www.qixian.gov.cn/zwgk/bmxxgkml/49nw/fdzdgknrnw/zcwjnw/zcwj49nw/content_71442",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "partial",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "liaoning-2020-01",
+      "title": "辽宁省自然资源厅 辽宁省农业农村厅 辽宁省林业和草原局关于加强和改进设施农业用地管理有关问题的通知",
+      "agency": "辽宁省自然资源厅、辽宁省农业农村厅、辽宁省林业和草原局",
+      "docNumber": "辽自然资规〔2020〕1号",
+      "publishDate": "2020-03-20",
+      "effectiveDate": "2020-03-20",
+      "expiryDate": "2025-03-19",
+      "level": "province",
+      "province": "辽宁省",
+      "city": "",
+      "regionLabel": "辽宁省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "辽宁省原设施农业用地管理文件，印发之日施行、有效期5年（至2025-03-19届满）。分生产设施与辅助设施，作物种植辅助设施≤10%、≤30亩（食用菌≤20%、≤40亩）；畜禽辅助设施≤30%；水产≤10%、≤15亩。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤项目用地10%、≤30亩；食用菌≤20%、≤40亩；看护房单层30㎡（棚>2亩40㎡，多栋共用≤80㎡）。"
+        },
+        {
+          "label": "规模化粮食",
+          "content": "规模化粮食按种植面积分档：1000亩以内≤3%且≤10亩；10000亩以上≤30亩。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽辅助设施用地≤30%；水产辅助设施≤10%、≤15亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "占用永久基本农田：100亩以内≤10亩；100亩以上≤25%、≤50亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "签订协议→乡镇备案（备案前征求县级意见）→备案后每季度报县级→县级上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "辽宁",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://www.ln.gov.cn/web/zwgkx/lnsrmzfgb/2020n/zk/zk4/bmwj/42C4F112C31A44ACB53BF63203157CCE/index.shtml",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "jilin-2020-01",
+      "title": "吉林省自然资源厅 吉林省农业农村厅 吉林省畜牧业管理局关于规范设施农业用地管理的通知",
+      "agency": "吉林省自然资源厅、吉林省农业农村厅、吉林省畜牧业管理局",
+      "docNumber": "吉自然资规发〔2020〕1号",
+      "publishDate": "2020-05-29",
+      "effectiveDate": "2020-05-29",
+      "expiryDate": "2025-05-28",
+      "level": "province",
+      "province": "吉林省",
+      "city": "",
+      "regionLabel": "吉林省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "吉林省原设施农业用地管理文件，印发之日施行、有效期5年（至2025-05-28届满）。分生产设施、附属设施、配套设施三类，细化规模化粮食配套用地分档标准与畜禽附属设施比例。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "三类设施",
+          "content": "设施农业用地分生产设施、附属设施、配套设施三类。规模化粮食配套：总用地<100亩≤1亩、100–1000亩≤3亩、1000–3000亩≤5亩、>3000亩≤10亩。"
+        },
+        {
+          "label": "附属设施规模",
+          "content": "规模化作物栽培/食用菌附属设施≤5%、≤10亩；畜禽附属设施≤18%（牛羊≤34%）、≤15亩（生猪及规模化肉牛/奶牛/羊/鹿/鸡/鸭鹅不限15亩）；水产≤7%、≤10亩。"
+        },
+        {
+          "label": "看护房",
+          "content": "看护房≤2亩棚30㎡、>2亩棚40㎡、君子兰60㎡。"
+        },
+        {
+          "label": "永久基本农田与备案",
+          "content": "养殖占用永久基本农田≤20%、≤20亩；乡镇备案、季度汇交县级；备案1年未开工的耕地应交原集体/个人耕种。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "吉林",
+        "已失效",
+        "附属设施"
+      ],
+      "sourceUrl": "https://zrzy.jl.gov.cn/zwgk/fgwj/gfxwj/tgfxwj/202006/t20200605_7254993.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "heilongjiang-2020-01",
+      "title": "黑龙江省自然资源厅 黑龙江省农业农村厅关于规范设施农业用地管理促进现代农业健康发展的通知",
+      "agency": "黑龙江省自然资源厅、黑龙江省农业农村厅",
+      "docNumber": "黑自然资规〔2020〕1号",
+      "publishDate": "2020-05-01",
+      "effectiveDate": "2020-05-01",
+      "expiryDate": "2025-04-30",
+      "level": "province",
+      "province": "黑龙江省",
+      "city": "",
+      "regionLabel": "黑龙江省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "黑龙江省原设施农业用地管理文件，有效期5年（至2025-04-30届满）。作物种植辅助设施按面积分档≤5亩/15亩/30亩；畜禽水产辅助设施≤7%、≤10亩，规模化≤10%、≤15亩（生猪不限），多层养殖≤20%。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "按面积分档：≤1000亩≤5亩、1000–10000亩≤15亩、≥10000亩≤30亩；看护房单层≤40㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽水产辅助设施≤7%、≤10亩；规模化≤10%、≤15亩（生猪不限15亩）；多层养殖≤20%。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "占用永久基本农田≤项目总面积10%；禁止占用永久基本农田挖塘养鱼。"
+        },
+        {
+          "label": "备案程序",
+          "content": "先备案后使用，乡镇备案→县级上图入库；使用期限不超过承包/流转期限。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "黑龙江",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://zrzyt.hlj.gov.cn/zrzyt/c112211/202005/c00_30872997.shtml",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "neimenggu-2024-01",
+      "title": "内蒙古自治区自然资源厅 内蒙古自治区农牧厅关于进一步规范和加强设施农用地管理的通知",
+      "agency": "内蒙古自治区自然资源厅、内蒙古自治区农牧厅",
+      "docNumber": "内自然资字〔2024〕402号",
+      "publishDate": "2024-01-01",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "内蒙古自治区",
+      "city": "",
+      "regionLabel": "内蒙古自治区",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "内蒙古自治区现行设施农用地管理文件（旗县政府2025年文件多处引用），自治区自然资源厅官网原文未检得，内容据旗县政府公报转述。作物种植附属设施≤10%、≤30亩，看护房单层≤40㎡；畜禽水产附属设施≤15%、≤30亩（生猪、牛羊不受30亩限制）。",
+      "keyPoints": [
+        {
+          "label": "作物种植附属设施",
+          "content": "作物种植附属设施≤10%、≤30亩，看护房单层≤40㎡。"
+        },
+        {
+          "label": "养殖附属设施",
+          "content": "畜禽水产附属设施≤15%、≤30亩（生猪、牛羊不受30亩限制）；场区道路≤8米。"
+        },
+        {
+          "label": "大田配建设施",
+          "content": "大田种植配建设施≤10%。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→乡镇备案→7个工作日内上图入库；使用年限原则≤10年；备案后1年未开工撤销；普通薄膜塑料大棚、无墙体钢架棉帘大棚无需备案。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "内蒙古",
+        "辅助设施",
+        "30亩"
+      ],
+      "sourceUrl": "https://www.wltqq.gov.cn/zfgb/2025/d3q/202509/t20250929_222508.html",
+      "attachments": [],
+      "sourceType": "official_repost",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "fujian-2020-01",
+      "title": "福建省自然资源厅 福建省农业农村厅关于规范和加强设施农业用地管理的通知",
+      "agency": "福建省自然资源厅、福建省农业农村厅",
+      "docNumber": "闽自然资发〔2020〕43号",
+      "publishDate": "2020-07-27",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "福建省",
+      "city": "",
+      "regionLabel": "福建省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "福建省现行设施农业用地管理文件（2026年省厅答复仍引用，无明确有效期）。作物种植、水产辅助设施≤7%、≤15亩；畜禽辅助设施≤10%（环保需要可增至15%）；看护房单层15㎡（允许轻钢双层）。",
+      "keyPoints": [
+        {
+          "label": "辅助设施规模",
+          "content": "作物种植、水产辅助设施用地≤7%、≤15亩；畜禽辅助设施≤10%，环保需要可增至15%。"
+        },
+        {
+          "label": "看护房",
+          "content": "看护房单层15㎡，允许轻钢双层结构。"
+        },
+        {
+          "label": "备案程序",
+          "content": "乡镇备案、月度汇总上图入库；废止闽国土资综〔2017〕44号。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "福建",
+        "辅助设施",
+        "15亩"
+      ],
+      "sourceUrl": "https://zqztc.fujian.gov.cn/zcy/policy/policy/content.html?uniqid=619da76c1c9cf",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "fujian-2025-01",
+      "title": "福建省自然资源厅关于优化种植设施辅助设施用地比例支持闽台农业融合发展措施的通知",
+      "agency": "福建省自然资源厅",
+      "docNumber": "闽自然资发〔2025〕14号",
+      "publishDate": "2025-05-22",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "福建省",
+      "city": "",
+      "regionLabel": "福建省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "福建省现行政策，优化种植设施辅助设施用地比例以支持闽台农业融合发展，具体比例按文件规定执行。",
+      "keyPoints": [
+        {
+          "label": "政策目的",
+          "content": "优化种植设施辅助设施用地比例，支持闽台农业融合发展。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "福建",
+        "闽台农业",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://zrzyt.fj.gov.cn/zwgk/zfxxgkzl/zfxxgkml/tdgl_19753/tnull_6921295.htm",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "fujian-2020-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "anhui-2020-01",
+      "title": "安徽省自然资源厅 安徽省农业农村厅关于进一步加强设施农业用地管理助推乡村振兴的通知",
+      "agency": "安徽省自然资源厅、安徽省农业农村厅",
+      "docNumber": "皖自然资规〔2020〕3号",
+      "publishDate": "2020-06-24",
+      "effectiveDate": "2020-06-24",
+      "expiryDate": "2024-12-17",
+      "level": "province",
+      "province": "安徽省",
+      "city": "",
+      "regionLabel": "安徽省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "安徽省原设施农业用地管理文件，有效期至2024-12-17届满失效。作物种植辅助设施≤5%、≤10亩，规模化粮食≤1%、≤15亩；猪牛羊≤15%、≤20亩，其他养殖≤10%、≤15亩；看护房15㎡。已失效，由皖自然资耕〔2026〕1号接续。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤项目用地5%、≤10亩；规模化粮食种植≤1%、≤15亩；看护房15㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "猪牛羊养殖辅助设施≤15%、≤20亩；其他养殖≤10%、≤15亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "乡镇备案，附设施用地协议、备案申报表、年检统计表等。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "安徽",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://zrzyt.ah.gov.cn/ztlm/ahtdw/xwdt/tzgg/142460891.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "ah-2026-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "jiangsu-2020-01",
+      "title": "江苏省自然资源厅 江苏省农业农村厅关于规范设施农业用地管理支持设施农业健康发展的通知",
+      "agency": "江苏省自然资源厅、江苏省农业农村厅",
+      "docNumber": "苏自然资规发〔2020〕3号",
+      "publishDate": "2020-09-03",
+      "effectiveDate": "2020-09-03",
+      "expiryDate": "2025-09-02",
+      "level": "province",
+      "province": "江苏省",
+      "city": "",
+      "regionLabel": "江苏省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "江苏省原设施农业用地管理文件，有效期5年（至2025-09-02届满失效）。工厂化作物栽培附属设施≤5%、≤10亩；规模化种植≤1.5%、≤15亩；畜禽附属≤10%（牛羊≤15亩）；水产≤10%、≤15亩；看护房单层≤15㎡。已失效，由苏自然资发〔2022〕354号接续部分事项。",
+      "keyPoints": [
+        {
+          "label": "作物种植附属设施",
+          "content": "工厂化作物栽培附属设施≤设施农业项目用地总规模5%、≤10亩；规模化种植≤1.5%、≤15亩；看护房单层≤15㎡。"
+        },
+        {
+          "label": "养殖附属设施",
+          "content": "畜禽附属设施≤10%（牛羊≤15亩）；水产附属设施≤10%、≤15亩。"
+        },
+        {
+          "label": "简易大棚",
+          "content": "农业生产简易大棚（棚架、温室）不纳入设施农业用地范围，按原地类管理。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "江苏",
+        "已失效",
+        "附属设施"
+      ],
+      "sourceUrl": "https://www.jiangsu.gov.cn/art/2020/10/10/art_64797_9531660.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "js-2022-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "zhejiang-2020-01",
+      "title": "浙江省自然资源厅 浙江省农业农村厅关于规范设施农业用地管理促进设施农业健康发展的通知",
+      "agency": "浙江省自然资源厅、浙江省农业农村厅",
+      "docNumber": "浙自然资规〔2020〕10号",
+      "publishDate": "2020-10-21",
+      "effectiveDate": "2020-10-21",
+      "expiryDate": "2025-10-20",
+      "level": "province",
+      "province": "浙江省",
+      "city": "",
+      "regionLabel": "浙江省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "浙江省原设施农业用地管理文件，官网标注「失效」，有效期5年（至2025-10-20届满）。分生产设施用地与附属配套设施用地，规模化种植附属配套设施≤种植栽培面积1.5%、最多≤7亩；设施农业用地按原用途管理，使用期限不超过承包期。",
+      "keyPoints": [
+        {
+          "label": "用地分类",
+          "content": "分生产设施用地（钢架玻璃或PC板连栋温室、规模化养殖场所含内部通道/给排水/粪污处理、食用菌工厂化生产用地）与附属配套设施用地。"
+        },
+        {
+          "label": "附属配套设施",
+          "content": "为种植生产配套的植物检验检疫监测、病虫害防治用地，农资农机具存放场所，烘干晾晒、分拣包装、保鲜存储等用地；规模化种植附属配套设施≤种植栽培面积1.5%、最多≤7亩。"
+        },
+        {
+          "label": "使用期限",
+          "content": "设施农业用地按原用途管理，使用期限不超过承包期。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "浙江",
+        "已失效",
+        "附属设施"
+      ],
+      "sourceUrl": "https://zrzyt.zj.gov.cn/art/2020/10/22/art_1229101716_1868206.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "partial",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "zj-2024-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "shandong-2020-01",
+      "title": "山东省自然资源厅 山东省农业农村厅 山东省畜牧兽医局关于印发《山东省设施农业用地管理办法》的通知",
+      "agency": "山东省自然资源厅、山东省农业农村厅、山东省畜牧兽医局",
+      "docNumber": "鲁自然资规〔2020〕1号",
+      "publishDate": "2020-05-06",
+      "effectiveDate": "2020-05-12",
+      "expiryDate": "2025-05-05",
+      "level": "province",
+      "province": "山东省",
+      "city": "",
+      "regionLabel": "山东省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "山东省原设施农业用地管理办法，有效期5年（至2025-05-05届满失效）。作物辅助设施≤10%、≤30亩，水产≤10%、≤15亩，畜类≤20%、≤50亩，禽类≤10%、≤20亩；看护房22.5㎡。已失效，新办法（《山东省设施农用地管理办法》）尚在征求意见。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施用地≤10%、≤30亩；看护房22.5㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "水产辅助设施≤10%、≤15亩；畜类≤20%、≤50亩；禽类≤10%、≤20亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "乡镇备案10个工作日内完成。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "山东",
+        "已失效",
+        "管理办法"
+      ],
+      "sourceUrl": "http://www.shandong.gov.cn/art/2020/6/2/art_100623_36956.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "sd-2026-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "hubei-2020-01",
+      "title": "湖北省自然资源厅关于进一步规范设施农业用地管理有关问题的通知",
+      "agency": "湖北省自然资源厅",
+      "docNumber": "鄂自然资规〔2020〕4号",
+      "publishDate": "2020-06-12",
+      "effectiveDate": "2020-06-12",
+      "expiryDate": "2025-06-11",
+      "level": "province",
+      "province": "湖北省",
+      "city": "",
+      "regionLabel": "湖北省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "湖北省原设施农业用地管理文件，有效期5年（至2025-06-11届满失效）。作物辅助设施≤10%、≤10亩，粮食≤5%（20-30亩），畜禽水产≤10%、≤15亩；未利用地辅助可再放宽3%；看护房15㎡。未检得新省级文件。",
+      "keyPoints": [
+        {
+          "label": "辅助设施规模",
+          "content": "作物种植辅助设施≤10%、≤10亩；粮食生产≤5%（20-30亩）；畜禽水产辅助设施≤10%、≤15亩；利用未利用地的辅助设施比例可再放宽3%。"
+        },
+        {
+          "label": "看护房与备案",
+          "content": "看护房15㎡；乡镇备案10个工作日内完成。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "湖北",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/fgfczl/zcwj/202010/t20201029_2984013.shtml",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "hunan-2023-01",
+      "title": "湖南省自然资源厅 湖南省农业农村厅 湖南省林业局关于支持设施农业发展规范用地用林管理有关工作的通知",
+      "agency": "湖南省自然资源厅、湖南省农业农村厅、湖南省林业局",
+      "docNumber": "湘自资规〔2023〕4号",
+      "publishDate": "2023-08-28",
+      "effectiveDate": "2023-08-28",
+      "expiryDate": "2028-08-27",
+      "level": "province",
+      "province": "湖南省",
+      "city": "",
+      "regionLabel": "湖南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "湖南省现行设施农业发展用地用林管理主文件，有效期5年（至2028-08-27）。作物辅助设施≤10%、≤10亩，大田≤5%（20-30亩），畜禽水产≤15%、≤15亩（生猪不限）；看护房15㎡；30㎡以下农户设施台账管理；严禁占用永久基本农田。",
+      "keyPoints": [
+        {
+          "label": "用地规模",
+          "content": "作物种植辅助设施≤10%、≤10亩；大田种植≤5%（20-30亩）；畜禽水产辅助设施≤15%、≤15亩（生猪不限15亩）；看护房15㎡。"
+        },
+        {
+          "label": "台账管理",
+          "content": "30㎡以下农户设施实行台账管理。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "严禁占用永久基本农田。"
+        },
+        {
+          "label": "备案程序",
+          "content": "乡镇备案10个工作日、10个工作日内上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "湖南",
+        "用地用林",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://www.huarong.gov.cn/33159/37006/37008/37219/content_2121090.html",
+      "attachments": [],
+      "sourceType": "official_repost",
+      "verificationStatus": "partial",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "hunan-2020-01",
+      "title": "湖南省自然资源厅关于改进设施农业用地管理的通知",
+      "agency": "湖南省自然资源厅",
+      "docNumber": "湘自然资规〔2020〕3号",
+      "publishDate": "2020-06-01",
+      "effectiveDate": "2020-06-01",
+      "expiryDate": "2023-06-11",
+      "level": "province",
+      "province": "湖南省",
+      "city": "",
+      "regionLabel": "湖南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "湖南省原设施农业用地管理文件，信息时效期至2023-06-11（已失效）。作物辅助设施≤5%、≤10亩，粮食≤1%、≤15亩，畜禽≤10%、≤15亩（生猪不限），水产≤7%、≤10亩。已由湘自资规〔2023〕4号接续。",
+      "keyPoints": [
+        {
+          "label": "辅助设施规模",
+          "content": "作物种植辅助设施≤5%、≤10亩；粮食种植≤1%、≤15亩；畜禽辅助设施≤10%、≤15亩（生猪不限）；水产辅助设施≤7%、≤10亩。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "湖南",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "http://zrzyt.hunan.gov.cn/zrzyt/tgfxwj/202006/t20200618_12316068.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [
+        "hunan-2023-01"
+      ],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "guangxi-2020-01",
+      "title": "广西壮族自治区自然资源厅 广西壮族自治区农业农村厅关于进一步加强和规范我区设施农业用地管理的通知",
+      "agency": "广西壮族自治区自然资源厅、广西壮族自治区农业农村厅",
+      "docNumber": "桂自然资规〔2020〕3号",
+      "publishDate": "2020-06-17",
+      "effectiveDate": "2020-06-17",
+      "expiryDate": "",
+      "level": "province",
+      "province": "广西壮族自治区",
+      "city": "",
+      "regionLabel": "广西壮族自治区",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "广西现行设施农业用地管理文件（无明确有效期，国家有新规定的从其规定）。作物种植辅助设施≤种植面积5%（≤3000亩≤20亩，>3000亩≤30亩）；养殖辅助设施≤项目用地10%（牛羊可放宽15%）；永久基本农田单个项目≤设施用地总面积20%且≤5亩。",
+      "keyPoints": [
+        {
+          "label": "用地范围",
+          "content": "设施农业用地包括农业生产中直接用于作物种植（含菌类）和畜禽水产养殖的设施用地。"
+        },
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤种植面积5%；≤3000亩的≤20亩，>3000亩的≤30亩。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "养殖辅助设施≤项目用地10%，牛羊养殖可放宽至15%。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田单个项目≤设施用地总面积20%且≤5亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "协议→3个工作日内乡镇备案→7个工作日内上报→县级5个工作日核实上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "广西",
+        "辅助设施",
+        "30亩"
+      ],
+      "sourceUrl": "https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/zcfg/gfxwj/t16390725.shtml",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "hainan-2020-01",
+      "title": "海南省自然资源和规划厅 海南省农业农村厅关于规范设施农业用地管理促进现代农业健康发展的通知",
+      "agency": "海南省自然资源和规划厅、海南省农业农村厅",
+      "docNumber": "无文号（官网原文未标注）",
+      "publishDate": "2020-07-13",
+      "effectiveDate": "2020-07-13",
+      "expiryDate": "2025-07-13",
+      "level": "province",
+      "province": "海南省",
+      "city": "",
+      "regionLabel": "海南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "海南省原设施农业用地管理文件，2020-07-13印发施行、有效期5年，已于2025-07-13到期，未找到续期或新文件。工厂化栽培附属设施≤5%≤10亩；畜禽养殖附属设施≤10%（养猪牛羊20%）≤30亩（多层≤45亩）；水产≤10%≤15亩。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植附属设施",
+          "content": "工厂化作物栽培附属设施≤5%、≤10亩；规模化种植按等级≤10–30亩。"
+        },
+        {
+          "label": "养殖附属设施",
+          "content": "畜禽养殖附属设施≤10%（养猪牛羊20%）≤30亩，多层养殖≤45亩；水产养殖≤10%≤15亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田≤10%、≤20亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "协议→10个工作日乡镇备案→10个工作日完成上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "海南",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://lr.hainan.gov.cn/xxgk_317/0200/0202/202007/t20200723_2822792.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "chongqing-2020-01",
+      "title": "重庆市规划和自然资源局 重庆市农业农村委员会关于进一步规范设施农业用地管理的通知",
+      "agency": "重庆市规划和自然资源局、重庆市农业农村委员会",
+      "docNumber": "渝规资规范〔2020〕8号",
+      "publishDate": "2020-06-28",
+      "effectiveDate": "2020-07-01",
+      "expiryDate": "",
+      "level": "province",
+      "province": "重庆市",
+      "city": "",
+      "regionLabel": "重庆市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "重庆现行设施农业用地管理文件（无明确有效期）。作物种植辅助设施≤5%，分档≤3/5/10亩，看护房≤15㎡；畜禽养殖辅助设施≤7%（牛羊10%）≤15亩（生猪不限）；水产养殖≤7%≤10亩；永久基本农田≤用地总面积20%≤20亩（大型生猪不限）。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤5%，按规模分档≤3亩/5亩/10亩；看护房≤15㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽养殖辅助设施≤7%（牛羊10%）≤15亩（生猪不限15亩）；水产养殖≤7%≤10亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田≤设施农业用地总面积20%且≤20亩（大型生猪养殖不受20亩限制）。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→乡镇10个工作日内备案→10个工作日内汇交县级上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "重庆",
+        "辅助设施",
+        "15亩"
+      ],
+      "sourceUrl": "https://ghzrzyj.cq.gov.cn/zwgk_186/zcwj/xzgfxwj/202101/W020230217415587621313.pdf",
+      "attachments": [
+        {
+          "name": "全文转载（重庆市丰都县政府）",
+          "url": "https://www.cqfj.gov.cn/index/bm_168/ghhzrzyj/zwgk_61611/fdzdgknr_61613/lzyj_61614/qtgw_61616/qtwj/202104/t20210412_9146268.html"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "guizhou-2020-01",
+      "title": "贵州省自然资源厅 贵州省农业农村厅关于设施农业用地管理有关问题的通知",
+      "agency": "贵州省自然资源厅、贵州省农业农村厅",
+      "docNumber": "黔自然资规〔2020〕1号",
+      "publishDate": "2020-04-22",
+      "effectiveDate": "2020-04-22",
+      "expiryDate": "2025-04-22",
+      "level": "province",
+      "province": "贵州省",
+      "city": "",
+      "regionLabel": "贵州省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "贵州省原设施农业用地管理文件，2020-04-22印发、有效期5年，已于2025-04-22到期，未找到续期文件。作物种植辅助设施≤种植设施用地6%或种植面积3%，看护房≤15㎡；养殖辅助设施≤养殖设施用地15%；永久基本农田养殖≤15%（生猪≤20%）。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤种植设施用地6%或种植面积3%；看护房≤15㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "养殖辅助设施≤养殖设施用地15%。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田养殖辅助设施≤15%（生猪≤20%）。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→10个工作日乡镇备案→按月/季逐级汇交。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "贵州",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://www.guizhou.gov.cn/zwgk/zfgb/gzszfgb/202011/t20201126_70524088.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "xizang-2020-01",
+      "title": "西藏自治区自然资源厅 西藏自治区农业农村厅关于进一步规范设施农业用地管理有关问题的通知",
+      "agency": "西藏自治区自然资源厅、西藏自治区农业农村厅",
+      "docNumber": "藏自然资〔2020〕140号（据自治区农业农村厅2023年文件引述）",
+      "publishDate": "2020-08-12",
+      "effectiveDate": "2020-08-12",
+      "expiryDate": "",
+      "level": "province",
+      "province": "西藏自治区",
+      "city": "",
+      "regionLabel": "西藏自治区",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "西藏现行设施农业用地管理文件（无明确有效期；文号据自治区农业农村厅2023年文件引述，官网正文未标注，2025-09-23官网发布）。农作物种植辅助设施≤5%≤15亩（粮食≤1%≤15亩），看护房≤15㎡；规模化畜禽养殖辅助设施≤10%≤15亩（生猪不限）；永久基本农田≤设施农业用地总面积5%≤15亩，水产养殖不得占用。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "农作物种植辅助设施≤5%、≤15亩；粮食种植≤1%、≤15亩；看护房≤15㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "规模化畜禽养殖辅助设施≤10%、≤15亩（生猪取消15亩上限）。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田≤设施农业用地总面积5%且≤15亩；水产养殖不得占用永久基本农田。"
+        },
+        {
+          "label": "备案程序",
+          "content": "协议→10个工作日乡镇备案→10个工作日汇交县区。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "西藏",
+        "辅助设施",
+        "15亩"
+      ],
+      "sourceUrl": "https://zrzyt.xizang.gov.cn/gk/xzgfxwj/202605/t20260505_538290.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "partial",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "shaanxi-2020-01",
+      "title": "陕西省自然资源厅 陕西省农业农村厅关于设施农业用地管理有关问题的通知",
+      "agency": "陕西省自然资源厅、陕西省农业农村厅",
+      "docNumber": "陕自然资规〔2020〕4号",
+      "publishDate": "2020-07-02",
+      "effectiveDate": "2020-07-02",
+      "expiryDate": "2025-07-02",
+      "level": "province",
+      "province": "陕西省",
+      "city": "",
+      "regionLabel": "陕西省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "陕西省原设施农业用地管理文件，2020-07-02印发施行、有效期5年，已于2025-07-02到期。作物种植辅助设施≤5%≤20亩，看护房≤22.5㎡；畜禽养殖辅助设施≤20%≤30亩；水产养殖≤10%≤15亩；永久基本农田辅助设施≤设施农业用地总面积5%≤10亩。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "作物种植辅助设施≤5%、≤20亩；看护房≤22.5㎡。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "畜禽养殖辅助设施≤20%、≤30亩；水产养殖≤10%、≤15亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田辅助设施≤设施农业用地总面积5%、≤10亩。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→10日内乡镇备案→10日内汇总上图入库。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "陕西",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://www.shaanxi.gov.cn/zfxxgk/zcwjk/szfbm_14999/qtwj_15009/202209/t20220916_2252509.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "gansu-2020-01",
+      "title": "甘肃省自然资源厅 甘肃省农业农村厅关于加强设施农业用地管理工作的通知",
+      "agency": "甘肃省自然资源厅、甘肃省农业农村厅",
+      "docNumber": "甘资耕发〔2020〕2号",
+      "publishDate": "2020-04-01",
+      "effectiveDate": "2020-04-01",
+      "expiryDate": "2025-04-01",
+      "level": "province",
+      "province": "甘肃省",
+      "city": "",
+      "regionLabel": "甘肃省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "甘肃省原设施农业用地管理文件，2020-04-01印发、有效期5年，已于2025-04-01到期。作物种植配套设施≤生产设施用地5%≤15亩；畜禽水产养殖配套设施≤15%≤15亩（多层≤20%≤10亩）；看护房≤22.5㎡（严寒地区30㎡）；永久基本农田养殖≤养殖设施用地15%。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植配套设施",
+          "content": "作物种植配套设施≤生产设施用地5%、≤15亩；看护房≤22.5㎡（严寒地区30㎡）。"
+        },
+        {
+          "label": "养殖配套设施",
+          "content": "畜禽水产养殖配套设施≤15%、≤15亩；多层养殖≤20%、≤10亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田养殖配套设施≤养殖设施用地15%。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公告≥10天→10天乡镇备案→季度汇交。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "甘肃",
+        "已失效",
+        "配套设施"
+      ],
+      "sourceUrl": "http://zrzy.gansu.gov.cn/zrzy/c107675/202004/1583598.shtml",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "qinghai-2020-01",
+      "title": "青海省自然资源厅 青海省农业农村厅关于加强和规范设施农业用地管理的办法",
+      "agency": "青海省自然资源厅、青海省农业农村厅",
+      "docNumber": "青自然资规〔2020〕2号",
+      "publishDate": "2020-07-02",
+      "effectiveDate": "2020-08-01",
+      "expiryDate": "2025-07-31",
+      "level": "province",
+      "province": "青海省",
+      "city": "",
+      "regionLabel": "青海省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "青海省原设施农业用地管理办法（经省政府同意），2020-08-01施行、有效期至2025-07-31，已明确失效。作物种植附属设施≤5%≤10亩，看护房≤22.5㎡；畜禽养殖附属设施≤7%≤15亩（牛羊10%，生猪不限），水产≤7%≤10亩；永久基本农田养殖≤5亩且须补划。",
+      "keyPoints": [
+        {
+          "label": "作物种植附属设施",
+          "content": "作物种植附属设施≤5%、≤10亩；看护房≤22.5㎡。"
+        },
+        {
+          "label": "养殖附属设施",
+          "content": "畜禽养殖附属设施≤7%、≤15亩（牛羊10%，生猪不限）；水产养殖≤7%、≤10亩。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "永久基本农田养殖附属设施≤5亩且须补划。"
+        },
+        {
+          "label": "备案程序",
+          "content": "方案核验→公示≥10天→3个工作日乡镇备案→5个工作日完成。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "青海",
+        "已失效",
+        "附属设施"
+      ],
+      "sourceUrl": "https://zrzyt.qinghai.gov.cn/gk/zc/hzgfxwj/content_423",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "xinjiang-2020-01",
+      "title": "新疆维吾尔自治区自然资源厅 新疆维吾尔自治区农业农村厅关于加强和规范设施农业用地管理工作的通知（试行）",
+      "agency": "新疆维吾尔自治区自然资源厅、新疆维吾尔自治区农业农村厅",
+      "docNumber": "新自然资规〔2020〕1号",
+      "publishDate": "2020-05-18",
+      "effectiveDate": "2020-05-18",
+      "expiryDate": "2025-05-18",
+      "level": "province",
+      "province": "新疆维吾尔自治区",
+      "city": "",
+      "regionLabel": "新疆维吾尔自治区",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "expired",
+      "summary": "新疆原设施农业用地管理文件（试行），2020-05-18印发施行、有效期5年，已于2025-05-18到期。工厂化栽培/育种育苗辅助设施≤5%≤10亩，规模化粮食≤种植面积1%（≤1000亩≤3亩，>1000亩≤10亩）；规模化畜禽养殖辅助设施取消15亩上限，水产养殖≤7%≤10亩；看护房≤22.5㎡（严寒30㎡）。已失效，仅供历史参考。",
+      "keyPoints": [
+        {
+          "label": "作物种植辅助设施",
+          "content": "工厂化栽培/育种育苗辅助设施≤5%、≤10亩；规模化粮食≤种植面积1%（≤1000亩≤3亩，>1000亩≤10亩）。"
+        },
+        {
+          "label": "养殖辅助设施",
+          "content": "规模化畜禽养殖辅助设施取消15亩上限；水产养殖≤7%、≤10亩。"
+        },
+        {
+          "label": "看护房",
+          "content": "看护房≤22.5㎡（严寒地区30㎡）。"
+        },
+        {
+          "label": "备案程序",
+          "content": "公示≥10天→乡镇备案（5个工作日公示）→10个工作日汇交。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "新疆",
+        "已失效",
+        "辅助设施"
+      ],
+      "sourceUrl": "https://zrzyt.xinjiang.gov.cn/xjgtzy/tzgg/202011/447a21ba85ac4e999b02b9d0b72f9944.shtml",
+      "attachments": [
+        {
+          "name": "政策解读",
+          "url": "https://zrzyt.xinjiang.gov.cn/xjgtzy/zcjd/202110/7f6c245b14434a6fb6ca840f830e463f.shtml"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "verified",
+      "collectedDate": "2026-12-15",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "isDemo": false
+    },
+    {
+      "id": "ningxia-2017-01",
+      "title": "宁夏回族自治区国土资源厅 宁夏回族自治区农业厅关于进一步加强和规范设施农业用地管理的通知",
+      "agency": "宁夏回族自治区国土资源厅、宁夏回族自治区农业厅",
+      "docNumber": "宁国土资发〔2017〕79号",
+      "publishDate": "2017-01-01",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "宁夏回族自治区",
+      "city": "",
+      "regionLabel": "宁夏回族自治区",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "宁夏回族自治区设施农业用地管理旧文件（宁国土资发〔2017〕79号，基于国土资发〔2017〕127号制定，机构已改革）。仅见于自治区自然资源厅2018年建议答复、红寺堡区2017年转发通知及平罗县2020年批准书援引，全文附件未能获取。来源为官方渠道引用而非原文，且原依据文件已废止、机构已改革，实际效力存疑；标记为待核实，不作为现行审批依据。",
+      "keyPoints": [
+        {
+          "label": "来源说明",
+          "content": "仅见于自治区自然资源厅2018年建议答复、红寺堡区2017年转发通知及平罗县2020年批准书的援引，官方原文全文未获取。"
+        },
+        {
+          "label": "机构变更",
+          "content": "文件依据国土资发〔2017〕127号制定，相关机构已改革，文件效力需谨慎判断。"
+        },
+        {
+          "label": "效力存疑",
+          "content": "原依据国土资发〔2017〕127号已废止、相关机构已改革，文件实际效力存疑；未取得官方全文，不能作为现行审批依据。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "宁夏",
+        "旧文件",
+        "待核实"
+      ],
+      "sourceUrl": "https://zrzyt.nx.gov.cn/gk/fdzdgknr/ytadf/201806/t20180611_1795650.html",
+      "attachments": [
+        {
+          "name": "红寺堡区2017年转发通知",
+          "url": "https://www.hongsibu.gov.cn/xxgk/zc/hsbwj/201712/t20171215_639262.html"
+        }
+      ],
+      "sourceType": "official_repost",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [],
       "revisionHistory": [],

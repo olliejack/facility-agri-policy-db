@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中国设施农业政策数据库｜国家与地方设施农业用地政策检索</title>
-<meta name="description" content="中国设施农业政策数据库 V2.2（现行政策版），收录 13 条现行有效及征求意见阶段的国家级、省级、市县级设施农业政策，不收录已失效政策；支持关键词检索与多维筛选，筛选条件与页码同步到地址栏。">
+<meta name="description" content="中国设施农业政策数据库 V3.0（全国政策扩展版），收录 46 条国家级、省级、市县级设施农业政策，覆盖 31 个省级行政区；现行有效、征求意见稿与已失效政策均收录并明确标注有效性，支持关键词检索与多维筛选。">
 <meta name="theme-color" content="#123f30">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,7 +14,7 @@
 <div class="demo-bar" role="note">
   <div class="container demo-bar-inner">
     <span class="demo-bar-tag">正式收录</span>
-    <span>本站 V2.2 收录 <strong>13 条现行政策</strong>（现行有效 10 条、征求意见稿 3 条），已失效政策不再收录并归档；逐条关联官方原文，正式引用请以发文机关官网原文为准。</span>
+    <span>本站 V3.0 收录 <strong>46 条政策</strong>，覆盖 31 个省级行政区；现行有效 27 条、征求意见稿 3 条、已失效 16 条，全部明确标注有效性；正式引用请以发文机关官网原文为准。</span>
   </div>
 </div>
 
@@ -48,7 +48,7 @@
     <div class="container">
       <p class="hero-eyebrow">设施农业用地政策 · 检索平台</p>
       <h1 class="hero-title">中国设施农业政策数据库</h1>
-      <p class="hero-desc">汇集国家、省级、市县三级设施农业政策文件，当前收录 13 条现行政策（不含已失效文件），全部来自官方原文并逐条核验，支持按地区、政策类型、发布时间、文件状态、政策有效性与来源核验状态检索，帮助设计、投资与运营团队快速定位现行政策依据。</p>
+      <p class="hero-desc">汇集国家、省级、市县三级设施农业政策文件，当前收录 46 条政策，其中现行有效 27 条、尚未生效 3 条、已失效 16 条，每条均标注有效性与来源核验状态；支持按地区、政策类型、发布时间、文件状态、政策有效性与来源核验状态检索，帮助设计、投资与运营团队快速定位政策依据。</p>
 
       <form class="search-box" id="search-form" role="search" autocomplete="off">
         <span class="search-icon" aria-hidden="true">
@@ -159,7 +159,7 @@
     <div class="note-card">
       <h2>数据说明与使用边界</h2>
       <ul class="note-list">
-        <li><strong>数据性质：</strong>当前为 V2.2 现行政策版，收录 13 条国家级、省级、市县级设施农业政策，全部来自官方原文并逐条核验（官方原文 13 条、已核实 13 条）。按有效性分：现行有效 10 条、尚未生效 3 条（上海 2026-11-19、山东 2026-10-12、金华金东区 2026-05-26 三份征求意见稿）。<strong>已失效政策不再收录</strong>，8 条历史失效文件（如自然资发〔2019〕4号、沪规划资源施〔2020〕591号等）已移至 <code>data/archive/policies-expired-v2.1.json</code> 归档，仅供追溯。</li>
+        <li><strong>数据性质：</strong>当前为 V3.0 全国政策扩展版，收录 46 条国家级、省级、市县级设施农业政策，覆盖 31 个省级行政区。按有效性分：现行有效 27 条、尚未生效 3 条（上海、山东、金华金东区征求意见稿）、<strong>已失效 16 条</strong>（2020 年前后发布的省级文件有效期届满，均已标注失效日期与依据，仅供沿革参考，不能作为现行审批依据）。核验状态为已核实 39 条、部分核实 5 条、待核实 2 条；未取得官方原文的记录已如实标注。</li>
         <li><strong>数据维护：</strong>政策数据以 JSON 格式存放于 <code>data/policies.json</code>，字段定义见 <code>docs/字段说明.md</code>，录入规则见 <code>docs/录入规范.md</code>，逐条出处见 <code>docs/数据来源清单.md</code>。每次修改后须运行 <code>node tools/check-data.js</code> 校验、<code>node tools/build-data.js</code> 同步兜底数据，并可用 <code>node tools/remind.js</code> 查看到期与核验待办。</li>
         <li><strong>核验要求：</strong>未经核对的真实政策信息一律标记「待核实」；只有对照官方原文逐项核对后，才可改为「已核实」，详情页展示来源类型、原文链接与收录日期。征求意见稿记录在详情页单独提示「尚未生效」，不能作为审批或备案依据。</li>
         <li><strong>使用建议：</strong>正式引用前，请以发文机关官网或政府公报发布的原文为准；本站不构成法律或行政审批依据。</li>
@@ -172,14 +172,14 @@
   <div class="container footer-grid">
     <div class="footer-col">
       <h3>关于本站</h3>
-      <p>中国设施农业政策数据库（V2.2）是一个纯前端静态站点，用于收集、整理与检索国家及地方现行设施农业政策。数据以 JSON 文件维护，无需后端服务，可离线运行。</p>
+      <p>中国设施农业政策数据库（V3.0）是一个纯前端静态站点，用于收集、整理与检索国家及地方设施农业政策。数据以 JSON 文件维护，无需后端服务，可离线运行。</p>
     </div>
     <div class="footer-col">
       <h3>数据概况</h3>
       <ul>
-        <li>记录数量：<span id="footer-count">13</span> 条<span id="footer-demo-note">（现行政策数据）</span></li>
-        <li>覆盖范围：国家级 2 条、省级 8 条、市县级 3 条（上海、山东、安徽、浙江、江苏、四川、内蒙古）</li>
-        <li>数据版本：<span id="footer-version">2.2.0</span></li>
+        <li>记录数量：<span id="footer-count">36</span> 条<span id="footer-demo-note">（含失效标注）</span></li>
+        <li>覆盖范围：国家级 2 条、省级 41 条、市县级 3 条；覆盖 31 个省级行政区</li>
+        <li>数据版本：<span id="footer-version">3.0.0</span></li>
         <li>更新日期：<span id="footer-updated">2026-12-15</span></li>
       </ul>
     </div>
@@ -196,7 +196,7 @@
   </div>
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span>© 2026 中国设施农业政策数据库 · V2.2 现行政策版</span>
+      <span>© 2026 中国设施农业政策数据库 · V3.0 全国政策扩展版</span>
       <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
     </div>
   </div>
