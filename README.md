@@ -20,7 +20,7 @@
 facility-agri-policy-db/
 ├── .github/
 │   └── workflows/
-│       └── monitor.yml                定时任务：每日抓取候选 + 校验 + 提醒 + 提交报告
+│       └── monitor.yml                云端每日校验 + 提醒报告（不抓取，见第十三节）
 ├── .gitignore                         忽略临时探针 / 截图 / 日志
 ├── .nojekyll                          告知 GitHub Pages 跳过 Jekyll 处理
 ├── index.html                        首页：检索、筛选、最新政策列表
@@ -49,7 +49,8 @@ facility-agri-policy-db/
 │   ├── check-data.js                 数据检查脚本（独立运行，无依赖）
 │   ├── remind.js                     数据维护提醒脚本：到期、转正、核验超期
 │   ├── build-data.js                 JSON → JS 转换脚本
-│   ├── scan-sources.js               政策候选发现脚本（定时任务调用）
+│   ├── scan-sources.js               政策候选发现脚本
+│   ├── daily-update.js               本地一键更新：抓取 + 校验 + 提醒 + 提交推送
 │   └── monitor-config.json           监测范围与栏目源配置（可扩展省份）
 └── README.md
 ```
@@ -414,24 +415,32 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 
 ### 半自动更新流程（自动抓取候选 + 人工核验后入库）
 
-1. **自动发现**：`.github/workflows/monitor.yml` 每天北京时间 08:30（UTC 00:30）运行 `node tools/scan-sources.js`；也可在 GitHub Actions 页面手动触发，或本地随时执行。
+1. **自动发现**：在**本机网络环境**执行 `node tools/daily-update.js`（抓取 → 校验 → 提醒 → 提交推送一条龙）；可用 Windows 计划任务每日运行。**不要放到 GitHub Actions**：海外节点访问中国政府站点实测 8/11 源 DNS 失败或连接超时。
 2. **候选输出**：按 `tools/monitor-config.json` 的栏目源抓页面，用关键词筛出政策链接，生成 `data/candidates.json` 与 `docs/候选清单.md`（按地区分组，标注「新候选 / 疑似已收录」，与库内记录按 URL / 标题去重）。
-3. **校验与提醒**：同一次任务运行 `check-data.js` 与 `remind.js`，报告作为 Artifact 上传（保留 30 天）；候选清单变化会自动提交回仓库。
+3. **校验与提醒**：本地脚本同时运行 `check-data.js` 与 `remind.js`，报告写入 `logs/`（不提交）；候选清单变化由脚本自动提交推送。云端 `.github/workflows/monitor.yml` 每天 UTC 00:30 单独运行校验与提醒，报告作为 Artifact 上传（保留 30 天），**不抓取、不覆盖候选清单**。
 4. **人工核验**：查看 `docs/候选清单.md` 中的新候选 → 打开官方链接逐项核对标题、文号、机关、日期、条款 → 按 `docs/录入规范.md` 写入 `data/policies.json` → `node tools/build-data.js` → `node tools/check-data.js` → 提交推送，Pages 自动更新。**候选未核实前不得作为用地审批或备案依据。**
 5. **状态维护**：到期转失效、征求意见稿转正等由 `remind.js` 每日提示，仍需人工确认后修改 `validity`、`effectiveDate`、`revisionHistory` 等字段。
+
+**本地每日自动运行（可选）**
+
+```bat
+schtasks /Create /TN "FAPD Daily Policy Scan" /SC DAILY /ST 08:30 /TR "\"C:\Program Files\nodejs\node.exe\" \"C:\你的路径\facility-agri-policy-db\tools\daily-update.js\""
+```
+
+计划任务在本机登录环境下运行，依赖 Git 凭据管理器可非交互读取凭据；不需要每日自动时，手动执行 `node tools/daily-update.js` 即可。脚本会读取 `HTTPS_PROXY` / `HTTP_PROXY` 环境变量并通过代理推送。
 
 ### 当前监测范围与扩展方式
 
 - 已配置：全国（自然资源部、农业农村部通知公告）+ 上海（市规划资源局、浦东新区政策文件）、山东（省厅意见征集与首页）、安徽（省厅首页）、浙江（省农业农村厅）、江苏（省厅首页）、四川（省厅首页）、内蒙古（省厅首页）。
 - **页面无需改代码即可增加省份**：地区筛选按 `data/policies.json` 自动聚合，录入新省份政策后侧栏与统计自动出现该省；监测范围在 `tools/monitor-config.json` 的 `provinces` 数组中加省名，并在 `sources` 中追加该省栏目 URL（参考现有条目填写 `id` / `name` / `province` / `level` / `url`，可选 `keywords` 与 `maxItems`）。
-- 本地实测：11 个源中 9 个抓取成功；命中山东 2 条（1 条新候选、1 条疑似已收录），轨道交通类误报已用排除词过滤；安徽、内蒙古源经本机代理 CONNECT 502 失败，已记入候选清单的「抓取失败的源」表，可在海外 Actions 环境重试或改 URL。
+- 实测对比：本地网络 11 源中 9 个成功，命中山东 2 条（1 条新候选、1 条疑似已收录）；GitHub Actions 海外节点仅 3/11 成功、0 候选（DNS 解析失败或连接超时）。抓取已确定放在本地；脚本内置保护：成功源少于 5 个时不覆盖已有候选清单，避免坏结果冲掉好数据。
 
 ### 局限
 
-- GitHub Actions 运行在海外，访问部分中国政府站点可能超时或被拦截；候选清单会记录失败源，需定期调整 `monitor-config.json`。
+- 抓取依赖本机网络与代理可用；安徽、内蒙古两源在本机代理下 CONNECT 502，已记录失败源，可改 URL 或换网络环境重试。海外 Actions 只做校验与提醒。
 - 部分政府栏目页由 JavaScript 渲染（如浙江省政府政策文件栏目），静态抓取拿不到链接，已改用省农业农村厅首页；后续可能需要针对具体站点写解析规则。
 - 候选只覆盖栏目首页近期链接，不等于全量政策库；关键文件仍建议用官网站内搜索人工复查。
-- 候选清单每日自动提交会触发 Pages 重建，但站点内容不变。
+- 候选清单每次自动提交会触发 Pages 重建，但站点内容不变。
 
 ---
 

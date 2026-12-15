@@ -2,6 +2,7 @@
 __t_*
 __tmp_*
 *.log
+logs/
 
 # 系统与编辑器
 .DS_Store

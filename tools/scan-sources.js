@@ -256,6 +256,12 @@ async function main() {
     return String(b.firstSeenAt).localeCompare(String(a.firstSeenAt));
   });
 
+  // 网络整体失败时（例如从海外环境抓取政府站点）保留上一版候选，避免好数据被空结果覆盖
+  if (ok < Math.min(5, config.sources.length)) {
+    console.error('成功源仅 ' + ok + '/' + config.sources.length + '，疑似网络不可达；保留原有候选文件不覆盖');
+    return;
+  }
+
   const inLib = items.filter(function (x) { return x.inLibrary; }).length;
   const cand = {
     generatedAt: now,
