@@ -1,0 +1,55 @@
+name: 政策候选监测
+
+# 每天北京时间 08:30（UTC 00:30）扫描一次；也可在 Actions 页面手动触发
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 抓取政策候选
+        run: node tools/scan-sources.js
+
+      - name: 数据校验
+        run: node tools/check-data.js
+
+      - name: 维护提醒
+        run: node tools/remind.js | tee remind-report.txt
+
+      - name: 上传监测报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: policy-monitor-report
+          path: |
+            data/candidates.json
+            docs/候选清单.md
+            remind-report.txt
+          retention-days: 30
+
+      - name: 提交候选清单更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/candidates.json docs/候选清单.md
+          if git diff --cached --quiet; then
+            echo "候选清单无变化"
+          else
+            git commit -m "chore: 政策候选清单更新 $(date -u +%F)"
+            git push
+          fi

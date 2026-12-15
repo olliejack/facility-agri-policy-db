@@ -1,0 +1,128 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-15",
+  "description": "政策候选监测配置。provinces 为当前监测范围，sources 为每个范围的栏目入口；新增省份时在两处追加即可。首页地区筛选按 policies.json 自动聚合，录入新省份政策后筛选会自动出现该省。",
+  "provinces": [
+    "全国",
+    "上海市",
+    "山东省",
+    "安徽省",
+    "浙江省",
+    "江苏省",
+    "四川省",
+    "内蒙古自治区"
+  ],
+  "keywords": [
+    "设施农业",
+    "设施农用地",
+    "设施用地",
+    "农业设施用地",
+    "附属设施农业用地",
+    "看护房",
+    "连栋温室",
+    "设施种植",
+    "设施养殖",
+    "农业大棚",
+    "设施畜牧业"
+  ],
+  "excludeKeywords": [
+    "招聘",
+    "招标",
+    "中标",
+    "采购",
+    "人事任免",
+    "拍卖",
+    "轨道交通",
+    "地铁",
+    "车站",
+    "建设工程设计方案",
+    "公示反馈",
+    "道路工程"
+  ],
+  "sources": [
+    {
+      "id": "mnr",
+      "name": "自然资源部 · 通知公告",
+      "province": "全国",
+      "level": "national",
+      "url": "https://www.mnr.gov.cn/gk/tzgg/"
+    },
+    {
+      "id": "moa",
+      "name": "农业农村部 · 通知公告",
+      "province": "全国",
+      "level": "national",
+      "url": "https://www.moa.gov.cn/gk/tzgg_1/"
+    },
+    {
+      "id": "sd-yjzj",
+      "name": "山东省自然资源厅 · 意见征集",
+      "province": "山东省",
+      "level": "province",
+      "url": "http://dnr.shandong.gov.cn/online_30077/yjzj/"
+    },
+    {
+      "id": "sd-home",
+      "name": "山东省自然资源厅 · 首页",
+      "province": "山东省",
+      "level": "province",
+      "url": "http://dnr.shandong.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "js-home",
+      "name": "江苏省自然资源厅 · 首页",
+      "province": "江苏省",
+      "level": "province",
+      "url": "https://zrzy.jiangsu.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "sc-home",
+      "name": "四川省自然资源厅 · 首页",
+      "province": "四川省",
+      "level": "province",
+      "url": "https://dnr.sc.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "sh-ghzyj",
+      "name": "上海市规划和自然资源局 · 首页",
+      "province": "上海市",
+      "level": "province",
+      "url": "https://ghzyj.sh.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "sh-pudong",
+      "name": "上海市浦东新区 · 政策文件",
+      "province": "上海市",
+      "level": "local",
+      "url": "https://www.pudong.gov.cn/zwgk/14518.gkml_zhzw_zcwj_qtzcxwj/"
+    },
+    {
+      "id": "zj-nynct",
+      "name": "浙江省农业农村厅 · 首页",
+      "province": "浙江省",
+      "level": "province",
+      "url": "https://nynct.zj.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "ah-home",
+      "name": "安徽省自然资源厅 · 首页",
+      "province": "安徽省",
+      "level": "province",
+      "url": "https://zrzyhghj.ah.gov.cn/",
+      "maxItems": 12
+    },
+    {
+      "id": "nmg-home",
+      "name": "内蒙古自治区自然资源厅 · 首页",
+      "province": "内蒙古自治区",
+      "level": "province",
+      "url": "https://zrzyhghj.nmg.gov.cn/",
+      "maxItems": 12
+    }
+  ]
+}
