@@ -1,0 +1,9 @@
+# 临时文件（探针页、截图、草稿）
+__t_*
+__tmp_*
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+node_modules/

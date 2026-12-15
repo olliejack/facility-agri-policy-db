@@ -1,0 +1,32 @@
+{
+  "id": "【填写：层级-地区-年份-序号，如 zj-2026-01；国家 cn-2026-01；市县 zj-hz-2026-01】",
+  "title": "【填写：政策全称，与官方原文标题逐字一致】",
+  "agency": "【填写：发文机关全称，多个机关用「、」分隔】",
+  "docNumber": "【填写：文件文号，使用六角括号，如 自然资规〔2026〕1号】",
+  "publishDate": "【填写：YYYY-MM-DD，原文成文日期或发布日期】",
+  "effectiveDate": "",
+  "expiryDate": "",
+  "level": "province",
+  "province": "【填写：省级行政区，如 浙江省；国家政策填 全国】",
+  "city": "",
+  "regionLabel": "【填写：展示用地区名，如 全国 / 浙江省 / 浙江省杭州市】",
+  "policyType": "【填写：用地管理 / 用地保障 / 备案管理 / 发展规划 / 财政补贴 / 政策答复】",
+  "status": "正式文件",
+  "validity": "effective",
+  "summary": "【填写：政策摘要，80-150 字，客观概括适用范围与核心要求，不写评价性语言】",
+  "keyPoints": [
+    {
+      "label": "【填写：条款标题，4-10 字】",
+      "content": "【填写：条款内容，摘录或忠实转述原文】"
+    }
+  ],
+  "sourceUrl": "【填写：官方原文链接，以 https:// 开头，指向文件正文页】",
+  "attachments": [],
+  "sourceType": "official_original",
+  "verificationStatus": "pending",
+  "collectedDate": "【填写：YYYY-MM-DD，录入当天日期】",
+  "relatedPolicyIds": [],
+  "revisionHistory": [],
+  "tags": ["【填写：标签，3-5 个，含地区与主题】"],
+  "isDemo": false
+}

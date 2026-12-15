@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国设施农业政策数据库｜国家与地方设施农业用地政策检索</title>
+<meta name="description" content="中国设施农业政策数据库 V2.1（正式数据版），收录 20 条经官方来源核验的国家级、省级、市县级设施农业政策，支持关键词检索，并按地区、政策类型、发布时间、文件状态、政策有效性、来源核验状态筛选；筛选条件与页码同步到地址栏，列表分页展示。">
+<meta name="theme-color" content="#123f30">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 数据提示条：载入正式数据集时由 U.syncDemoNotice 隐藏；无脚本环境下作为正式数据声明展示 -->
+<div class="demo-bar" role="note">
+  <div class="container demo-bar-inner">
+    <span class="demo-bar-tag">正式收录</span>
+    <span>本站 V2.1 已收录 <strong>20 条</strong>国家级、省级、市县级设施农业政策，逐条标注来源类型与核验状态；正式引用请以发文机关官网或政府公报发布的原文为准。</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="中国设施农业政策数据库 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 20h19"></path>
+          <path d="M4.5 20v-8.2L12 7l7.5 4.8V20"></path>
+          <path d="M12 7V3.5"></path>
+          <path d="M9.2 20v-4.6h5.6V20"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>中国设施农业政策数据库</strong>
+        <small>China Facility Agriculture Policy Database</small>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="index.html" class="is-current" aria-current="page">政策检索</a>
+      <a href="#data-note">数据说明</a>
+      <a href="#about">关于本站</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 检索区 -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">设施农业用地政策 · 检索平台</p>
+      <h1 class="hero-title">中国设施农业政策数据库</h1>
+      <p class="hero-desc">汇集国家、省级、市县三级设施农业政策文件，当前已收录 20 条经官方来源核验的国家级、省级、市县级政策，支持按地区、政策类型、发布时间、文件状态、政策有效性与来源核验状态检索，帮助设计、投资与运营团队快速定位政策依据。</p>
+
+      <form class="search-box" id="search-form" role="search" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-4.2-4.2"></path>
+          </svg>
+        </span>
+        <input id="search-input" type="search" name="q" placeholder="输入政策名称、发文机关、文号或关键词，例如「辅助设施用地」" aria-label="政策关键词搜索">
+        <button class="btn btn-primary" type="submit">检索</button>
+      </form>
+
+      <div class="hot-words">
+        <span class="hot-label">常用检索：</span>
+        <button type="button" class="chip-link" data-q="辅助设施用地">辅助设施用地</button>
+        <button type="button" class="chip-link" data-q="备案">备案</button>
+        <button type="button" class="chip-link" data-q="耕地">耕地</button>
+        <button type="button" class="chip-link" data-q="看护房">看护房</button>
+        <button type="button" class="chip-link" data-q="连栋温室">连栋温室</button>
+      </div>
+
+      <p class="hero-stats" id="hero-stats">正在载入数据…</p>
+    </div>
+  </section>
+
+  <!-- 分类入口 -->
+  <section class="container entries" aria-label="政策分类入口">
+    <button type="button" class="entry-card" data-level="national">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 4l9 5.5"></path>
+          <path d="M5 10.5V20h14v-9.5"></path>
+          <path d="M9.5 20v-5h5v5"></path>
+        </svg>
+      </span>
+      <span class="entry-body">
+        <span class="entry-title">国家政策<em data-count-level="national">—</em></span>
+        <span class="entry-desc">部委层面的用地管理规则与发展规划</span>
+      </span>
+    </button>
+    <button type="button" class="entry-card" data-level="province">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7.5l6-2.5 6 2.5 6-2.5V18l-6 2.5-6-2.5L3 20.5z"></path>
+          <path d="M9 5v13M15 7.5v13"></path>
+        </svg>
+      </span>
+      <span class="entry-body">
+        <span class="entry-title">省级政策<em data-count-level="province">—</em></span>
+        <span class="entry-desc">省级实施细则、用地保障与政策答复</span>
+      </span>
+    </button>
+    <button type="button" class="entry-card" data-level="local">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V9l5-3 5 3v11"></path>
+          <path d="M14 20V12l6-3v11"></path>
+          <path d="M2.5 20h19"></path>
+          <path d="M7 12h2M7 15.5h2M16.5 14h1.5M16.5 17h1.5"></path>
+        </svg>
+      </span>
+      <span class="entry-body">
+        <span class="entry-title">市县政策<em data-count-level="local">—</em></span>
+        <span class="entry-desc">办事指南、棚区管理细则与补助办法</span>
+      </span>
+    </button>
+  </section>
+
+  <!-- 检索主体：左侧筛选 + 右侧结果 -->
+  <div class="container search-layout" id="results">
+    <div class="filter-bar">
+      <button type="button" class="btn btn-outline" id="filter-toggle" aria-expanded="false" aria-controls="facet-panel">
+        筛选条件<span class="filter-badge" id="filter-badge" hidden>0</span>
+      </button>
+      <span class="filter-bar-note" id="filter-note"></span>
+    </div>
+
+    <aside class="facet-panel" id="facet-panel" aria-label="筛选条件">
+      <div class="facet-head">
+        <h2>筛选</h2>
+        <button type="button" class="link-btn" id="clear-filters" hidden>清除全部</button>
+      </div>
+      <div id="facets" class="facets"></div>
+      <p class="facet-tip">筛选条件可叠加使用；再次点击同一选项可取消。</p>
+    </aside>
+
+    <div class="results">
+      <div class="results-head">
+        <div>
+          <h2 class="results-title" id="result-title">最新政策</h2>
+          <p class="results-sub" id="result-sub">按发布时间倒序排列</p>
+        </div>
+        <div class="results-count" id="result-count">共 0 条</div>
+      </div>
+
+      <div class="active-filters" id="active-filters" hidden></div>
+
+      <div class="policy-list" id="policy-list" aria-live="polite">
+        <div class="state-box">正在加载政策数据…</div>
+      </div>
+
+      <nav class="pagination" id="pagination" aria-label="分页导航" hidden></nav>
+    </div>
+  </div>
+
+  <!-- 数据说明 -->
+  <section class="container note-section" id="data-note">
+    <div class="note-card">
+      <h2>数据说明与使用边界</h2>
+      <ul class="note-list">
+        <li><strong>数据性质：</strong>当前为 V2.1 正式数据版，收录 20 条国家级、省级、市县级设施农业政策，均来自各级政府部门官方网站公开信息（官方原文 17 条、官方转载 3 条）；核验状态为已核实 19 条、部分核实 1 条（沪规划资源施〔2020〕591号，全文来自官方渠道转载，尚待官网原文逐字核对）。按有效性分：现行有效 10 条、已失效 8 条、尚未生效 2 条（山东、金华金东区两份征求意见稿）。2020 年前后出台的省级用地实施细则多已到期，山东新办法仍在征求意见阶段，相关省份续期或新文件待补录。</li>
+        <li><strong>数据维护：</strong>政策数据以 JSON 格式存放于 <code>data/policies.json</code>，字段定义见 <code>docs/字段说明.md</code>，录入规则见 <code>docs/录入规范.md</code>，逐条出处见 <code>docs/数据来源清单.md</code>。每次修改后须运行 <code>node tools/check-data.js</code> 校验、<code>node tools/build-data.js</code> 同步兜底数据，并可用 <code>node tools/remind.js</code> 查看到期与核验待办。</li>
+        <li><strong>核验要求：</strong>未经核对的真实政策信息一律标记「待核实」；只有对照官方原文逐项核对后，才可改为「已核实」，并在详情页展示来源类型与收录日期。本批数据中「官方转载」指政府网站转载的全文页，原文链接均指向可访问的官方页面；征求意见稿记录在详情页单独提示「尚未生效」。</li>
+        <li><strong>使用建议：</strong>正式引用前，请以发文机关官网或政府公报发布的原文为准；本站不构成法律或行政审批依据。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="about">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h3>关于本站</h3>
+      <p>中国设施农业政策数据库（V2.1）是一个纯前端静态站点，用于收集、整理与检索国家及地方设施农业政策。数据以 JSON 文件维护，无需后端服务，可离线运行。</p>
+    </div>
+    <div class="footer-col">
+      <h3>数据概况</h3>
+      <ul>
+        <li>记录数量：<span id="footer-count">20</span> 条<span id="footer-demo-note">（正式收录数据）</span></li>
+        <li>覆盖范围：国家级 3 条、省级 14 条、市县级 3 条（上海、山东、安徽、浙江、江苏、四川、内蒙古）</li>
+        <li>数据版本：<span id="footer-version">2.1.0</span></li>
+        <li>更新日期：<span id="footer-updated">2026-12-15</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>检索能力</h3>
+      <ul>
+        <li>关键词：政策名称、发文机关、文号、摘要、条款</li>
+        <li>筛选：地区、类型、发布时间、文件状态、政策有效性、来源核验状态</li>
+        <li>标注：有效性、核验状态、关联政策、修订记录</li>
+        <li>分页：每页 8 条，支持页码跳转</li>
+        <li>链接：筛选条件与页码同步到地址栏，可直接复制分享</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© 2026 中国设施农业政策数据库 · V2.1 正式数据版</span>
+      <span>政策原文以发文机关官网或政府公报为准；本站不构成法律或行政审批依据。</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="container"><p class="state-box">本站的检索与筛选功能依赖 JavaScript，请在浏览器中启用后重新访问。</p></div>
+</noscript>
+
+<script src="js/common.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "dataset": "中国设施农业政策数据库 · 演示数据集",
+    "version": "1.2.0",
+    "schemaVersion": "1.2",
+    "updatedAt": "2026-12-15",
+    "recordCount": 10,
+    "isDemo": true,
+    "disclaimer": "本数据集全部记录均为虚构示例，用于演示检索与筛选功能。政策名称、文件文号、发文机关署名、条款内容与链接均不代表任何真实发布的政策文件，来源核验状态统一为「待核实」，请勿引用。"
+  },
+  "policies": [
+    {
+      "id": "demo-001",
+      "title": "关于规范设施农业用地管理 促进设施农业健康发展的通知",
+      "agency": "自然资源部",
+      "docNumber": "演示自然资规〔2024〕3号",
+      "publishDate": "2024-06-18",
+      "effectiveDate": "2024-07-01",
+      "expiryDate": "",
+      "level": "national",
+      "province": "全国",
+      "city": "",
+      "regionLabel": "全国",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "明确设施农业用地的范围界定与分类方式，规范乡镇备案、县级汇总上图入库的程序要求，提出辅助设施用地规模控制标准与耕地保护底线，指导省级部门细化实施标准。",
+      "keyPoints": [
+        {
+          "label": "用地范围界定",
+          "content": "设施农业用地包括作物种植、畜禽养殖、水产养殖的生产设施用地，以及直接关联的辅助设施用地，按农用地管理，不办理建设用地审批手续。"
+        },
+        {
+          "label": "备案程序",
+          "content": "经营者与乡镇政府、农村集体经济组织签订用地协议后，由乡镇政府备案，县级自然资源主管部门会同农业农村部门汇总上图入库。"
+        },
+        {
+          "label": "规模控制",
+          "content": "辅助设施用地规模应与生产规模相匹配，作物种植类、畜禽水产养殖类分别设定比例与面积上限，具体标准由省级规定。"
+        },
+        {
+          "label": "耕地保护",
+          "content": "设施农业用地占用耕地的，应落实耕地占补平衡或年度进出平衡；严禁擅自扩大用地范围、改变土地用途。"
+        },
+        {
+          "label": "监管要求",
+          "content": "建立设施农业用地台账，纳入国土空间规划「一张图」监管，对以设施农业为名建设经营性设施的行为实行常态化排查。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-001",
+      "attachments": [
+        {
+          "name": "附件1 设施农业用地备案表（样式）.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-001-1.pdf"
+        },
+        {
+          "name": "附件2 设施农业用地上图入库数据规范.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-001-2.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "tags": [
+        "设施农业用地",
+        "备案",
+        "上图入库",
+        "耕地保护"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-002",
+      "title": "关于加快推进现代设施农业高质量发展的指导意见",
+      "agency": "农业农村部",
+      "docNumber": "演示农规〔2023〕5号",
+      "publishDate": "2023-05-12",
+      "effectiveDate": "2023-06-01",
+      "expiryDate": "",
+      "level": "national",
+      "province": "全国",
+      "city": "",
+      "regionLabel": "全国",
+      "policyType": "发展规划",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "提出以节能宜机、高产高效为导向的现代设施农业发展方向，明确设施种植、设施畜牧、设施渔业和冷链物流的重点任务，要求各地在用地、金融、保险等方面配套支持政策。",
+      "keyPoints": [
+        {
+          "label": "发展目标",
+          "content": "到2030年，设施农业机械化率、土地产出率与劳动生产率显著提升，形成布局合理、绿色低碳的设施农业体系。"
+        },
+        {
+          "label": "重点任务",
+          "content": "推进老旧棚室改造升级，发展连栋温室、日光温室和集约化养殖设施，配套建设产后分拣、预冷与冷链设施。"
+        },
+        {
+          "label": "用地保障",
+          "content": "要求各地在国土空间规划中统筹设施农业用地空间，合理安排设施农业用地规模与布局。"
+        },
+        {
+          "label": "资金支持",
+          "content": "统筹涉农资金，引导社会资本投入，探索设施农业抵押融资与特色保险产品。"
+        },
+        {
+          "label": "组织实施",
+          "content": "建立部门协同推进机制，将设施农业发展情况纳入乡村振兴相关考核。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-002",
+      "attachments": [
+        {
+          "name": "附件 现代设施农业重点工程清单.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-002-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [],
+      "revisionHistory": [],
+      "tags": [
+        "现代设施农业",
+        "发展规划",
+        "连栋温室",
+        "资金保障"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-003",
+      "title": "设施农业用地备案与上图入库工作指引（征求意见稿）",
+      "agency": "自然资源部办公厅",
+      "docNumber": "演示自然资办函〔2026〕41号",
+      "publishDate": "2026-03-05",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "national",
+      "province": "全国",
+      "city": "",
+      "regionLabel": "全国",
+      "policyType": "备案管理",
+      "status": "征求意见稿",
+      "validity": "pending_effective",
+      "summary": "统一设施农业用地备案材料清单、办理时限与上图入库数据标准，明确备案信息变更、注销与年度汇交要求，对历史遗留项目提出分类处置意见。",
+      "keyPoints": [
+        {
+          "label": "材料清单",
+          "content": "备案应提交用地协议、地块位置坐标、平面布置图、生产设施与辅助设施面积明细等材料。"
+        },
+        {
+          "label": "办理时限",
+          "content": "乡镇政府自受理之日起10个工作日内完成备案，县级部门按季度汇总上图入库。"
+        },
+        {
+          "label": "数据标准",
+          "content": "统一采用2000国家大地坐标系，地块边界与设施类型须与实地一致，不得以建筑面积替代占地面积。"
+        },
+        {
+          "label": "变更与注销",
+          "content": "用地规模、用途或经营主体发生变化的，应办理变更备案；停止使用的应申请注销并恢复原地类。"
+        },
+        {
+          "label": "历史遗留问题",
+          "content": "对备案材料缺失的存量项目，按建成时间分类补办，严禁借补办之机扩大用地规模。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-003",
+      "attachments": [
+        {
+          "name": "附件 设施农业用地备案材料清单（征求意见稿）.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-003-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-001"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "备案",
+        "上图入库",
+        "数据标准",
+        "征求意见"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-004",
+      "title": "浙江省设施农业用地管理办法",
+      "agency": "浙江省自然资源厅",
+      "docNumber": "演示浙自然资规〔2024〕9号",
+      "publishDate": "2024-09-20",
+      "effectiveDate": "2024-11-01",
+      "expiryDate": "2025-05-20",
+      "level": "province",
+      "province": "浙江省",
+      "city": "",
+      "regionLabel": "浙江省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "amended",
+      "summary": "结合浙江山地丘陵与集约经营特点，细化设施农业用地分类、辅助设施用地比例上限和备案流程，明确多层养殖设施、立体栽培设施的用地认定口径。",
+      "keyPoints": [
+        {
+          "label": "分类认定",
+          "content": "将育种育苗、栽培基质处理、食用菌菌棒生产等纳入生产设施用地；将分拣包装、冷藏保鲜、农机存放纳入辅助设施用地。"
+        },
+        {
+          "label": "比例上限",
+          "content": "作物种植类辅助设施用地原则上不超过项目用地规模的6%，且不超过12亩；畜禽养殖类不超过10%，且不超过15亩。"
+        },
+        {
+          "label": "多层设施",
+          "content": "多层立体栽培、楼房化养殖按实际占地面积认定用地规模，不重复计算建筑面积。"
+        },
+        {
+          "label": "备案流程",
+          "content": "实行「乡镇受理、县级备案、省级抽查」，备案信息同步推送农业农村部门。"
+        },
+        {
+          "label": "退出机制",
+          "content": "设施农业用地停止使用后一年内应恢复原用途，由乡镇政府监督落实。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-004",
+      "attachments": [
+        {
+          "name": "附件 浙江省设施农业用地备案表.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-004-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-001"
+      ],
+      "revisionHistory": [
+        {
+          "date": "2025-05-20",
+          "summary": "修订辅助设施用地比例上限与备案时限，本版本自修订文件施行之日起停止执行。",
+          "docNumber": "演示浙自然资规〔2025〕6号",
+          "relatedId": null
+        }
+      ],
+      "tags": [
+        "浙江",
+        "辅助设施用地",
+        "备案",
+        "多层养殖"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-005",
+      "title": "关于保障设施农业合理用地需求的通知",
+      "agency": "山东省自然资源厅、山东省农业农村厅",
+      "docNumber": "演示鲁自然资发〔2025〕7号",
+      "publishDate": "2025-04-10",
+      "effectiveDate": "2025-05-01",
+      "expiryDate": "",
+      "level": "province",
+      "province": "山东省",
+      "city": "",
+      "regionLabel": "山东省",
+      "policyType": "用地保障",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "针对设施蔬菜、设施畜牧大省的用地矛盾，提出在年度用地计划中单列设施农业用地指标、简化备案材料、支持老旧棚区集中改造的保障措施。",
+      "keyPoints": [
+        {
+          "label": "指标保障",
+          "content": "各市在年度土地利用计划中安排一定比例用于设施农业，重点项目实行清单管理。"
+        },
+        {
+          "label": "简化材料",
+          "content": "连片改造项目可统一编制勘测定界成果，分户备案时不再重复提交。"
+        },
+        {
+          "label": "存量挖潜",
+          "content": "支持利用废弃工矿用地、闲置设施用地集中建设标准化棚区。"
+        },
+        {
+          "label": "部门协同",
+          "content": "建立自然资源、农业农村、生态环境部门联合会商机制，备案信息按月共享。"
+        },
+        {
+          "label": "监督问责",
+          "content": "对以设施农业名义违规建设住宅、餐饮等经营性设施的行为严肃查处。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-005",
+      "attachments": [
+        {
+          "name": "附件 设施农业重点项目用地清单（样表）.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-005-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-001"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "山东",
+        "用地指标",
+        "设施蔬菜",
+        "存量挖潜"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-006",
+      "title": "江苏省设施农业用地备案实施细则",
+      "agency": "江苏省自然资源厅",
+      "docNumber": "演示苏自然资规〔2023〕12号",
+      "publishDate": "2023-11-08",
+      "effectiveDate": "2024-01-01",
+      "expiryDate": "2025-12-31",
+      "level": "province",
+      "province": "江苏省",
+      "city": "",
+      "regionLabel": "江苏省",
+      "policyType": "备案管理",
+      "status": "正式文件",
+      "validity": "repealed",
+      "summary": "统一全省设施农业用地备案的受理条件、材料格式、办理流程与档案管理要求，明确备案与设施建设、竣工验收的衔接关系。",
+      "keyPoints": [
+        {
+          "label": "受理条件",
+          "content": "用地协议须经农村集体经济组织成员会议或成员代表会议讨论同意并公示。"
+        },
+        {
+          "label": "材料格式",
+          "content": "统一使用省定备案表、用地协议示范文本和平面布置图绘制规范。"
+        },
+        {
+          "label": "办理流程",
+          "content": "乡镇受理初审、县级复核备案，全流程在省级政务平台留痕。"
+        },
+        {
+          "label": "竣工验收",
+          "content": "设施建成后由乡镇组织核验，实际用地与备案不一致的不予通过。"
+        },
+        {
+          "label": "档案管理",
+          "content": "备案材料按项目建档，保存期限不少于设施存续期。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-006",
+      "attachments": [
+        {
+          "name": "附件1 江苏省设施农业用地备案表.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-006-1.pdf"
+        },
+        {
+          "name": "附件2 用地协议示范文本.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-006-2.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-001"
+      ],
+      "revisionHistory": [
+        {
+          "date": "2025-03-01",
+          "summary": "修订备案办理时限与竣工验收条款，备案时限由10个工作日调整为5个工作日。",
+          "docNumber": "演示苏自然资规〔2025〕3号",
+          "relatedId": null
+        },
+        {
+          "date": "2025-12-31",
+          "summary": "被新版实施细则替代，本文件废止。",
+          "docNumber": "演示苏自然资规〔2025〕11号",
+          "relatedId": null
+        }
+      ],
+      "tags": [
+        "江苏",
+        "备案",
+        "用地协议",
+        "竣工验收"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-007",
+      "title": "关于设施农业用地备案有关问题的政策答复",
+      "agency": "四川省自然资源厅",
+      "docNumber": "演示川自然资函〔2025〕318号",
+      "publishDate": "2025-12-15",
+      "effectiveDate": "2025-12-15",
+      "expiryDate": "",
+      "level": "province",
+      "province": "四川省",
+      "city": "",
+      "regionLabel": "四川省",
+      "policyType": "政策答复",
+      "status": "政策答复",
+      "validity": "effective",
+      "summary": "就基层反映的设施农业用地备案范围、看护房面积认定、设施农业用地占用永久基本农田补划等七类问题作出统一答复口径。",
+      "keyPoints": [
+        {
+          "label": "备案范围",
+          "content": "单纯用于农资农机存放、晾晒的场地，符合标准的可纳入辅助设施用地备案。"
+        },
+        {
+          "label": "看护房标准",
+          "content": "看护房按单层建设，面积计入辅助设施用地规模，不得设置居住功能。"
+        },
+        {
+          "label": "永久基本农田",
+          "content": "设施农业用地原则上不得占用永久基本农田，确需占用的按规定补划。"
+        },
+        {
+          "label": "灾后重建",
+          "content": "因灾损毁设施在原址重建的，可简化备案材料，但不得扩大用地规模。"
+        },
+        {
+          "label": "答复效力",
+          "content": "本答复作为市县办理同类问题的参考口径，不作为行政决定依据。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-007",
+      "attachments": [
+        {
+          "name": "附件 常见问题答复口径汇总.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-007-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-001"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "四川",
+        "政策答复",
+        "看护房",
+        "永久基本农田"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-008",
+      "title": "杭州市设施农业用地备案办事指南",
+      "agency": "杭州市农业农村局、杭州市规划和自然资源局",
+      "docNumber": "演示杭农〔2025〕26号",
+      "publishDate": "2025-07-22",
+      "effectiveDate": "2025-08-01",
+      "expiryDate": "",
+      "level": "local",
+      "province": "浙江省",
+      "city": "杭州市",
+      "regionLabel": "浙江省杭州市",
+      "policyType": "备案管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "面向设施农业经营主体的办事指引，列明备案材料清单、办理窗口、办理时限、常见退件原因和线上申报入口，并附备案表填写示例。",
+      "keyPoints": [
+        {
+          "label": "办理方式",
+          "content": "线上通过市级政务服务平台提交，线下可到乡镇便民服务中心窗口办理。"
+        },
+        {
+          "label": "材料清单",
+          "content": "申请表、用地协议、身份证明、勘测定界图、设施平面布置图各一份。"
+        },
+        {
+          "label": "办理时限",
+          "content": "材料齐全的5个工作日内完成备案，需要现场核查的延长至10个工作日。"
+        },
+        {
+          "label": "常见退件",
+          "content": "用地协议未经公示、平面图未标注设施类型与面积、坐标与实地不符。"
+        },
+        {
+          "label": "咨询渠道",
+          "content": "公布市、区两级业务咨询电话与办理进度查询方式。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-008",
+      "attachments": [
+        {
+          "name": "附件 杭州市设施农业用地备案表（填写示例）.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-008-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-004"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "杭州",
+        "办事指南",
+        "备案材料",
+        "政务服务"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-009",
+      "title": "寿光市设施蔬菜大棚用地管理实施细则",
+      "agency": "寿光市自然资源和规划局",
+      "docNumber": "演示寿自然资发〔2024〕4号",
+      "publishDate": "2024-03-14",
+      "effectiveDate": "2024-04-01",
+      "expiryDate": "",
+      "level": "local",
+      "province": "山东省",
+      "city": "寿光市",
+      "regionLabel": "山东省寿光市",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "effective",
+      "summary": "针对蔬菜大棚集中区特点，明确日光温室、大拱棚的用地认定、看护房与卷帘机等附属设施配置标准，规范棚区道路与排水沟渠用地。",
+      "keyPoints": [
+        {
+          "label": "棚体认定",
+          "content": "日光温室、大拱棚的墙体与棚架占地按生产设施用地认定，不办理建设用地审批。"
+        },
+        {
+          "label": "附属设施",
+          "content": "每栋大棚允许配建一处看护房，单层、面积不超过15平方米；卷帘机、水泵等设备用房合并设置。"
+        },
+        {
+          "label": "棚区配套",
+          "content": "棚间道路宽度不超过4米，排水沟渠按实际需要设置，不得超标硬化。"
+        },
+        {
+          "label": "备案要求",
+          "content": "以园区为单位整体备案，分户经营主体在备案表中列明。"
+        },
+        {
+          "label": "复垦责任",
+          "content": "大棚拆除后由经营主体负责恢复耕作层，验收合格后退还复垦保证金。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-009",
+      "attachments": [
+        {
+          "name": "附件 日光温室用地面积核算表.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-009-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-005"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "寿光",
+        "日光温室",
+        "看护房",
+        "复垦"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "demo-010",
+      "title": "成都市现代设施农业建设项目补助实施细则（征求意见稿）",
+      "agency": "成都市农业农村局",
+      "docNumber": "演示成农函〔2026〕205号",
+      "publishDate": "2026-11-28",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "local",
+      "province": "四川省",
+      "city": "成都市",
+      "regionLabel": "四川省成都市",
+      "policyType": "财政补贴",
+      "status": "征求意见稿",
+      "validity": "pending_effective",
+      "summary": "拟对新建连栋温室、老旧棚室改造、设施装备提升三类项目给予分类补助，明确补助比例、申报条件、验收标准和资金拨付程序。",
+      "keyPoints": [
+        {
+          "label": "补助范围",
+          "content": "新建连栋温室、标准化养殖设施、老旧棚室改造及水肥一体化、环境控制等装备提升。"
+        },
+        {
+          "label": "补助标准",
+          "content": "按项目投资额的一定比例给予补助，单个项目设补助上限，具体比例分档确定。"
+        },
+        {
+          "label": "申报条件",
+          "content": "项目须完成设施农业用地备案，经营主体信用良好，同一项目不得重复享受财政资金。"
+        },
+        {
+          "label": "验收拨付",
+          "content": "实行先建后补，验收合格并公示无异议后按程序拨付资金。"
+        },
+        {
+          "label": "意见反馈",
+          "content": "征求意见期限30日，可通过书面或电子邮件方式反馈意见。"
+        }
+      ],
+      "sourceUrl": "https://www.example.com/demo/policy/demo-010",
+      "attachments": [
+        {
+          "name": "附件 设施农业建设项目补助申报表（征求意见稿）.pdf",
+          "url": "https://www.example.com/demo/attachment/demo-010-1.pdf"
+        }
+      ],
+      "sourceType": "demo",
+      "verificationStatus": "pending",
+      "collectedDate": "2026-12-14",
+      "relatedPolicyIds": [
+        "demo-002"
+      ],
+      "revisionHistory": [],
+      "tags": [
+        "成都",
+        "财政补贴",
+        "连栋温室",
+        "征求意见"
+      ],
+      "isDemo": true
+    }
+  ]
+}
