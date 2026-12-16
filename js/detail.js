@@ -6,6 +6,7 @@
    V2.0 新增：来源链接卡片随来源类型切换（官方原文 / 官方转载 / 其他）；
              「部分核实」记录给出针对性的核验说明
    V2.1 新增：征求意见稿记录显示「尚未生效」声明
+   V3.1 新增：「政策原文」区块——有逐字全文则折叠展示，无全文则提示并引导至官方链接
    ============================================================= */
 (function () {
   'use strict';
@@ -137,6 +138,31 @@
     return '';
   }
 
+  /** 政策原文：有逐字全文则折叠展示；无全文则明确提示去官网，不把整理要点冒充原文 */
+  function originalTextHtml(p) {
+    var t = p.originalText || '';
+    var src = p.originalTextSource || p.sourceUrl || '';
+    if (t.length >= 120) {
+      return '' +
+        '<section class="detail-block">' +
+          '<h2 class="block-title">政策原文</h2>' +
+          '<p class="results-sub">以下为从官方网页提取的逐字正文，仅供阅读；正式引用请以发文机关官网原文为准。</p>' +
+          '<details class="original-text">' +
+            '<summary>展开阅读原文全文（约 ' + t.length + ' 字）</summary>' +
+            '<div class="original-body">' + U.escapeHtml(t) + '</div>' +
+          '</details>' +
+          (src ? '<p class="results-sub"><a href="' + U.escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">在官网查看原文 ↗</a></p>' : '') +
+        '</section>';
+    }
+    return '' +
+      '<section class="detail-block">' +
+        '<h2 class="block-title">政策原文</h2>' +
+        '<div class="callout callout-demo">' +
+          '<strong>本站未收录该政策逐字全文。</strong>本页展示的是依据官方原文整理的摘要与关键条款，不能替代原文。请点击下方「原文与附件」中的官方链接查阅完整文本。' +
+        '</div>' +
+      '</section>';
+  }
+
   function pagerHtml(p, label, dir) {
     if (!p) return '';
     return '' +
@@ -223,6 +249,8 @@
           '<h2 class="block-title">关键条款</h2>' +
           '<ol class="keypoints">' + keypointsHtml + '</ol>' +
         '</section>' +
+
+        originalTextHtml(p) +
 
         '<section class="detail-block">' +
           '<h2 class="block-title">原文与附件</h2>' +

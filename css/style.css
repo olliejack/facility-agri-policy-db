@@ -525,6 +525,28 @@ mark { background: #fbeeb8; color: inherit; padding: 0 1px; border-radius: 2px; 
   padding: 16px 20px;
 }
 
+.original-text {
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: #fff; overflow: hidden;
+}
+.original-text > summary {
+  cursor: pointer; padding: 13px 18px;
+  font-size: 14px; font-weight: 600; color: var(--green-800);
+  background: var(--green-50);
+  list-style: none; user-select: none;
+}
+.original-text > summary::-webkit-details-marker { display: none; }
+.original-text > summary::before { content: "+ "; font-weight: 700; }
+.original-text[open] > summary::before { content: "\2212 "; }
+.original-text > summary:hover { background: var(--green-100); }
+.original-body {
+  padding: 18px 20px 22px;
+  font-size: 14px; line-height: 2; color: var(--ink-2);
+  white-space: pre-wrap; word-wrap: break-word;
+  max-height: 620px; overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
 .keypoints { border-top: 1px solid var(--line); counter-reset: kp; }
 .keypoints li {
   display: flex; gap: 16px;
