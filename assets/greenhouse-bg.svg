@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f6f0"/>
+      <stop offset="0.62" stop-color="#eef2e9"/>
+      <stop offset="1" stop-color="#dfe7dc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#d6e1d5" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbd8c7"/>
+      <stop offset="1" stop-color="#b7c8b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- 远山 -->
+  <path d="M0 500 L150 420 L280 470 L430 380 L600 460 L760 400 L940 470 L1120 390 L1320 460 L1480 410 L1600 470 L1600 620 L0 620Z" fill="#dbe4da" opacity="0.7"/>
+  <path d="M0 560 L180 490 L360 545 L560 470 L760 540 L980 480 L1200 550 L1420 490 L1600 545 L1600 680 L0 680Z" fill="#cddacb" opacity="0.55"/>
+  <!-- 温室群（透视连栋） -->
+  <g opacity="0.85">
+    <!-- 左后温室 -->
+    <g transform="translate(-60,470) scale(0.75)">
+      <path d="M0 180 L0 60 Q160 -30 320 60 L320 180Z" fill="url(#glass)" stroke="#9fb6a2" stroke-width="2"/>
+      <path d="M0 60 Q160 -30 320 60 M80 20 L80 180 M160 4 L160 180 M240 20 L240 180" fill="none" stroke="#a8bda9" stroke-width="1.5"/>
+      <path d="M0 120 L320 120" stroke="#a8bda9" stroke-width="1.2"/>
+    </g>
+    <!-- 主温室 -->
+    <g transform="translate(120,520)">
+      <path d="M0 230 L0 80 Q300 -40 600 80 L600 230Z" fill="url(#glass)" stroke="#8fa98f" stroke-width="2.5"/>
+      <path d="M0 80 Q300 -40 600 80" fill="none" stroke="#7f9b82" stroke-width="2.5"/>
+      <path d="M100 34 L100 230 M200 6 L200 230 M300 -4 L300 230 M400 6 L400 230 M500 34 L500 230" fill="none" stroke="#9db49d" stroke-width="1.5"/>
+      <path d="M0 140 L600 140 M0 190 L600 190" stroke="#a9bda8" stroke-width="1.2"/>
+      <!-- 内部作物行 -->
+      <g stroke="#8fae90" stroke-width="1" opacity="0.6">
+        <path d="M40 230 L120 150 M120 230 L180 150 M200 230 L240 150 M280 230 L300 150 M360 230 L360 150 M440 230 L420 150 M520 230 L480 150"/>
+      </g>
+    </g>
+    <!-- 右后温室 -->
+    <g transform="translate(760,490) scale(0.85)">
+      <path d="M0 200 L0 70 Q260 -20 520 70 L520 200Z" fill="url(#glass)" stroke="#9fb6a2" stroke-width="2"/>
+      <path d="M0 70 Q260 -20 520 70 M130 22 L130 200 M260 6 L260 200 M390 22 L390 200" fill="none" stroke="#a8bda9" stroke-width="1.5"/>
+      <path d="M0 130 L520 130" stroke="#a8bda9" stroke-width="1.2"/>
+    </g>
+  </g>
+  <!-- 田地前景 -->
+  <path d="M0 700 Q400 660 800 700 T1600 690 L1600 900 L0 900Z" fill="url(#field)"/>
+  <g stroke="#a3b99f" stroke-width="1.2" opacity="0.5" fill="none">
+    <path d="M0 760 Q400 720 800 760 T1600 750"/>
+    <path d="M0 820 Q400 780 800 820 T1600 810"/>
+    <path d="M120 900 L200 720 M360 900 L400 715 M600 900 L610 712 M840 900 L820 714 M1080 900 L1030 718 M1320 900 L1240 724"/>
+  </g>
+</svg>

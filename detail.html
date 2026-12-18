@@ -7,37 +7,32 @@
 <meta name="description" content="设施农业政策详情页：发文机关、文件文号、发布日期、实施日期、失效日期、政策地区、政策类型、文件状态、政策有效性、来源类型与核验状态、政策摘要、关键条款、关联政策、历史修订记录、原文与附件链接。">
 <meta name="theme-color" content="#123f30">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v4.css">
+<style>
+/* 详情页正文沿用 style.css，仅让 V4 导航与页面底色生效 */
+body.detail-v4{background:var(--paper)}
+body.detail-v4 .v4-header{background:rgba(250,249,245,.96)}
+body.detail-v4 .detail-wrap{width:min(1080px,calc(100% - 48px));margin:0 auto;padding:36px 0 64px}
+body.detail-v4 .site-footer{background:var(--green-900);color:#e8efe9}
+body.detail-v4 .site-footer .footer-bottom-inner{width:min(1080px,calc(100% - 48px));margin:0 auto}
+@media(max-width:680px){body.detail-v4 .detail-wrap{width:calc(100% - 28px)}}
+</style>
 </head>
-<body>
+<body class="detail-v4">
 
-<!-- 数据提示条：载入正式数据集时由 U.syncDemoNotice 隐藏；无脚本环境下作为正式数据声明展示 -->
-<div class="demo-bar" role="note">
-  <div class="container demo-bar-inner">
-    <span class="demo-bar-tag">正式收录</span>
-    <span>本站 V3.0 收录 <strong>46 条政策</strong>，覆盖 31 个省级行政区；现行有效 27 条、征求意见稿 3 条、已失效 16 条，全部明确标注有效性；正式引用请以发文机关官网原文为准。</span>
-  </div>
-</div>
-
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="中国设施农业政策数据库 首页">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2.5 20h19"></path>
-          <path d="M4.5 20v-8.2L12 7l7.5 4.8V20"></path>
-          <path d="M12 7V3.5"></path>
-          <path d="M9.2 20v-4.6h5.6V20"></path>
-        </svg>
-      </span>
-      <span class="brand-text">
+<header class="v4-header">
+  <div class="v4-container v4-header-inner">
+    <a class="v4-brand" href="index.html" aria-label="中国设施农业政策数据库 首页">
+      <span class="v4-brand-text">
         <strong>中国设施农业政策数据库</strong>
-        <small>China Facility Agriculture Policy Database</small>
+        <small>Facility Agriculture Policy Database</small>
       </span>
     </a>
-    <nav class="header-nav" aria-label="主导航">
-      <a href="index.html">政策检索</a>
-      <a href="index.html#data-note">数据说明</a>
-      <a href="index.html#about">关于本站</a>
+    <nav class="v4-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="policies.html">政策查询</a>
+      <a href="index.html#overview">数据概览</a>
+      <a href="index.html#about">关于我们</a>
     </nav>
   </div>
 </header>
@@ -51,7 +46,7 @@
 <footer class="site-footer">
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span>© 2026 中国设施农业政策数据库 · V3.0 全国政策扩展版</span>
+      <span>© 2026 中国设施农业政策数据库 · V4.0</span>
       <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
     </div>
   </div>
