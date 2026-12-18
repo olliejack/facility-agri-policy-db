@@ -1,13 +1,15 @@
-# 中国设施农业政策数据库 · V3.0（全国政策扩展版：31 省级行政区 + 失效政策标注）
+# 中国设施农业政策数据库 · V4.0（全国政策地图版：交互式省级 SVG 地图）
 
 一个纯前端的设施农业用地政策检索站点，用于收集、整理和检索国家、省级、市县三级设施农业政策文件。
 
 - **技术栈**：原生 HTML + CSS + JavaScript，无框架、无构建、无后端
-- **数据格式**：JSON（`data/policies.json`，Schema 1.2，25 个字段；V3.0 未改动数据结构，数据版本 `3.0.0`）
+- **数据格式**：JSON（`data/policies.json`，Schema 1.2，25 个字段；V4.0 未改动数据结构与政策内容，数据版本仍为 `3.0.0`）
 - **运行方式**：双击 `index.html` 即可，或使用任意静态服务器
 - **线上地址**：**https://olliejack.github.io/facility-agri-policy-db/**（GitHub Pages，仓库 `olliejack/facility-agri-policy-db` 的 `main` 分支根目录；无自有域名，推送后自动重建发布）
 - **当前数据**：**46 条政策**（国家级 2 条、省级 31 条、市县级 3 条），覆盖 31 个省级行政区（含北京、天津、河北、山西、内蒙古、辽宁、吉林、黑龙江、上海、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、四川、云南等）；现行有效 27 条、征求意见稿 3 条、已失效 16 条；明细见 `docs/数据来源清单.md`
+- **V4.0 重点**：首页重做为「全国政策地图」——34 省级行政区交互式 SVG（含台湾、港澳、南海诸岛附图）、hover 政策信息卡、点击进省份页；新增 `province.html`（省份政策详情）、重做 `policies.html`（名称/文号/机关/类别/有效性检索）；`detail.html` 适配 V4 导航。地图着色、统计数字、最新动态、省份页、查询页全部由同一份 `data/policies.json` 实时计算，无硬编码。
 - **V3.0 重点**：按用户要求将网站扩展为全国政策数据基础——① 读取本地政策资料文件夹（只读）提取 41 份 Word/Excel 文档文本；② 网络检索全部省级行政区政策原文并逐条核实（三组并行检索）；③ **失效政策重新收录并明确标注「已失效」**（用户口径变更），含有效期届满日期与失效依据；④ 政策覆盖从 7 个省级行政区扩展到 31 个（全国大陆省级行政区全覆盖）；⑤ 保留 V2.2 已补录的上海 2026-11-19 征求意见稿与 146 号文官方原文。不新增页面版式，不做自动采集。
+- **V4.0 新增文件**：`assets/china-provinces.svg`（34 省级 + 南海附图）、`assets/greenhouse-bg.svg`、`data/provinces.json`（adcode↔名称映射）、`data/china-map.js` / `data/provinces.js`（file:// 兜底，由 `tools/build-map.js` 生成）、`css/v4.css`、`js/map.js`、`js/home.js`、`province.html`、`policies.html`。
 - **保留能力（V1.1～V2.1）**：Schema 1.2 数据基础、数据校验脚本、录入规范、维护提醒脚本、有效性与核验筛选、筛选条件与页码写回地址栏、列表分页、详情页返回还原、GitHub Pages 线上发布、本地候选抓取脚本
 
 > ⚠️ 数据口径：46 条记录中已核实 39 条、部分核实 5 条、待核实 2 条；现行有效 27 条、尚未生效 3 条（上海、山东、金华金东区征求意见稿，不能作为审批或备案依据）、**已失效 16 条**（明确标注失效日期，仅供沿革参考，不能作为现行审批依据）。部分记录因官方原文未在官网检得，标为部分核实或待核实并注明来源性质。原演示数据见 `data/archive/policies-demo-v1.3.json`，不参与展示。正式引用请以发文机关官网原文为准。
@@ -20,21 +22,32 @@
 facility-agri-policy-db/
 ├── .github/
 │   └── workflows/
-│       └── monitor.yml                云端每日校验 + 提醒报告（不抓取，见第十三节）
+│       └── monitor.yml                云端每日校验 + 提醒报告（不抓取，见第十四节）
 ├── .gitignore                         忽略临时探针 / 截图 / 日志
 ├── .nojekyll                          告知 GitHub Pages 跳过 Jekyll 处理
-├── index.html                        首页：检索、筛选、最新政策列表
-├── detail.html                       详情页：按 ?id= 渲染完整政策信息
+├── index.html                        V4.0 首页：全国地图 + 统计 + 分类 + 最新动态
+├── detail.html                       政策详情页：V4 导航 + V3 正文结构（原文折叠区块保留）
+├── province.html                     省份政策页：按 ?code= 分组展示现行/征求/失效
+├── policies.html                     政策查询页：名称/文号/机关/类别/有效性检索
+├── assets/
+│   ├── china-provinces.svg           34 省级行政区交互地图 + 南海诸岛附图（阿里云 DataV 源）
+│   └── greenhouse-bg.svg             首页温室背景（纯 SVG）
 ├── css/
-│   └── style.css                     全站样式（变量、组件、响应式、打印）
+│   ├── v4.css                        V4.0 首页/省份页/查询页视觉 + 详情页导航覆盖
+│   └── style.css                     V3 详情页正文样式（detail.html 两表叠加使用）
 ├── js/
 │   ├── common.js                     公共工具：转义、日期、高亮、徽标、枚举中文名
 │   ├── data.js                       数据加载器（fetch + file:// 兜底）
-│   ├── app.js                        首页逻辑：检索、筛选、列表渲染
-│   └── detail.js                     详情页逻辑：字段渲染、关联政策、修订记录、翻页
+│   ├── map.js                        地图交互：SVG 注入、hover 卡片、着色、缩放、移动端点击
+│   ├── home.js                       首页渲染：统计/最新动态/概览（全部由 JSON 计算）
+│   ├── app.js                        V3 首页检索逻辑（保留，供回退参考）
+│   └── detail.js                     详情页逻辑：字段渲染、原文折叠、关联政策、翻页
 ├── data/
 │   ├── policies.json                 唯一数据源，手工维护（当前 46 条政策，含失效标注）
 │   ├── policies.js                   由 tools/build-data.js 自动生成，勿手工编辑
+│   ├── provinces.json                省份映射：adcode ↔ 中文名 ↔ 英文名（不含政策数据）
+│   ├── provinces.js                  省份映射的 file:// 兜底（由 build-map.js 生成）
+│   ├── china-map.js                  SVG 字符串的 file:// 兜底（由 build-map.js 生成）
 │   ├── candidates.json               自动生成的政策候选（未核实，仅作线索）
 │   └── archive/
 │       ├── policies-demo-v1.3.json   V1.3 演示数据集归档（10 条虚构示例）
@@ -50,6 +63,7 @@ facility-agri-policy-db/
 │   ├── check-data.js                 数据检查脚本（独立运行，无依赖）
 │   ├── remind.js                     数据维护提醒脚本：到期、转正、核验超期
 │   ├── build-data.js                 JSON → JS 转换脚本
+│   ├── build-map.js                  SVG/省份映射 → file:// 兜底 JS 生成脚本
 │   ├── scan-sources.js               政策候选发现脚本
 │   ├── daily-update.js               本地一键更新：抓取 + 校验 + 提醒 + 提交推送
 │   └── monitor-config.json           监测范围与栏目源配置（可扩展省份）
@@ -365,7 +379,7 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 1. **数据覆盖面**：当前收录 46 条政策（国家级 2、省级 31、市县级 3），覆盖 31 个省级行政区；仍有广西、海南、重庆、贵州、西藏、陕西、甘肃、青海、宁夏、新疆等省份未收录或仅命中新闻线索，待后续补充。详见 `docs/数据来源清单.md`。
 2. **相关性排序**：结果固定按发布日期倒序，关键词命中位置与频次不参与排序；数据量增大后建议增加「按相关度」排序项。
 3. **JSON Schema**：目前校验规则集中在 `check-data.js`，尚未输出标准 JSON Schema 供编辑器自动补全。
-4. **提醒推送渠道**：已接入 GitHub Actions 每日定时扫描与候选/提醒报告（见第十三节），但尚未接入邮件或微信推送；需到仓库 Actions 页面或候选清单查看。
+4. **提醒推送渠道**：已接入 GitHub Actions 每日定时扫描与候选/提醒报告（见第十四节），但尚未接入邮件或微信推送；需到仓库 Actions 页面或候选清单查看。
 5. **附件本地化、导出（CSV/PDF）、后台录入界面、政策对照阅读**：均未实现。
 
 ---
@@ -389,7 +403,17 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 
 ---
 
-## 十二、自检结论（V3.0）
+## 十二、V4.0 地图与数据联动说明
+
+- **单一数据源**：`data/policies.json` 是唯一政策数据。首页统计（总数/现行/覆盖省份）、地图着色、hover 卡片、最新动态、省份页、查询页均由 `PolicyData.load()` 实时计算，不在前端写死任何数字。加载失败时显示明确错误提示，不展示虚假统计。
+- **地图与数据分离**：地图几何在 `assets/china-provinces.svg`，省份名称/代码映射在 `data/provinces.json`（只含 adcode / 中文名 / 英文名 / 中心点，不含任何政策数据），政策在 `data/policies.json`。三者通过 `province` 中文名关联，不重复维护政策信息。
+- **地图来源与合规**：阿里云 DataV.GeoAtlas 中国省级行政区（`https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json`），34 个省级行政区（含台湾省、香港、澳门）+ 南海断续线附图，均为独立可交互 SVG path。使用国内数据源，未使用 Google / OSM / Mapbox 等境外底图。
+- **地图交互**：桌面 hover 显示政策信息卡（省份名、政策总数、现行有效数、最新发布日期、最多 2 条政策名、查看入口）；点击省份进入 `province.html?code=<adcode>`；移动端点击显示卡片再进入；按钮与 Ctrl+滚轮缩放；键盘 Tab/Enter 可操作。
+- **已修复的数据缺陷**：源 GeoJSON 中内蒙古 Polygon 外环仅 2 点、1913 点在内环，初版转换只取外环导致内蒙古缺失；已改为遍历全部 ring，34 省完整。
+- **file:// 兼容**：`data/china-map.js` 与 `data/provinces.js` 是 SVG / 映射的脚本兜底，双击 `index.html` 也能显示地图；线上用 fetch 加载 SVG 与 JSON。修改地图或省份映射后须运行 `node tools/build-map.js` 重新生成兜底文件。
+
+---
+## 十三、自检结论（V3.0 数据与交互）
 
 已在 Chrome（`file://` 直接打开）与 Node.js 22 下实测：
 
@@ -421,7 +445,7 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 - 桌面版式与 V2.2 一致，失效徽标与核验徽标显示正常，无重叠或截断
 
 ---
-## 十三、线上发布与自动更新
+## 十四、线上发布与自动更新
 
 ### 线上发布
 
@@ -463,4 +487,4 @@ schtasks /Create /TN "FAPD Daily Policy Scan" /SC DAILY /ST 08:30 /TR "\"C:\Prog
 
 ---
 
-© 2026 中国设施农业政策数据库 · V3.0 全国政策扩展版
+© 2026 中国设施农业政策数据库 · V4.0 全国政策地图版
