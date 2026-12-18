@@ -77,7 +77,7 @@
     ALL=d.policies;
     var seen={},types={};
     ALL.forEach(function(p){
-      if(p.province&&p.province!=='全国')seen[p.province]=1;
+      if(p.province)seen[p.province]=1;
       if(p.policyType)types[p.policyType]=1;
     });
     Object.keys(seen).sort().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;pv.appendChild(o)});

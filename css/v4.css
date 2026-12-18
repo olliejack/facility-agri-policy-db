@@ -56,6 +56,8 @@ button,input{font-family:inherit}
 .v4-stat strong{display:block;font-family:"Songti SC",serif;font-size:34px;line-height:1;color:var(--green-900);font-weight:600}
 .v4-stat span{display:block;margin-top:8px;font-size:12px;color:var(--ink-2)}
 .v4-hero-hint{margin:26px 0 0;font-size:12.5px;color:var(--ink-2)}
+.v4-national-link{color:var(--green-700);font-weight:600;border-bottom:1px solid var(--green-500)}
+.v4-national-link:hover{color:var(--green-900)}
 
 /* ---------- 地图 ---------- */
 .v4-map-wrap{position:relative;height:560px;display:flex;align-items:center;justify-content:center}
