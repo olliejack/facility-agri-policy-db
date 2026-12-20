@@ -26,7 +26,10 @@ jobs:
           node-version: '22'
 
       - name: 数据校验
-        run: node tools/check-data.js
+        run: node tools/check-data.js --strict
+
+      - name: README 统计校验
+        run: node tools/check-readme.js
 
       - name: 维护提醒
         run: node tools/remind.js | tee remind-report.txt

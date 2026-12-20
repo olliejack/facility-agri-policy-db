@@ -22,17 +22,21 @@
   var scale = 1;
   var isTouch = false;
 
-  /* ---------- 数据聚合：全部来自同一套政策 JSON ---------- */
+  /* ---------- 数据聚合：全部来自同一套政策 JSON（V4.1 统一用 PolicyStats 口径） ---------- */
   function aggregate(policies) {
+    if (window.PolicyStats && window.PolicyStats.byProvince) {
+      return window.PolicyStats.byProvince(policies);
+    }
     var map = {};
     policies.forEach(function (p) {
       var name = p.province;
       if (!name || name === '全国') return;              // 全国政策不归入任何省份
-      if (!map[name]) map[name] = { all: [], effective: 0, latest: '' };
+      if (!map[name]) map[name] = { all: [], effective: 0, needsVerify: 0, latestPublish: '' };
       map[name].all.push(p);
       if (p.validity === 'effective') map[name].effective++;
+      if (p.verificationStatus && p.verificationStatus !== 'verified') map[name].needsVerify++;
       var d = p.publishDate || '';
-      if (d > map[name].latest) map[name].latest = d;
+      if (d > map[name].latestPublish) map[name].latestPublish = d;
     });
     Object.keys(map).forEach(function (name) {
       map[name].top2 = map[name].all.slice(0, 2);
@@ -93,13 +97,14 @@
       (meta.nameEn ? '<small>' + esc(meta.nameEn) + '</small>' : '') + '</div>';
 
     if (!d) {
-      html += '<p class="v4-card-empty">数据库暂无该地区政策资料</p>' +
+      html += '<p class="v4-card-empty">本站暂未收录该地区政策资料（不代表该地区没有相关政策）</p>' +
         '<a class="v4-card-link" href="policies.html?province=' + encodeURIComponent(meta.name) + '">查看该地区政策 →</a>';
     } else {
       html += '<div class="v4-card-nums">' +
         '<span><b>' + d.all.length + '</b> 政策总数</span>' +
         '<span><b>' + d.effective + '</b> 现行有效</span>' +
-        '<span>' + fmtDate(d.latest) + ' 最新发布</span>' +
+        '<span><b>' + (d.needsVerify || 0) + '</b> 待核验（部分核实 / 待核实 / 存疑）</span>' +
+        '<span>' + fmtDate(d.latestPublish || d.latest) + ' 最新发布</span>' +
       '</div>';
       html += '<ul class="v4-card-titles">';
       d.top2.forEach(function (p) {

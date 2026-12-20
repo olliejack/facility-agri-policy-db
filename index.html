@@ -31,7 +31,7 @@
       <a href="index.html" class="is-current" aria-current="page">首页</a>
       <a href="policies.html">政策查询</a>
       <a href="index.html#overview">数据概览</a>
-      <a href="index.html#about">关于我们</a>
+      <a href="index.html#about">关于本站</a>
     </nav>
     <form class="v4-search" action="policies.html" method="get" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -93,11 +93,12 @@
     </div>
   </section>
 
-  <!-- ============ 数据概览 ============ -->
+  <!-- ============ 数据状态概览 ============ -->
   <section class="v4-container v4-overview" id="overview">
-    <h2 class="v4-section-title">数据概览</h2>
-    <p class="v4-section-desc">全部政策数据来自各级政府部门官方网站，逐条标注来源与有效性。点击省份地图或进入政策查询，查看完整信息。</p>
+    <h2 class="v4-section-title">数据状态概览</h2>
+    <p class="v4-section-desc">全部政策数据来自各级政府部门官方网站或官方转载，逐条标注来源、有效性与核验状态。有效性、核验状态与政策层级相互独立，可进入「政策查询」按对应条件筛选。</p>
     <div class="v4-overview-grid" id="v4-overview-grid"></div>
+    <div class="v4-overview-notes" id="v4-overview-notes"></div>
   </section>
 </main>
 
@@ -111,16 +112,17 @@
     </div>
     <div class="v4-footer-meta">
       <span>数据来源：各级政府部门官方网站</span>
-      <span id="v4-updated">最后更新：—</span>
+      <span data-meta-updated>数据库更新时间：—</span>
+      <span>网站版本 V4.1 · 数据版本 3.0.0</span>
     </div>
     <div class="v4-footer-links">
-      <a href="index.html#overview">使用说明</a>
-      <a href="index.html#overview">数据说明</a>
-      <a href="mailto:contact@example.com">联系我们</a>
+      <a href="index.html#overview">数据概览</a>
+      <a href="policies.html">政策查询</a>
+      <a href="index.html#about">关于本站</a>
     </div>
   </div>
   <div class="v4-container v4-footer-bottom">
-    <span>© 2026 中国设施农业政策数据库 · V4.0</span>
+    <span>© 2026 中国设施农业政策数据库 · V4.1</span>
     <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
   </div>
 </footer>
@@ -130,6 +132,7 @@
 <script src="data/china-map.js"></script>
 <script src="data/provinces.js"></script>
 <script src="js/common.js"></script>
+<script src="js/stats.js"></script>
 <script src="js/data.js"></script>
 <script src="js/map.js"></script>
 <script src="js/home.js"></script>

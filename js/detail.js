@@ -30,7 +30,7 @@
       '<div class="error-box">' +
         '<h1>' + U.escapeHtml(title) + '</h1>' +
         '<p>' + U.escapeHtml(message) + '</p>' +
-        '<a class="btn btn-primary" href="index.html">返回政策检索</a>' +
+        '<a class="btn btn-primary" href="policies.html">返回政策查询</a>' +
       '</div>';
   }
 
@@ -130,12 +130,33 @@
       var label = U.VERIFY_LABEL[p.verificationStatus] || p.verificationStatus;
       var detail = p.verificationStatus === 'partial'
         ? '本记录已取得官方渠道转载的全文并完成文号、机关、日期与条款核对，但尚未与发文机关官网原文逐字比对，引用前请再核对官网或政府公报原文。'
-        : '本记录尚未完成官方来源核验，引用前请核对发文机关官网或政府公报发布的原文。';
+        : (p.verificationStatus === 'disputed'
+          ? '不同来源存在冲突或政策效力存疑，本记录不构成确定性结论，请向发文机关或项目所在地主管部门确认。'
+          : '本记录尚未完成官方来源核验，引用前请核对发文机关官网或政府公报发布的原文。');
       return '<div class="callout callout-demo">' +
         '<strong>来源核验状态：' + U.escapeHtml(label) + '。</strong>' + detail +
       '</div>';
     }
     return '';
+  }
+
+  /** 核验状态说明：始终展示，明确「已核实 / 部分核实 / 待核实 / 存疑」含义，并提示核对官网原文 */
+  function verifyHelpHtml(p) {
+    var cur = p.verificationStatus || '';
+    var curLabel = U.VERIFY_LABEL[cur] || '未标注';
+    var curKey = U.VERIFY_KEY[cur] || 'pending';
+    return '' +
+      '<section class="detail-block">' +
+        '<h2 class="block-title">核验状态说明</h2>' +
+        '<p class="verify-current">当前记录核验状态：<span class="badge badge-verify-' + curKey + '">' + U.escapeHtml(curLabel) + '</span></p>' +
+        '<ul class="verify-defs">' +
+          '<li><b>已核实</b>：已核对发文机关官网原文或政府公报，文号、发文机关、日期与关键条款一致。</li>' +
+          '<li><b>部分核实</b>：已取得官方渠道转载的全文并完成文号、机关、日期与条款核对，但尚未与发文机关官网原文逐字比对。</li>' +
+          '<li><b>待核实</b>：尚未取得或核对官方原文，引用前须自行核对。</li>' +
+          '<li><b>存疑</b>：不同来源存在冲突或政策效力待确认，需向主管部门核实。</li>' +
+        '</ul>' +
+        '<p class="results-sub">核验状态与政策有效性相互独立：文件可能现行有效但仅部分核实，也可能已失效但来源已核实。正式引用请以发文机关官网或政府公报原文为准。</p>' +
+      '</section>';
   }
 
   /** 政策原文：有逐字全文则折叠展示；无全文则明确提示去官网，不把整理要点冒充原文 */
@@ -177,8 +198,8 @@
     var prev = index > 0 ? list[index - 1] : null;                     // 更新的一条
     var next = (index > -1 && index < list.length - 1) ? list[index + 1] : null; // 更早的一条
 
-    var levelLink = 'index.html?level=' + encodeURIComponent(p.level);
-    var regionLink = 'index.html?province=' + encodeURIComponent(p.province);
+    var levelLink = U.policiesUrl({ level: p.level });
+    var regionLink = U.policiesUrl({ province: p.province });
 
     var validityLabel = U.VALIDITY_LABEL[p.validity] || '—';
     var verifyKey = U.VERIFY_KEY[p.verificationStatus] || 'pending';
@@ -201,12 +222,12 @@
       ['发布日期', '<span class="mono">' + U.formatDate(p.publishDate) + '</span>'],
       ['实施日期', '<span class="mono">' + U.escapeHtml(effectiveText(p)) + '</span>'],
       ['失效日期', '<span class="mono">' + (p.expiryDate ? U.formatDate(p.expiryDate) : '—') + '</span>'],
-      ['政策有效性', '<a href="index.html?validity=' + encodeURIComponent(p.validity) + '"><span class="meta-validity meta-validity-' + (U.VALIDITY_KEY[p.validity] || 'effective') + '">' + U.escapeHtml(validityLabel) + '</span></a>'],
+      ['政策有效性', '<a href="' + U.policiesUrl({ validity: p.validity }) + '"><span class="meta-validity meta-validity-' + (U.VALIDITY_KEY[p.validity] || 'effective') + '">' + U.escapeHtml(validityLabel) + '</span></a>'],
       ['政策地区', '<a href="' + regionLink + '">' + U.escapeHtml(p.regionLabel) + '</a>'],
-      ['政策类型', '<a href="index.html?type=' + encodeURIComponent(p.policyType) + '">' + U.escapeHtml(p.policyType) + '</a>'],
+      ['政策类型', '<a href="' + U.policiesUrl({ type: p.policyType }) + '">' + U.escapeHtml(p.policyType) + '</a>'],
       ['文件状态', U.escapeHtml(p.status)],
       ['来源类型', U.escapeHtml(sourceLabel)],
-      ['来源核验状态', '<a href="index.html?verify=' + encodeURIComponent(p.verificationStatus) + '"><span class="badge badge-verify-' + verifyKey + '">' + U.escapeHtml(verifyLabel) + '</span></a>'],
+      ['来源核验状态', '<a href="' + U.policiesUrl({ verification: p.verificationStatus }) + '"><span class="badge badge-verify-' + verifyKey + '">' + U.escapeHtml(verifyLabel) + '</span></a>'],
       ['收录日期', '<span class="mono">' + U.formatDate(p.collectedDate) + '</span>'],
       ['历史修订', revisionCount ? (revisionCount + ' 次') : '无'],
       ['数据标识', p.isDemo
@@ -223,7 +244,8 @@
 
     root.innerHTML = '' +
       '<nav class="breadcrumb" aria-label="面包屑导航">' +
-        '<a href="index.html">政策检索</a><span class="sep">/</span>' +
+        '<a href="index.html">首页</a><span class="sep">/</span>' +
+        '<a href="policies.html">政策查询</a><span class="sep">/</span>' +
         '<a href="' + levelLink + '">' + U.escapeHtml(U.LEVEL_LABEL[p.level] || '政策') + '</a><span class="sep">/</span>' +
         '<span class="crumb-current">' + U.escapeHtml(p.title) + '</span>' +
       '</nav>' +
@@ -249,6 +271,8 @@
           '<h2 class="block-title">关键条款</h2>' +
           '<ol class="keypoints">' + keypointsHtml + '</ol>' +
         '</section>' +
+
+        verifyHelpHtml(p) +
 
         originalTextHtml(p) +
 
@@ -282,7 +306,7 @@
         '</div>' +
 
         '<nav class="detail-nav" aria-label="政策翻页">' +
-          '<a class="btn btn-outline" id="back-to-list" href="' + levelLink + '">← 返回检索结果</a>' +
+          '<a class="btn btn-outline" id="back-to-list" href="policies.html">← 返回政策查询</a>' +
           '<div class="nav-links">' +
             pagerHtml(prev, '上一条（更新）', 'prev') +
             pagerHtml(next, '下一条（更早）', 'next') +
@@ -315,6 +339,7 @@
         if (desc) desc.setAttribute('content', policy.summary);
 
         U.syncDemoNotice(data.meta);
+        if (U.fillMetaUpdated) U.fillMetaUpdated(data.meta);
         render(policy, list);
         restoreBackLink();
       })

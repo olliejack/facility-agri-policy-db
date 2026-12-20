@@ -104,10 +104,8 @@ window.U = (function () {
   }
 
   /**
-   * 由数据生成徽标 HTML
-   * full = true（详情页）：演示标识 + 层级 + 文件状态 + 政策有效性（总是显示）
-   * full = false（列表卡片）：演示标识 + 层级 + 文件状态；
-   *   有效性仅在非「现行有效」时显示；核验状态仅在非「已核实」且非演示数据时显示
+   * 由数据生成徽标 HTML（V4.1：层级 / 文件状态 / 政策有效性 / 核验状态 四个独立标识）
+   * 有效性与核验状态正交，列表卡片也始终显示，便于区分「文件有效」与「来源已核实」
    */
   function badges(p, full) {
     var html = '';
@@ -119,16 +117,37 @@ window.U = (function () {
     if (p.validity) {
       var vkey = VALIDITY_KEY[p.validity] || 'effective';
       var vlabel = VALIDITY_LABEL[p.validity] || p.validity;
-      if (full || p.validity !== 'effective') {
-        html += '<span class="badge badge-validity-' + vkey + '">' + escapeHtml(vlabel) + '</span>';
-      }
+      html += '<span class="badge badge-validity-' + vkey + '">' + escapeHtml(vlabel) + '</span>';
     }
 
-    if (p.verificationStatus && p.verificationStatus !== 'verified' && !p.isDemo) {
+    if (p.verificationStatus && !p.isDemo) {
       var vfkey = VERIFY_KEY[p.verificationStatus] || 'pending';
       html += '<span class="badge badge-verify-' + vfkey + '">' + escapeHtml(VERIFY_LABEL[p.verificationStatus] || p.verificationStatus) + '</span>';
     }
     return html;
+  }
+
+  var SITE_VERSION = 'V4.1';
+
+  /** 把 meta.updatedAt 写入所有 [data-meta-updated] 占位，明确是数据库更新时间而非逐条核验日期 */
+  function fillMetaUpdated(meta) {
+    var nodes = document.querySelectorAll('[data-meta-updated]');
+    if (!nodes.length) return;
+    var date = (meta && meta.updatedAt) ? meta.updatedAt : '—';
+    var ver = (meta && meta.version) ? meta.version : '—';
+    var text = '数据库更新时间：' + date + '（数据版本 ' + ver + '，非逐条核验日期）';
+    Array.prototype.slice.call(nodes).forEach(function (n) { n.textContent = text; });
+  }
+
+  /** 构造政策查询页链接（统一带参数，避免详情页跳回旧首页） */
+  function policiesUrl(params) {
+    var sp = new URLSearchParams();
+    Object.keys(params || {}).forEach(function (k) {
+      var v = params[k];
+      if (v !== undefined && v !== null && v !== '') sp.set(k, v);
+    });
+    var qs = sp.toString();
+    return 'policies.html' + (qs ? '?' + qs : '');
   }
 
   /**
@@ -157,6 +176,7 @@ window.U = (function () {
   }
 
   return {
+    SITE_VERSION: SITE_VERSION,
     LEVEL_LABEL: LEVEL_LABEL,
     LEVEL_SHORT: LEVEL_SHORT,
     STATUS_KEY: STATUS_KEY,
@@ -170,6 +190,8 @@ window.U = (function () {
     splitTerms: splitTerms,
     highlight: highlight,
     badges: badges,
-    syncDemoNotice: syncDemoNotice
+    syncDemoNotice: syncDemoNotice,
+    fillMetaUpdated: fillMetaUpdated,
+    policiesUrl: policiesUrl
   };
 })();
