@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "draft-1.0",
+  "candidateId": "cd3ba6e2b27c",
+  "status": "draft_fetched",
+  "reviewStatus": "pending_review",
+  "firstSeenAt": "2026-12-15 14:04",
+  "lastSeenAt": "2026-12-20 21:42:52",
+  "fetchedAt": "2026-12-20 21:42:52",
+  "source": {
+    "sourceId": "sd-yjzj",
+    "sourceName": "山东省自然资源厅 · 意见征集",
+    "agency": "山东省自然资源厅",
+    "province": "山东省",
+    "level": "province",
+    "columnType": "意见征集",
+    "pageUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+    "finalUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+    "httpStatus": 200
+  },
+  "listing": {
+    "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+    "url": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+    "keywords": [
+      "设施农用地"
+    ],
+    "signals": {
+      "titleKeyword": [
+        "设施农用地"
+      ],
+      "columnType": "意见征集",
+      "policyTitleLike": true,
+      "newsLike": false,
+      "docNumberInTitle": "",
+      "dateGuess": "2026-11-30",
+      "score": 4
+    },
+    "candidateStatus": "new",
+    "statusReasons": [
+      "标题含政策文件特征词",
+      "来源栏目为意见征集"
+    ]
+  },
+  "page": {
+    "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+    "titleSource": "meta_article_title",
+    "publishDate": "2026-11-30",
+    "publishDateSource": "meta:pubdate",
+    "agencyHint": "山东省自然资源厅",
+    "docNumber": "",
+    "wordCount": 148,
+    "bodyChars": 148,
+    "bodyMethod": "container",
+    "htmlHash": "fa4930dd033c32ae15a38d911e6b527480cd8bf2b740b3ee39bd4cee4bf1578a",
+    "contentHash": "22a7fc55223da8017326763518d3789805e792b54c7c82ec5b86a627a0481343",
+    "rawBodyPath": "cd3ba6e2b27c/page.txt",
+    "bodyExcerpt": "《山东省设施农用地管理办法（征求意见稿）》于2026年10月12日至2026年11月11日，向社会各界公示征求意见。期间收到修改意见或建议24条，经逐条认真研究，采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。特此说明。\n山东省自然资源厅\n2026年11月30日",
+    "bodyText": "《山东省设施农用地管理办法（征求意见稿）》于2026年10月12日至2026年11月11日，向社会各界公示征求意见。期间收到修改意见或建议24条，经逐条认真研究，采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。特此说明。\n山东省自然资源厅\n2026年11月30日"
+  },
+  "attachments": [],
+  "dedupe": {
+    "status": "new",
+    "matches": [],
+    "suspectedUpdate": false,
+    "matchedPolicyIds": []
+  },
+  "risks": [
+    "未从页面或附件中识别到文号，需人工核对原文"
+  ],
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "status": "skipped_no_key",
+    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+    "attemptedAt": "2026-12-20 21:42:57",
+    "result": null,
+    "warnings": []
+  },
+  "validation": null,
+  "review": {
+    "status": "pending_review",
+    "reviewer": null,
+    "reviewedAt": null,
+    "comment": null
+  },
+  "history": [
+    {
+      "at": "2026-12-20 21:39:07",
+      "event": "fetched",
+      "contentHash": "22a7fc55223da8017326763518d3789805e792b54c7c82ec5b86a627a0481343",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:40:19",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-20 21:42:52",
+      "event": "fetched",
+      "contentHash": "22a7fc55223da8017326763518d3789805e792b54c7c82ec5b86a627a0481343",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    }
+  ]
+}

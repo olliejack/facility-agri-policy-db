@@ -4,6 +4,15 @@ __tmp_*
 *.log
 logs/
 
+# 本地密钥（只保留示例文件）
+.env
+.env.*
+!.env.example
+
+# 自动抓取的原始正文与附件：只存本机，不提交到公开仓库
+data/drafts/_raw/
+data/drafts/*/_raw/
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db

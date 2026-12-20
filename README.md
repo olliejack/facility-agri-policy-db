@@ -3,7 +3,7 @@
 一个纯前端的设施农业用地政策检索站点，用于收集、整理和检索国家、省级、市县三级设施农业政策文件。
 
 - **技术栈**：原生 HTML + CSS + JavaScript，无框架、无构建、无后端
-- **数据格式**：JSON（`data/policies.json`，Schema 1.3，28 个字段；V4.1 Sprint 2 仅追加专题标签字段 `standardTopics` 与元数据版本号，47 条政策原有内容未改动，数据版本 `3.1.0`）
+- **数据格式**：JSON（`data/policies.json`，Schema 1.3，28 个字段；V4.1 Sprint 2 追加专题标签字段 `standardTopics` 与元数据版本号，V5.0 Sprint 3 自动检索链路只读不写正式库，47 条政策内容未改动，数据版本 `3.1.0`）
 - **运行方式**：双击 `index.html` 即可，或使用任意静态服务器
 - **线上地址**：**https://olliejack.github.io/facility-agri-policy-db/**（GitHub Pages，仓库 `olliejack/facility-agri-policy-db` 的 `main` 分支根目录；无自有域名，推送后自动重建发布）
 
@@ -20,6 +20,7 @@
 
 - **V4.1 重点（Sprint 1）**：统一统计口径（`js/stats.js` 浏览器/Node 共用，首页、查询页、省份页、地图卡片、README 全部由 `data/policies.json` 计算）；有效性与核验状态分离展示（列表卡片固定显示层级 / 文件状态 / 有效性 / 核验状态四个标识，省份页「待核验」独立提示不再混入征求意见稿）；`policies.html` 重做（地区 / 市县 / 层级 / 类型 / 文件状态 / 有效性 / 核验状态 / 发布日期起止 + 关键词，全部写入 URL，分页每页 8 条）；详情页跳转统一指向 `policies.html` 并补充核验状态说明；删除页脚占位邮箱，统一页头页脚与版本号，展示 `meta.updatedAt` 并注明为数据库更新时间；README 统计区块由脚本自动生成并校验。
 - **V4.1 重点（Sprint 2）**：① 首页新增「专题检索入口」（按设施类型 / 土地属性 / 建设内容 3 组 17 个专题，点击跳转查询页关键词检索）与「最新动态」三标签切换（最新发布 / 征求意见 / 政策变化，变化事件来自修订记录、失效日期与本站收录增量）；② 地图着色改为分级图例（暂无收录 / 1 条 / 2 条 / 3 条及以上 / 不纳入统计（港澳台）），并注明「颜色表示收录数量，不代表政策宽松程度或监管强度」；③ 新增 `compare.html` 省份政策横向比较页（2–4 个省份 × 最多 9 个对比事项，按 `standardTopics` 证据条款并列展示，找不到只写「本站暂未收录相关条款」，不推断「没有规定」或「允许建设」）；④ 新增标准化专题标签字典 `data/topics.json`（4 组 27 个 code）与抽取脚本 `tools/tag-topics.js`，45/47 条政策共 385 个标签，每条标签保留条款出处与原文整句证据；⑤ 窄屏下比较表格改为按事项堆叠卡片，避免横向滚动看不全。
+- **V5.0 重点（Sprint 3，本地运行、不推送 main）**：① 监测源配置升级到 v2.0（`id/name/province/agency/url/method/columnType/keywords/excludeKeywords/enabled/lastSuccessAt/lastError/checkInterval/priority`），启用 27 个源覆盖全国 + 16 个省级行政区，未配置的 14 个省级行政区逐条写明原因，不虚报全国覆盖；② 扫描脚本升级：关键词 + 栏目类型 + 政策标题特征 + 新闻特征综合判定，候选状态 `new / possible_duplicate / already_in_library / fetch_failed / needs_manual_check`，按 URL / 文号+机关 / 标题+机关+日期 / 内容 Hash / 相似标题去重（只标记不合并），失败源旧候选结转、成功源不足时保留上一批候选，健康状态写入 `data/source-health.json`；③ 新增 `tools/fetch-policy.js`：抓取正文与 PDF/DOC/DOCX 附件（原始文件仅存本机 `data/drafts/_raw/`，已 gitignore），纯 Node 解析 DOCX 与基础 PDF、可选 PyMuPDF 兜底，扫描件/旧版 doc 标记人工核验，生成正文 Hash 与「疑似政策更新」提示；④ 新增 `tools/extract-policy.js`：DeepSeek 严格 JSON 抽取字段 + 逐字证据，`verificationStatus` 强制 `pending`，未配置 `DEEPSEEK_API_KEY` 时跳过并保留候选；⑤ 新增 `tools/validate-drafts.js`：12 项门禁校验并输出 `data/review/review-report-YYYY-MM-DD.md`；⑥ `daily-update.js` 改为本地串联全流程，**不再提交或推送到 main**（自动化分支与 PR 留待 Sprint 4）。详见 `docs/自动检索与草稿说明.md`。
 - **V4.0 重点**：首页重做为「全国政策地图」——34 省级行政区交互式 SVG（含台湾、港澳、南海诸岛附图）、hover 政策信息卡、点击进省份页；新增 `province.html`（省份政策详情）、重做 `policies.html`（名称/文号/机关/类别/有效性检索）；`detail.html` 适配 V4 导航。地图着色、统计数字、最新动态、省份页、查询页全部由同一份 `data/policies.json` 实时计算，无硬编码。
 - **V3.0 重点**：按用户要求将网站扩展为全国政策数据基础——① 读取本地政策资料文件夹（只读）提取 41 份 Word/Excel 文档文本；② 网络检索全部省级行政区政策原文并逐条核实（三组并行检索）；③ **失效政策重新收录并明确标注「已失效」**（用户口径变更），含有效期届满日期与失效依据；④ 政策覆盖从 7 个省级行政区扩展到 31 个（全国大陆省级行政区全覆盖）；⑤ 保留 V2.2 已补录的上海 2026-11-19 征求意见稿与 146 号文官方原文。不新增页面版式，不做自动采集。
 - **V4.0 新增文件**：`assets/china-provinces.svg`（34 省级 + 南海附图）、`assets/greenhouse-bg.svg`、`data/provinces.json`（adcode↔名称映射）、`data/china-map.js` / `data/provinces.js`（file:// 兜底，由 `tools/build-map.js` 生成）、`css/v4.css`、`js/map.js`、`js/home.js`、`province.html`、`policies.html`。
@@ -36,7 +37,8 @@ facility-agri-policy-db/
 ├── .github/
 │   └── workflows/
 │       └── monitor.yml                云端每日校验 + 提醒报告（不抓取，见第十四节）
-├── .gitignore                         忽略临时探针 / 截图 / 日志
+├── .gitignore                         忽略临时探针 / 截图 / 日志 / .env / 原始抓取附件
+├── .env.example                       本地 DeepSeek Key 配置示例（复制为 .env，.env 不入库）
 ├── .nojekyll                          告知 GitHub Pages 跳过 Jekyll 处理
 ├── index.html                        V4.1 首页：全国地图 + 统计 + 分类 + 最新动态 + 数据状态概览
 ├── detail.html                       政策详情页：V4 导航 + V3 正文结构（原文折叠区块保留）
@@ -68,7 +70,12 @@ facility-agri-policy-db/
 │   ├── china-map.js                  SVG 字符串的 file:// 兜底（由 build-map.js 生成）
 │   ├── topics.json                   标准化专题标签字典（4 组 27 个 code + 9 个对比事项），手工维护
 │   ├── topics.js                     字典的 file:// 兜底（由 tag-topics.js 生成，勿手工编辑）
-│   ├── candidates.json               自动生成的政策候选（未核实，仅作线索）
+│   ├── candidates.json               自动生成的政策候选（未核实，仅作线索；含 status / signals / 去重结果）
+│   ├── source-health.json            监测源健康状态（成功 / 无新增 / 结构变化 / 超时 / HTTP 错误 / 受限）
+│   ├── drafts/                       AI 抽取草稿（不进入网站正式统计）
+│   │   ├── YYYY-MM/candidate-<id>.json  草稿：来源 / 正文 / 附件 / 去重 / AI 结果 / 证据 / 风险
+│   │   └── _raw/                     原始正文与附件（仅本机，已 gitignore）
+│   ├── review/                       草稿校验报告 review-report-YYYY-MM-DD.md / .json
 │   └── archive/
 │       ├── policies-demo-v1.3.json   V1.3 演示数据集归档（10 条虚构示例）
 │       └── policies-expired-v2.1.json V2.2 历史归档（8 条，V3.0 失效政策已重新收录到正式库）
@@ -76,7 +83,8 @@ facility-agri-policy-db/
 │   ├── 字段说明.md                    数据结构、字段定义、枚举取值、一致性规则
 │   ├── 录入规范.md                    真实政策录入规范：五类文件状态、待核实原则、流程、清单
 │   ├── 数据来源清单.md                 V3.0 起 47 条政策的出处、核验口径、失效依据与待补录线索
-│   └── 候选清单.md                    自动生成的待核验线索（按地区分组）
+│   ├── 候选清单.md                    自动生成的待核验线索（含来源健康状态、按候选状态分组）
+│   └── 自动检索与草稿说明.md          V5.0 自动检索、AI 抽取、草稿校验、人工审核与运行说明
 ├── templates/
 │   └── policy-record.template.json   单条政策录入模板（含占位符，复制后逐项替换）
 ├── tools/
@@ -88,9 +96,17 @@ facility-agri-policy-db/
 │   ├── remind.js                     数据维护提醒脚本：到期、转正、核验超期
 │   ├── build-data.js                 JSON → JS 转换脚本
 │   ├── build-map.js                  SVG/省份映射 → file:// 兜底 JS 生成脚本
-│   ├── scan-sources.js               政策候选发现脚本
-│   ├── daily-update.js               本地一键更新：抓取 + 校验 + 提醒 + 提交推送
-│   └── monitor-config.json           监测范围与栏目源配置（可扩展省份）
+│   ├── scan-sources.js               政策候选发现：多信号判定、去重、健康状态、阈值保护（--dry-run 可用）
+│   ├── fetch-policy.js               候选正文与附件抓取：抽取正文/日期/文号线索/附件，解析 DOCX/PDF，生成草稿与正文 Hash
+│   ├── extract-policy.js             DeepSeek 结构化抽取（强制 pending、逐字证据；无 Key 自动跳过）
+│   ├── validate-drafts.js            草稿门禁校验：12 项检查，输出 data/review/ 报告
+│   ├── daily-update.js               本地串联：扫描 → 抓取 → AI 抽取 → 草稿校验 → 正式库校验 → 运行报告（不推送 Git）
+│   ├── monitor-config.json           监测源配置 v2.0（27 启用源 + 1 停用源；未配置省份逐条说明）
+│   └── lib/
+│       ├── http.js                   系统 curl 封装：超时/重试/单主机限速，403/429 记录并跳过
+│       ├── text.js                   HTML 正文/元数据/附件抽取（正文容器 + 行窗口兜底）
+│       ├── docparse.js               DOCX（纯 Node zip+xml）与 PDF（Node 基础解析 + 可选 PyMuPDF）文本抽取
+│       └── dedupe.js                 URL/标题/文号规范化、相似度与去重判定
 └── README.md
 ```
 
@@ -490,15 +506,19 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 | 平台 | GitHub Pages（分支部署），仓库 `olliejack/facility-agri-policy-db`，`main` 分支根目录 |
 | 地址 | **https://olliejack.github.io/facility-agri-policy-db/**（无自有域名，使用 GitHub 提供的二级路径） |
 | 发布流程 | 改数据或代码 → 本地 `node tools/build-data.js`、`node tools/check-data.js` → `git commit && git push` → Pages 自动重建，无需手工上传 |
-| 实测 | V2.1/V2.2 上线时线上验证通过；V3.0 变更推送后需重新验证线上 36 条口径 |
+| 实测 | V4.1 Sprint 1 / Sprint 2 均在开发分支完成，未合并 main；线上仍为 V4.0 版本，合并后再验证线上统计口径 |
 
-### 半自动更新流程（自动抓取候选 + 人工核验后入库）
+### 自动检索与草稿流程（V5.0 Sprint 3，本地运行）
 
-1. **自动发现**：在**本机网络环境**执行 `node tools/daily-update.js`（抓取 → 校验 → 提醒 → 提交推送一条龙）；可用 Windows 计划任务每日运行。**不要放到 GitHub Actions**：海外节点访问中国政府站点实测 8/11 源 DNS 失败或连接超时。
-2. **候选输出**：按 `tools/monitor-config.json` 的栏目源抓页面，用关键词筛出政策链接，生成 `data/candidates.json` 与 `docs/候选清单.md`（按地区分组，标注「新候选 / 疑似已收录」，与库内记录按 URL / 标题去重）。
-3. **校验与提醒**：本地脚本同时运行 `check-data.js` 与 `remind.js`，报告写入 `logs/`（不提交）；候选清单变化由脚本自动提交推送。云端 `.github/workflows/monitor.yml` 每天 UTC 00:30 单独运行校验与提醒，报告作为 Artifact 上传（保留 30 天），**不抓取、不覆盖候选清单**。
-4. **人工核验**：查看 `docs/候选清单.md` 中的新候选 → 打开官方链接逐项核对标题、文号、机关、日期、条款 → 按 `docs/录入规范.md` 写入 `data/policies.json` → `node tools/build-data.js` → `node tools/check-data.js` → 提交推送，Pages 自动更新。**候选未核实前不得作为用地审批或备案依据。**
-5. **状态维护**：到期转失效、征求意见稿转正等由 `remind.js` 每日提示，仍需人工确认后修改 `validity`、`effectiveDate`、`revisionHistory` 等字段。
+1. **一键运行**：在本机网络环境执行 `node tools/daily-update.js`，依次完成：扫描监测源 → 抓取候选正文与附件 → DeepSeek 抽取 → 草稿校验 → 正式库校验与维护提醒 → 写运行报告 `logs/run-<时间>.json`。**脚本不提交、不推送、不修改 `data/policies.json`**；可用 Windows 计划任务每日运行。**不要放到 GitHub Actions 抓取**：海外节点访问中国政府站点会 DNS 失败或超时，云端只做校验与提醒。
+2. **候选输出**：`data/candidates.json`（含状态、判定信号、去重结果）+ `data/source-health.json` + `docs/候选清单.md`（来源健康状态表 + 按状态分组候选）。
+3. **正文与附件**：`data/drafts/YYYY-MM/candidate-<id>.json` 记录来源 URL、最终 URL、HTTP 状态、标题、日期、文号、正文、附件抓取/解析状态、内容 Hash、去重结果、风险提示；原始正文与附件只存本机 `data/drafts/_raw/`（已 gitignore）。
+4. **AI 抽取**：配置 `DEEPSEEK_API_KEY`（系统环境变量或本地 `.env`，见 `.env.example`）后运行 `node tools/extract-policy.js`；未配置时草稿标记 `skipped_no_key`，候选保留。AI 只给建议值，`verificationStatus` 强制 `pending`。
+5. **草稿校验**：`node tools/validate-drafts.js` 输出 `data/review/review-report-YYYY-MM-DD.md`，列出阻断错误、警告、需人工核对项、疑似政策更新队列与疑似重复。
+6. **人工审核入库**：按报告逐条核对原文 → 按 `docs/录入规范.md` 手工写入 `data/policies.json` → `node tools/build-data.js` → `node tools/check-data.js --strict` → `node tools/update-readme-stats.js` → `node tools/check-readme.js` → 提交推送，Pages 自动更新。**草稿与候选未核实前不得作为用地审批或备案依据，也不计入网站统计。**
+7. **状态维护**：到期转失效、征求意见稿转正等由 `remind.js` 每日提示，仍需人工确认后修改 `validity`、`effectiveDate`、`revisionHistory` 等字段。
+
+详细字段、去重规则、异常分支、暂停与日志查看见 **`docs/自动检索与草稿说明.md`**。
 
 **本地每日自动运行（可选）**
 
@@ -506,20 +526,22 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 schtasks /Create /TN "FAPD Daily Policy Scan" /SC DAILY /ST 08:30 /TR "\"C:\Program Files\nodejs\node.exe\" \"C:\你的路径\facility-agri-policy-db\tools\daily-update.js\""
 ```
 
-计划任务在本机登录环境下运行，依赖 Git 凭据管理器可非交互读取凭据；不需要每日自动时，手动执行 `node tools/daily-update.js` 即可。脚本会读取 `HTTPS_PROXY` / `HTTP_PROXY` 环境变量并通过代理推送。
+计划任务在本机登录环境下运行；不需要每日自动时，手动执行 `node tools/daily-update.js` 即可。暂停定时：`schtasks /Delete /TN "FAPD Daily Policy Scan" /F`。
 
-### 当前监测范围与扩展方式
+### 当前监测范围（截至 2026-12-20 实测）
 
-- 已配置：全国（自然资源部、农业农村部通知公告）+ 上海（市规划资源局、浦东新区政策文件）、山东（省厅意见征集与首页）、安徽（省厅首页）、浙江（省农业农村厅）、江苏（省厅首页）、四川（省厅首页）、内蒙古（省厅首页）。
-- **页面无需改代码即可增加省份**：地区筛选按 `data/policies.json` 自动聚合，录入新省份政策后侧栏与统计自动出现该省；监测范围在 `tools/monitor-config.json` 的 `provinces` 数组中加省名，并在 `sources` 中追加该省栏目 URL（参考现有条目填写 `id` / `name` / `province` / `level` / `url`，可选 `keywords` 与 `maxItems`）。
-- 实测对比：本地网络 11 源中 9 个成功，命中山东 2 条（1 条新候选、1 条疑似已收录）；GitHub Actions 海外节点仅 3/11 成功、0 候选（DNS 解析失败或连接超时）。抓取已确定放在本地；脚本内置保护：成功源少于 5 个时不覆盖已有候选清单，避免坏结果冲掉好数据。
+- **启用 27 个源，覆盖全国 + 16 个省级行政区**：全国（自然资源部通知公告、农业农村部通知公告、国家林草局意见征集）；上海（规资局首页、浦东新区政策文件、农业农村委调查征集与首页）、山东（省厅意见征集与首页）、安徽（省厅首页与通知公告）、浙江（省农业农村厅首页）、江苏（省自然资源厅首页、省农业农村厅首页）、四川（省自然资源厅首页、省农业农村厅首页）、内蒙古（农牧厅首页；自然资源厅原域名无法解析已停用）、河南（省厅法规文件）、湖北（省厅政策文件）、湖南（省厅政策法规）、海南（省厅政策文件）、云南（省厅行政规范性文件）、陕西（省厅政策文件）、宁夏（省厅政策文件）、黑龙江（省厅规范性文件）、辽宁（省厅规范性文件）、福建（省厅政策法规）。
+- **未配置 14 个省级行政区**：北京、天津、河北、山西、吉林、江西、广东、广西、重庆、贵州、西藏、甘肃、青海、新疆；原因逐条记录在 `tools/monitor-config.json` 的 `coverage.provincesNotYetConfigured`（多为栏目页脚本渲染、跳转页、HTTP 412 受限或栏目以矿业权为主）。**未配置不等于当地没有政策，也不声称已监测。**
+- **扩展方式**：在 `sources` 中追加一条（`id` / `name` / `province` / `agency` / `level` / `url` / `method` / `columnType` / `keywords` / `excludeKeywords` / `enabled` / `priority`），先 `node tools/scan-sources.js --dry-run` 验证真实输出，再启用；页面地区筛选按 `data/policies.json` 自动聚合，无需改前端代码。
 
 ### 局限
 
-- 抓取依赖本机网络与代理可用；安徽、内蒙古两源在本机代理下 CONNECT 502，已记录失败源，可改 URL 或换网络环境重试。海外 Actions 只做校验与提醒。
-- 部分政府栏目页由 JavaScript 渲染（如浙江省政府政策文件栏目），静态抓取拿不到链接，已改用省农业农村厅首页；后续可能需要针对具体站点写解析规则。
-- 候选只覆盖栏目首页近期链接，不等于全量政策库；关键文件仍建议用官网站内搜索人工复查。
-- 候选清单每次自动提交会触发 Pages 重建，但站点内容不变。
+- 抓取依赖本机网络；部分政府站点存在 TLS 证书吊销检查、代理 502 或域名失效，已用 `--ssl-no-revoke` 处理证书吊销类问题，其余失败如实记录在 `data/source-health.json`。
+- 部分政府栏目页由 JavaScript 渲染或返回跳转页，静态抓取拿不到列表，对应省份列入未配置清单；后续需针对具体站点写解析规则。
+- 候选只覆盖各源栏目页近期链接，不等于全量政策库；关键文件仍建议用官网站内搜索人工复查。
+- PDF 中文文本抽取依赖可选的本机 Python + PyMuPDF 兜底；扫描件、加密 PDF、旧版 `.doc`、`.wps`、`.ofd` 与表格附件不自动解析，标记为需人工核验。
+- DeepSeek 抽取需自备 API Key；未配置时只完成候选发现与正文/附件抓取，不生成 AI 字段。
+- 当前不自动创建分支或 PR（Sprint 4 接入）；草稿与候选需人工查看后按规范入库。
 
 ---
 

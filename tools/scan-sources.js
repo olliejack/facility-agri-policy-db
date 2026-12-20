@@ -1,103 +1,73 @@
 #!/usr/bin/env node
 /* =============================================================
-   scan-sources.js — 政策候选发现（半自动更新的第一步）
+   scan-sources.js — 政策候选发现（V5.0 Sprint 3）
 
-   读取 tools/monitor-config.json 中的监测源，抓取公开政府栏目页，
-   按关键词筛出可能相关的政策链接，输出：
-     data/candidates.json   结构化候选（供后续脚本或人工处理）
-     docs/候选清单.md        可读清单（供人工核验）
+   读取 tools/monitor-config.json（v2），抓取已启用的公开政府栏目页：
+     1. 按关键词 + 栏目类型 + 政策标题特征 + 新闻特征 综合判定候选
+     2. 与正式库、候选之间按 URL / 文号 / 标题 / 相似标题 去重（只标记不合并）
+     3. 记录每个来源的健康状态（成功 / 无新增 / 超时 / HTTP 错误 / 页面结构变化 / 抓取失败）
+     4. 成功源不足阈值时保留上一批候选不覆盖；失败源的旧候选结转保留
 
-   重要：候选只是线索，verificationStatus 一律未入库；
-   人工核对官方原文后，才按 docs/录入规范.md 写入 policies.json。
+   输出：
+     data/candidates.json      候选清单（含 status / signals / 健康摘要）
+     data/source-health.json   来源健康状态
+     docs/候选清单.md           可读清单（供人工核验）
+     tools/monitor-config.json 回写 lastSuccessAt / lastError
 
-   用法：node tools/scan-sources.js
-   无第三方依赖；借助系统 curl 处理代理、重定向与压缩。
+   重要：候选只是线索，不进入正式库，不修改 data/policies.json。
+   用法：node tools/scan-sources.js [--dry-run] [--config <path>]
+   无第三方依赖；通过系统 curl 访问（见 tools/lib/http.js）。
    ============================================================= */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execFile } = require('child_process');
+const { fetchUrl, decodeBody } = require('./lib/http');
+const { extractAnchors, dateFromString } = require('./lib/text');
+const dedupe = require('./lib/dedupe');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(__dirname, 'monitor-config.json');
 const POLICIES_PATH = path.join(ROOT, 'data', 'policies.json');
 const OUT_JSON = path.join(ROOT, 'data', 'candidates.json');
+const HEALTH_JSON = path.join(ROOT, 'data', 'source-health.json');
 const OUT_MD = path.join(ROOT, 'docs', '候选清单.md');
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const MARK = '__FAPD_STATUS__';
 
-/** 依据 meta charset 解码 HTML（政府站仍有 GBK 页面） */
-function decodeBody(buf) {
-  let enc = '';
-  const head = buf.slice(0, 4096).toString('latin1');
-  let m = /<meta[^>]*charset\s*=\s*["']?([\w-]+)/i.exec(head);
-  if (!m) m = /charset\s*=\s*["']?([\w-]+)/i.exec(head);
-  if (m) enc = m[1].toLowerCase();
-  if (['gb2312', 'gbk', 'gb18030'].indexOf(enc) !== -1) {
-    try { return new TextDecoder('gb18030').decode(buf); } catch (e) { /* fall through */ }
-  }
-  if (!enc || enc === 'utf-8' || enc === 'utf8') return buf.toString('utf8');
-  try { return new TextDecoder(enc).decode(buf); } catch (e) { return buf.toString('utf8'); }
+const STATUS_LABEL = {
+  'new': '新候选',
+  'possible_duplicate': '疑似重复',
+  'already_in_library': '已收录',
+  'fetch_failed': '原文获取失败',
+  'needs_manual_check': '需人工检查'
+};
+
+const HEALTH_LABEL = {
+  ok: '成功',
+  no_new: '成功（无新增）',
+  structure_changed: '页面结构变化',
+  timeout: '超时',
+  http_error: 'HTTP 错误',
+  blocked: '访问受限（403/429）',
+  tls_error: 'TLS 错误',
+  dns_error: '域名解析失败',
+  connect_error: '连接失败',
+  network_error: '网络错误',
+  fetch_failed: '抓取失败',
+  disabled: '已停用'
+};
+
+function nowStr(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') +
+    ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
-/** 用系统 curl 抓取页面：自动跟随重定向、解压、走环境代理 */
-function curlText(url, timeoutSec) {
-  return new Promise(function (resolve, reject) {
-    const args = [
-      '-sSL', '--compressed', '--max-time', String(timeoutSec || 20), '-A', UA,
-      '-w', '\n' + MARK + '%{http_code}__URL__%{url_effective}', url
-    ];
-    execFile('curl', args, {
-      encoding: 'buffer', maxBuffer: 6 * 1024 * 1024, timeout: (timeoutSec + 5) * 1000
-    }, function (err, stdout) {
-      if (err && !stdout) return reject(new Error(err.message || 'curl failed'));
-      const buf = Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout || '');
-      const marker = Buffer.from('\n' + MARK);
-      const idx = buf.lastIndexOf(marker);
-      if (idx < 0) return reject(new Error('curl 输出缺少状态标记'));
-      const meta = buf.slice(idx + marker.length).toString('utf8').trim();
-      const mm = /^(\d+)__URL__([\s\S]*)$/.exec(meta);
-      const status = mm ? Number(mm[1]) : 0;
-      const finalUrl = mm && mm[2] ? mm[2] : url;
-      if (status !== 200) {
-        let detail = '';
-        if (err) {
-          const m = /(curl: \(\d+\)[^\r\n]*)/.exec(err.message || '');
-          detail = m ? m[1] : String(err.code || 'curl failed');
-        }
-        return reject(new Error('HTTP ' + status + (detail ? ' · ' + detail : '')));
-      }
-      resolve({ body: decodeBody(buf.slice(0, idx)), finalUrl: finalUrl });
-    });
-  });
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-/** 提取页面中的 a 链接，返回 {title, url}（绝对地址） */
-function extractLinks(html, baseUrl) {
-  const out = [];
-  const re = /<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const href = (m[2] || '').trim();
-    if (!href || /^(javascript:|#|mailto:|tel:)/i.test(href)) continue;
-    let abs;
-    try { abs = new URL(href, baseUrl).href; } catch (e) { continue; }
-    if (!/^https?:/i.test(abs)) continue;
-    const title = String(m[3] || '')
-      .replace(/<[^>]*>/g, ' ')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (title.length < 6) continue;
-    out.push({ title: title, url: abs });
-  }
-  return out;
-}
-
-/** 关键词匹配；命中排除词直接丢弃 */
 function matchedKeywords(text, keywords, excludes) {
   let hay = String(text || '');
   try { hay += ' ' + decodeURIComponent(hay); } catch (e) { /* 保留原文 */ }
@@ -106,183 +76,394 @@ function matchedKeywords(text, keywords, excludes) {
   return (keywords || []).filter(function (k) { return hay.indexOf(String(k).toLowerCase()) !== -1; });
 }
 
-/** 从 URL / 标题中猜测发布日期，猜不到留空 */
-function extractDate(url, title) {
-  const patterns = [
-    /t(20\d{2})(\d{2})(\d{2})/,
-    /(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})/,
-    /art\/(20\d{2})\/(\d{1,2})\/(\d{1,2})/,
-    /\/(20\d{2})\/(\d{2})\/(\d{2})\//
-  ];
+function guessDateFromUrl(url, title) {
+  const patterns = [/t(20\d{2})(\d{2})(\d{2})/, /(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})/, /art\/(20\d{2})\/(\d{1,2})\/(\d{1,2})/, /\/(20\d{2})\/(\d{2})\/(\d{2})\//, /\/(20\d{2})(\d{2})\/(\d{2})\//];
   for (let i = 0; i < patterns.length; i++) {
     const m = patterns[i].exec(url) || patterns[i].exec(title || '');
     if (!m) continue;
     const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-    if (y >= 2015 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (y >= 2015 && y <= 2100 && dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) {
       return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
     }
   }
   return '';
 }
 
-function normUrl(u) {
-  return String(u || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('#')[0].replace(/\/+$/, '');
+function loadJson(p, fallback) {
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fallback; }
 }
 
-function normTitle(t) {
-  return String(t || '').replace(/[\s（）()《》【】\[\]：:，,。、·\-—_]/g, '').toLowerCase();
+function assessLink(link, src, config) {
+  const kws = matchedKeywords(link.text + ' ' + link.url, src.keywords || config.keywords, (config.excludeKeywords || []).concat(src.excludeKeywords || []));
+  if (!kws.length) return null;
+  const title = link.text;
+  const policyTitleRe = new RegExp((config.policyTitleKeywords || []).join('|'));
+  const newsRe = new RegExp((config.newsKeywords || []).join('|'));
+  const strongPolicyRe = /(办法|规定|细则|条例|规划|指南|标准|决定|批复|复函|征求意见|实施方案|实施意见|管理办法|实施细则|通知)/;
+  const policyTitleLike = policyTitleRe.test(title);
+  const newsLike = newsRe.test(title) && !strongPolicyRe.test(title);
+  const docNumber = dedupe.extractDocNumber(title);
+  const dateGuess = guessDateFromUrl(link.url, title);
+  const columnType = src.columnType || '';
+  const columnWeight = ['政策文件', '通知公告', '意见征集', '调查征集'].indexOf(columnType) !== -1 ? 1 : 0;
+  let score = 1 + columnWeight + (policyTitleLike ? 2 : 0) + (docNumber ? 2 : 0) - (newsLike ? 2 : 0);
+  if (score < 0) score = 0;
+  const reasons = [];
+  if (policyTitleLike) reasons.push('标题含政策文件特征词');
+  if (newsLike) reasons.push('标题更像新闻/工作动态，非政策文件');
+  if (docNumber) reasons.push('标题含文号');
+  if (columnWeight) reasons.push('来源栏目为' + columnType);
+  return {
+    keywords: kws,
+    signals: {
+      titleKeyword: kws,
+      columnType: columnType,
+      policyTitleLike: policyTitleLike,
+      newsLike: newsLike,
+      docNumberInTitle: docNumber || '',
+      dateGuess: dateGuess,
+      score: score
+    },
+    reasons: reasons
+  };
 }
 
-function loadPolicies() {
-  try {
-    const data = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
-    return Array.isArray(data.policies) ? data.policies : [];
-  } catch (e) { return []; }
+async function scanOne(src, config) {
+  const fetchCfg = config.fetch || {};
+  const t0 = Date.now();
+  const res = await fetchUrl(src.url, {
+    timeoutSec: fetchCfg.timeoutSec || 25,
+    retries: fetchCfg.retries === undefined ? 1 : fetchCfg.retries,
+    hostIntervalMs: fetchCfg.hostIntervalMs === undefined ? 600 : fetchCfg.hostIntervalMs
+  });
+  const durationMs = Date.now() - t0;
+  if (!res.ok) {
+    const health = res.errorType === 'blocked' ? 'blocked' : (res.errorType === 'http_error' ? 'http_error' : res.errorType);
+    return { ok: false, health: health, httpStatus: res.status, errorType: res.errorType, errorMessage: res.errorMessage, durationMs: durationMs, linksFound: 0, items: [], htmlBytes: res.body.length };
+  }
+  const html = decodeBody(res.body);
+  const anchors = extractAnchors(html, res.finalUrl);
+  const links = anchors.filter(function (a) { return a.text && a.text.length >= 6; });
+  const minLinks = 5;
+  if (links.length < minLinks) {
+    return {
+      ok: false, health: 'structure_changed', httpStatus: res.status, errorType: 'structure_changed',
+      errorMessage: '页面可访问但仅解析到 ' + links.length + ' 个链接（阈值 ' + minLinks + '），可能改为脚本渲染或页面结构变化',
+      durationMs: durationMs, linksFound: links.length, items: [], htmlBytes: res.body.length
+    };
+  }
+  const items = [];
+  let matched = 0;
+  const maxItems = src.maxItems || 30;
+  for (let j = 0; j < links.length && matched < maxItems; j++) {
+    const link = links[j];
+    const a = assessLink(link, src, config);
+    if (!a) continue;
+    matched++;
+    const id = crypto.createHash('sha1').update(dedupe.normUrl(link.url)).digest('hex').slice(0, 12);
+    items.push({
+      id: id,
+      title: link.text,
+      url: link.url,
+      sourceId: src.id,
+      sourceName: src.name,
+      agency: src.agency || '',
+      province: src.province,
+      level: src.level || 'province',
+      columnType: src.columnType || '',
+      publishedDate: '',
+      dateGuess: a.signals.dateGuess || '',
+      publishDateSource: a.signals.dateGuess ? 'url_guess' : '',
+      keywords: a.keywords,
+      signals: a.signals,
+      status: 'new',
+      statusReasons: a.reasons,
+      duplicates: [],
+      firstSeenAt: '',
+      lastSeenAt: '',
+      carriedOver: false,
+      fetch: null
+    });
+  }
+  return {
+    ok: true,
+    health: matched > 0 ? 'ok' : 'no_new',
+    httpStatus: res.status,
+    errorType: '',
+    errorMessage: '',
+    durationMs: durationMs,
+    linksFound: links.length,
+    items: items,
+    htmlBytes: res.body.length,
+    finalUrl: res.finalUrl
+  };
 }
 
-function loadOldFirstSeen() {
-  const map = {};
-  try {
-    const old = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8'));
-    (old.items || []).forEach(function (it) { if (it.id && it.firstSeenAt) map[it.id] = it.firstSeenAt; });
-  } catch (e) { /* 首次运行 */ }
-  return map;
-}
-
-function renderMarkdown(cand, config) {
+function renderMarkdown(cand, health) {
   const s = cand.summary;
   const lines = [
     '# 政策候选清单（自动生成）',
     '',
     '- 生成时间：' + cand.generatedAt,
-    '- 监测范围：' + cand.provinces.join('、'),
-    '- 监测源：' + s.sourcesTotal + ' 个（成功 ' + s.sourcesOk + ' / 失败 ' + s.sourcesFailed + '）',
-    '- 候选：' + s.itemsTotal + ' 条（新候选 ' + s.newItems + ' / 疑似已收录 ' + s.inLibrary + '）',
-    '- 说明：候选来自公开政府栏目页，仅作线索，**未核实前不得作为用地审批或备案依据**。人工核对官方原文后按 `docs/录入规范.md` 写入 `data/policies.json`，再执行 `node tools/build-data.js` 与 `node tools/check-data.js`。',
+    '- 监测配置版本：' + cand.configVersion,
+    '- 监测源：启用 ' + s.sourcesEnabled + ' 个（成功 ' + s.sourcesOk + ' / 无新增 ' + s.sourcesNoNew + ' / 结构变化 ' + s.sourcesStructureChanged + ' / 失败 ' + s.sourcesFailed + ' / 受限 ' + s.sourcesBlocked + '）',
+    '- 候选：' + s.itemsTotal + ' 条（新候选 ' + s.newItems + ' / 疑似重复 ' + s.possibleDuplicates + ' / 已收录 ' + s.inLibrary + ' / 需人工检查 ' + s.needsManualCheck + ' / 失败结转 ' + s.carriedOver + '）',
+    '- 说明：候选来自公开政府栏目页，仅作线索，**未核实前不得作为用地审批或备案依据**。候选不会自动写入 `data/policies.json`。',
     ''
   ];
-  const groups = {};
-  cand.items.forEach(function (it) { (groups[it.province] = groups[it.province] || []).push(it); });
-  config.provinces.forEach(function (prov) {
-    const list = groups[prov];
-    if (!list || !list.length) return;
-    lines.push('## ' + prov + '（' + list.length + '）', '');
-    lines.push('| 标题 | 日期 | 命中词 | 来源栏目 | 状态 |', '| --- | --- | --- | --- | --- |');
+
+  // 来源健康状态
+  lines.push('## 来源健康状态', '');
+  lines.push('| 来源 | 省份 | 栏目 | 状态 | 链接数 | 命中 | 耗时 | 上次成功 | 错误 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  (health.sources || []).forEach(function (h) {
+    lines.push('| ' + h.name + ' | ' + h.province + ' | ' + (h.columnType || '—') + ' | ' + (HEALTH_LABEL[h.status] || h.status) + ' | ' +
+      (h.linksFound || 0) + ' | ' + (h.matched || 0) + ' | ' + (h.durationMs || 0) + 'ms | ' + (h.lastSuccessAt || '—') + ' | ' +
+      String(h.errorMessage || '').replace(/\s+/g, ' ').replace(/\|/g, '\\|').slice(0, 80) + ' |');
+  });
+  lines.push('');
+
+  // 候选按状态分组
+  const order = ['new', 'needs_manual_check', 'possible_duplicate', 'already_in_library', 'fetch_failed'];
+  order.forEach(function (st) {
+    const list = cand.items.filter(function (it) { return it.status === st; });
+    if (!list.length) return;
+    lines.push('## ' + STATUS_LABEL[st] + '（' + list.length + '）', '');
+    lines.push('| 标题 | 来源 | 省份 | 日期线索 | 命中词 | 说明 |', '| --- | --- | --- | --- | --- | --- |');
     list.forEach(function (it) {
       const t = '[' + String(it.title).replace(/\|/g, '\\|') + '](' + it.url + ')';
-      lines.push('| ' + t + ' | ' + (it.publishedDate || '—') + ' | ' + it.keywords.join('、') + ' | ' + it.sourceName + ' | ' + (it.inLibrary ? '疑似已收录' : '新候选') + ' |');
+      const notes = [];
+      if (it.statusReasons && it.statusReasons.length) notes.push(it.statusReasons.join('；'));
+      if (it.possibleDuplicates && it.possibleDuplicates.length) notes.push('疑似重复：' + it.possibleDuplicates.map(function (d) { return d.id; }).join('、'));
+      if (it.duplicates && it.duplicates.length) notes.push('与库内：' + it.duplicates.map(function (d) { return d.policyId + '(' + d.by + ')'; }).join('、'));
+      if (it.carriedOver) notes.push('上次结果结转（来源本次抓取失败）');
+      lines.push('| ' + t + ' | ' + it.sourceName + ' | ' + it.province + ' | ' + (it.publishedDate || it.dateGuess || '—') + ' | ' + it.keywords.join('、') + ' | ' + (notes.join('；').replace(/\|/g, '\\|') || '—') + ' |');
     });
     lines.push('');
   });
+
+  if (!cand.items.length) {
+    lines.push('本次未命中候选。请查看上方来源健康状态，确认栏目 URL 是否仍然有效。', '');
+  }
   if (cand.failedSources.length) {
-    lines.push('## 抓取失败的源', '');
-    lines.push('| 源 | 地址 | 原因 |', '| --- | --- | --- |');
+    lines.push('## 抓取失败 / 受限的来源', '');
+    lines.push('| 源 | 地址 | 类型 | 原因 |', '| --- | --- | --- | --- |');
     cand.failedSources.forEach(function (f) {
-      lines.push('| ' + f.name + ' | ' + f.url + ' | ' + String(f.error).replace(/\s+/g, ' ').replace(/\|/g, '\\|').slice(0, 160) + ' |');
+      lines.push('| ' + f.name + ' | ' + f.url + ' | ' + (HEALTH_LABEL[f.health] || f.health) + ' | ' + String(f.error).replace(/\s+/g, ' ').replace(/\|/g, '\\|').slice(0, 160) + ' |');
     });
     lines.push('');
-  }
-  if (!cand.items.length) {
-    lines.push('本次未命中候选。可检查 `tools/monitor-config.json` 中的栏目 URL 是否仍然有效。', '');
   }
   return lines.join('\n');
 }
 
 async function main() {
-  const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-  const policies = loadPolicies();
-  const old = loadOldFirstSeen();
-  const d = new Date();
-  const now = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') +
-    ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const args = process.argv.slice(2);
+  const dryRun = args.indexOf('--dry-run') !== -1;
+  const ci = args.indexOf('--config');
+  const configPath = ci >= 0 && args[ci + 1] ? path.resolve(args[ci + 1]) : CONFIG_PATH;
+
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  const fetchCfg = config.fetch || {};
+  const policies = loadJson(POLICIES_PATH, { policies: [] }).policies || [];
+  const oldCand = loadJson(OUT_JSON, { items: [] });
+  const oldHealth = loadJson(HEALTH_JSON, { sources: [] });
+  const oldItems = Array.isArray(oldCand.items) ? oldCand.items : [];
+  const oldFirstSeen = {};
+  oldItems.forEach(function (it) { if (it.id && it.firstSeenAt) oldFirstSeen[it.id] = it.firstSeenAt; });
+  const oldHealthMap = {};
+  (oldHealth.sources || []).forEach(function (h) { oldHealthMap[h.id] = h; });
+
+  const now = nowStr();
+  const today = todayStr();
+  const enabledSources = config.sources.filter(function (s) { return s.enabled !== false; });
+  const disabledSources = config.sources.filter(function (s) { return s.enabled === false; });
+
+  const healthList = [];
   const collected = [];
-  const failed = [];
-  let ok = 0;
+  const failedSources = [];
+  let okCount = 0, noNewCount = 0, structCount = 0, failCount = 0, blockedCount = 0;
+  const okSourceIds = {};
+  const failedSourceIds = {};
 
   for (let i = 0; i < config.sources.length; i++) {
     const src = config.sources[i];
-    try {
-      const res = await curlText(src.url, 20);
-      const links = extractLinks(res.body, res.finalUrl);
-      const keywords = src.keywords || config.keywords;
-      let n = 0;
-      for (let j = 0; j < links.length; j++) {
-        if (n >= (src.maxItems || 20)) break;
-        const link = links[j];
-        const kws = matchedKeywords(link.title + ' ' + link.url, keywords, config.excludeKeywords);
-        if (!kws.length) continue;
-        const id = crypto.createHash('sha1').update(normUrl(link.url)).digest('hex').slice(0, 12);
-        collected.push({
-          id: id,
-          title: link.title,
-          url: link.url,
-          sourceId: src.id,
-          sourceName: src.name,
-          province: src.province,
-          level: src.level,
-          publishedDate: extractDate(link.url, link.title),
-          keywords: kws,
-          firstSeenAt: old[id] || now,
-          inLibrary: false
-        });
-        n++;
-      }
-      ok++;
-      console.log('OK   ' + src.id + ' links=' + links.length + ' matched=' + n);
-    } catch (e) {
-      failed.push({ id: src.id, name: src.name, url: src.url, error: e.message });
-      console.log('FAIL ' + src.id + ' ' + e.message);
+    if (src.enabled === false) {
+      healthList.push({
+        id: src.id, name: src.name, province: src.province, columnType: src.columnType || '', url: src.url,
+        enabled: false, status: 'disabled', httpStatus: 0, errorType: '', errorMessage: src.lastError || '已停用',
+        linksFound: 0, matched: 0, durationMs: 0, priority: src.priority || 3,
+        lastSuccessAt: src.lastSuccessAt || '', lastError: src.lastError || '', consecutiveFailures: 0
+      });
+      continue;
     }
+    const r = await scanOne(src, config);
+    const prev = oldHealthMap[src.id] || {};
+    const consec = r.ok ? 0 : ((prev.consecutiveFailures || 0) + 1);
+    let status = r.health;
+    if (r.ok) {
+      if (status === 'ok') okCount++;
+      else if (status === 'no_new') noNewCount++;
+      okSourceIds[src.id] = true;
+    } else if (status === 'structure_changed') {
+      structCount++; failCount++; failedSourceIds[src.id] = true;
+      failedSources.push({ id: src.id, name: src.name, url: src.url, health: status, error: r.errorMessage });
+    } else if (status === 'blocked') {
+      blockedCount++; failCount++; failedSourceIds[src.id] = true;
+      failedSources.push({ id: src.id, name: src.name, url: src.url, health: status, error: r.errorMessage });
+    } else {
+      failCount++; failedSourceIds[src.id] = true;
+      failedSources.push({ id: src.id, name: src.name, url: src.url, health: status, error: r.errorMessage });
+    }
+
+    if (r.ok) {
+      r.items.forEach(function (it) {
+        it.firstSeenAt = oldFirstSeen[it.id] || now;
+        it.lastSeenAt = now;
+        collected.push(it);
+      });
+      console.log('OK   ' + src.id.padEnd(16) + ' links=' + r.linksFound + ' matched=' + r.items.length + ' ' + r.durationMs + 'ms');
+      src.lastSuccessAt = today;
+      src.lastError = '';
+    } else {
+      console.log('FAIL ' + src.id.padEnd(16) + ' [' + status + '] ' + r.errorMessage);
+      src.lastError = r.errorMessage.slice(0, 200);
+    }
+    healthList.push({
+      id: src.id, name: src.name, province: src.province, columnType: src.columnType || '', url: src.url,
+      enabled: true, status: status, httpStatus: r.httpStatus || 0, errorType: r.errorType || '', errorMessage: r.errorMessage || '',
+      linksFound: r.linksFound || 0, matched: r.items.length || 0, durationMs: r.durationMs || 0, priority: src.priority || 3,
+      lastSuccessAt: src.lastSuccessAt || '', lastError: src.lastError || '', consecutiveFailures: consec
+    });
   }
 
-  const dedup = new Map();
+  // 失败源的旧候选结转保留（不丢线索）
+  let carriedCount = 0;
+  oldItems.forEach(function (it) {
+    if (!it.sourceId || !failedSourceIds[it.sourceId]) return;
+    if (collected.some(function (x) { return x.id === it.id; })) return;
+    const copy = JSON.parse(JSON.stringify(it));
+    copy.carriedOver = true;
+    copy.lastSeenAt = copy.lastSeenAt || now;
+    copy.firstSeenAt = copy.firstSeenAt || now;
+    collected.push(copy);
+    carriedCount++;
+  });
+
+  // 候选去重（同批之间）
+  const dedupMap = new Map();
   collected.forEach(function (it) {
-    const prev = dedup.get(it.id);
-    if (!prev || it.firstSeenAt < prev.firstSeenAt) dedup.set(it.id, it);
+    const prev = dedupMap.get(it.id);
+    if (!prev) { dedupMap.set(it.id, it); return; }
+    // 同一规范化 URL：保留更早发现的，合并关键词
+    if (it.firstSeenAt < prev.firstSeenAt) { it.firstSeenAt = prev.firstSeenAt; dedupMap.set(it.id, it); }
+    else { prev.keywords = Array.from(new Set(prev.keywords.concat(it.keywords))); }
   });
-  const items = Array.from(dedup.values());
+  const items = Array.from(dedupMap.values());
+
+  // 与正式库比对 + 判定状态
   items.forEach(function (it) {
-    it.inLibrary = policies.some(function (p) {
-      return (p.sourceUrl && normUrl(p.sourceUrl) === normUrl(it.url)) ||
-        (p.title && normTitle(p.title) === normTitle(it.title));
-    });
-  });
-  items.sort(function (a, b) {
-    if (a.publishedDate !== b.publishedDate) {
-      if (!a.publishedDate) return 1;
-      if (!b.publishedDate) return -1;
-      return b.publishedDate.localeCompare(a.publishedDate);
+    const m = dedupe.matchPolicies({
+      url: it.url, finalUrl: it.fetch && it.fetch.finalUrl, title: it.title, agency: it.agency,
+      publishDate: it.publishedDate || it.dateGuess, docNumber: (it.signals && it.signals.docNumberInTitle) || '',
+      contentHash: it.fetch && it.fetch.contentHash, province: it.province
+    }, policies);
+    it.duplicates = m.matches;
+    if (it.carriedOver && it.status && it.status !== 'new') {
+      // 结转项保留原状态，但补全去重信息
+      if (m.status === 'already_in_library') { it.status = 'already_in_library'; }
+      return;
     }
+    if (m.status === 'already_in_library') {
+      it.status = 'already_in_library';
+      it.statusReasons.push('与正式库已有记录重复：' + m.matches.map(function (x) { return x.policyId + '(' + x.by + ')'; }).join('、'));
+    } else if (m.status === 'possible_duplicate') {
+      it.status = 'possible_duplicate';
+      it.statusReasons.push('与正式库记录相似，疑似重复：' + m.matches.map(function (x) { return x.policyId + '(' + x.by + ',' + x.score + ')'; }).join('、'));
+    } else if (it.status !== 'fetch_failed') {
+      if (it.signals && it.signals.newsLike) {
+        it.status = 'needs_manual_check';
+      } else if (it.status !== 'possible_duplicate') {
+        it.status = 'new';
+      }
+    }
+  });
+  dedupe.markCandidateDuplicates(items);
+  items.forEach(function (it) { it.inLibrary = it.status === 'already_in_library'; });
+
+  items.sort(function (a, b) {
+    const da = a.publishedDate || a.dateGuess || '';
+    const db = b.publishedDate || b.dateGuess || '';
+    if (da !== db) { if (!da) return 1; if (!db) return -1; return db.localeCompare(da); }
     return String(b.firstSeenAt).localeCompare(String(a.firstSeenAt));
   });
 
-  // 网络整体失败时（例如从海外环境抓取政府站点）保留上一版候选，避免好数据被空结果覆盖
-  if (ok < Math.min(5, config.sources.length)) {
-    console.error('成功源仅 ' + ok + '/' + config.sources.length + '，疑似网络不可达；保留原有候选文件不覆盖');
+  // 阈值保护：成功源不足时不覆盖旧候选
+  const minCount = fetchCfg.minSuccessCount === undefined ? 5 : fetchCfg.minSuccessCount;
+  const minRatio = fetchCfg.minSuccessRatio === undefined ? 0.5 : fetchCfg.minSuccessRatio;
+  const okTotal = okCount + noNewCount;
+  const threshold = Math.min(minCount, enabledSources.length);
+  const ratioOk = enabledSources.length ? okTotal / enabledSources.length : 0;
+  const aborted = okTotal < threshold || ratioOk < minRatio;
+
+  const byStatus = function (s) { return items.filter(function (x) { return x.status === s; }).length; };
+  const summary = {
+    sourcesTotal: config.sources.length,
+    sourcesEnabled: enabledSources.length,
+    sourcesDisabled: disabledSources.length,
+    sourcesOk: okTotal,
+    sourcesNoNew: noNewCount,
+    sourcesFailed: failCount,
+    sourcesBlocked: blockedCount,
+    sourcesStructureChanged: structCount,
+    itemsTotal: items.length,
+    newItems: byStatus('new'),
+    possibleDuplicates: byStatus('possible_duplicate'),
+    inLibrary: byStatus('already_in_library'),
+    needsManualCheck: byStatus('needs_manual_check'),
+    fetchFailed: byStatus('fetch_failed'),
+    carriedOver: carriedCount,
+    aborted: aborted
+  };
+
+  const health = {
+    generatedAt: now,
+    runStatus: aborted ? 'aborted_low_success' : 'ok',
+    alert: aborted ? ('成功源 ' + okTotal + '/' + enabledSources.length + '（阈值：至少 ' + threshold + ' 个且比例 ≥ ' + Math.round(minRatio * 100) + '%），已保留上一批候选不覆盖') : '',
+    summary: summary,
+    sources: healthList
+  };
+
+  if (!dryRun) {
+    fs.writeFileSync(HEALTH_JSON, JSON.stringify(health, null, 2) + '\n', 'utf8');
+    // 回写 config 的 lastSuccessAt / lastError
+    config.updatedAt = config.updatedAt || today;
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n', 'utf8');
+  }
+
+  if (aborted) {
+    console.error('\n[告警] ' + health.alert);
+    console.error('未覆盖 data/candidates.json 与 docs/候选清单.md');
+    if (!dryRun) console.error('已更新 data/source-health.json 与 monitor-config.json 的 lastSuccessAt/lastError');
+    process.exitCode = 2;
     return;
   }
 
-  const inLib = items.filter(function (x) { return x.inLibrary; }).length;
   const cand = {
     generatedAt: now,
     configVersion: config.version,
-    provinces: config.provinces,
+    provinces: (config.coverage && config.coverage.provincesConfigured) || config.provinces || [],
     keywords: config.keywords,
-    summary: {
-      sourcesTotal: config.sources.length,
-      sourcesOk: ok,
-      sourcesFailed: failed.length,
-      itemsTotal: items.length,
-      inLibrary: inLib,
-      newItems: items.length - inLib
-    },
-    failedSources: failed,
+    summary: summary,
+    failedSources: failedSources,
     items: items
   };
-  fs.writeFileSync(OUT_JSON, JSON.stringify(cand, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(OUT_MD, renderMarkdown(cand, config), 'utf8');
-  console.log('\n候选 ' + items.length + ' 条（新 ' + (items.length - inLib) + '，疑似已收录 ' + inLib + '）；源 ' + ok + '/' + config.sources.length + ' 成功');
-  console.log('输出：data/candidates.json，docs/候选清单.md');
+  if (!dryRun) {
+    fs.writeFileSync(OUT_JSON, JSON.stringify(cand, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(OUT_MD, renderMarkdown(cand, health), 'utf8');
+  }
+  console.log('\n候选 ' + items.length + ' 条（新 ' + summary.newItems + ' / 需人工检查 ' + summary.needsManualCheck + ' / 疑似重复 ' + summary.possibleDuplicates + ' / 已收录 ' + summary.inLibrary + ' / 失败结转 ' + carriedCount + '）');
+  console.log('来源：启用 ' + enabledSources.length + '，成功 ' + okTotal + '（无新增 ' + noNewCount + '），结构变化 ' + structCount + '，失败/受限 ' + (failCount - structCount));
+  console.log('输出：data/candidates.json，data/source-health.json，docs/候选清单.md');
 }
 
 main().catch(function (err) {
