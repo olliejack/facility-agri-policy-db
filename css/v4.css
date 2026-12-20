@@ -324,3 +324,117 @@ button,input{font-family:inherit}
 
 /* hidden 属性不被按钮 display 覆盖 */
 .p-btn[hidden],.p-filter [hidden]{display:none!important}
+
+/* =============================================================
+   V4.1 Sprint 2 — 地图分级与图例、首页专题入口、动态三栏
+   ============================================================= */
+.v4-map path.province.no-data{fill:#e6eae3}
+.v4-map path.province.count-1{fill:#c9dbcd}
+.v4-map path.province.count-2{fill:#93b49c}
+.v4-map path.province.count-3{fill:#5c8a6f}
+.v4-map path.province.not-counted{fill:#f4f3ee;stroke:#c9c6bb;stroke-dasharray:2 2}
+.v4-map path.province:hover,.v4-map path.province:focus{fill:var(--map-hover);stroke:#fff;stroke-width:1.6}
+.v4-map path.province.not-counted:hover,.v4-map path.province.not-counted:focus{fill:#dfe3da}
+.v4-map-legend{position:absolute;left:8px;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  max-width:calc(100% - 60px);padding:6px 10px;background:rgba(255,255,255,.86);border:1px solid var(--line);
+  border-radius:6px;font-size:10.5px;line-height:1.4;color:var(--ink-2);pointer-events:none}
+.v4-map-legend .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
+.v4-map-legend .lg-none{background:#e6eae3}
+.v4-map-legend .lg-c1{background:#c9dbcd}
+.v4-map-legend .lg-c2{background:#93b49c}
+.v4-map-legend .lg-c3{background:#5c8a6f}
+.v4-map-legend .lg-nc{background:#f4f3ee;border:1px dashed #b9b6ab}
+.v4-map-legend small{flex-basis:100%;font-size:10px;color:var(--ink-2);opacity:.92}
+
+.v4-topics .v4-panel-head{margin-bottom:12px;align-items:center}
+.v4-topic-group + .v4-topic-group{margin-top:12px}
+.v4-topic-title{margin:0 0 6px;font-size:12px;color:var(--green-700);font-weight:700;letter-spacing:.04em}
+.v4-topic-grid{display:flex;flex-wrap:wrap;gap:6px}
+.v4-topic-link{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border:1px solid var(--line);
+  border-radius:6px;background:#fff;font-size:12px;color:var(--ink-2);transition:all .15s ease}
+.v4-topic-link:hover{border-color:var(--green-500);color:var(--green-900);background:#f5f9f6}
+.v4-topic-note{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-2);line-height:1.65}
+
+.v4-tabs{display:flex;gap:3px;padding:3px;background:var(--paper-2);border-radius:8px}
+.v4-tab{border:0;background:transparent;padding:5px 12px;border-radius:6px;font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.v4-tab:hover{color:var(--green-900)}
+.v4-tab.is-active{background:#fff;color:var(--green-900);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.v4-latest .v4-panel-head{margin-bottom:8px;align-items:center}
+.v4-latest-extra{display:block;margin-top:3px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+.v4-latest-note{margin:10px 0 0;font-size:11px;color:var(--ink-2);line-height:1.6}
+.v4-event-amended{color:#2b4c72;border-color:#d9e3ef}
+.v4-event-expired,.v4-event-repealed{color:var(--orange);border-color:#e6d3c1}
+.v4-event-collected{color:var(--green-700);border-color:#c9ddcf}
+.v4-event-collected,.v4-event-amended,.v4-event-expired,.v4-event-repealed{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+
+@media(max-width:680px){
+  .v4-map-legend{left:4px;top:4px;gap:2px 8px;padding:4px 7px;font-size:9.5px;max-width:calc(100% - 8px)}
+  .v4-map-legend small{font-size:9px}
+  .v4-tabs{width:100%}
+  .v4-latest .v4-panel-head{flex-wrap:wrap;gap:8px}
+  .v4-tab{flex:1;text-align:center;padding:5px 6px}
+  .v4-latest-extra{font-size:11px}
+}
+
+/* =============================================================
+   V4.1 Sprint 2 — 政策比较页 compare.html
+   ============================================================= */
+.cmp-wrap{padding:30px 0 70px;min-height:60vh}
+.cmp-disclaimer{background:#fffaf3;border:1px solid #ecd9c2;border-left:3px solid var(--orange);border-radius:8px;
+  padding:12px 16px;font-size:12.5px;line-height:1.7;color:var(--ink);margin-bottom:16px}
+.cmp-disclaimer strong{color:var(--orange)}
+.cmp-controls{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.cmp-control-block{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cmp-control-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cmp-control-head h2{margin:0;font-size:13.5px;color:var(--green-900)}
+.cmp-prov-count{font-size:12px;color:var(--ink-2)}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-chip,.cmp-topic-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--line);
+  border-radius:999px;background:#fff;font-size:12px;color:var(--ink-2);cursor:pointer;user-select:none}
+.cmp-chip input,.cmp-topic-chip input{margin:0;accent-color:var(--green-700)}
+.cmp-chip:hover,.cmp-topic-chip:hover{border-color:var(--green-500)}
+.cmp-chip.is-on,.cmp-topic-chip.is-on{background:#eef5f0;border-color:var(--green-500);color:var(--green-900);font-weight:600}
+.cmp-chip.is-disabled{opacity:.45;cursor:not-allowed}
+.cmp-note{margin:0 0 16px;font-size:12px;color:var(--ink-2);line-height:1.7}
+.cmp-result{min-height:120px}
+.cmp-hint{padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink-2);font-size:13.5px}
+.cmp-error{color:var(--orange)}
+.cmp-warn{margin:0 0 10px;padding:8px 12px;background:#fffaf3;border:1px solid #ecd9c2;border-radius:6px;font-size:12.5px;color:var(--orange)}
+.cmp-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cmp-table{border-collapse:collapse;width:100%;min-width:780px;table-layout:fixed}
+.cmp-table th,.cmp-table td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left;padding:12px 14px}
+.cmp-table thead th{background:#f4f6f1;font-size:13px;color:var(--green-900)}
+.cmp-table th:last-child,.cmp-table td:last-child{border-right:0}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0}
+.cmp-th-topic{width:104px}
+.cmp-prov-name{display:block;font-size:14px;font-weight:700}
+.cmp-table thead small{display:block;font-size:11px;color:var(--ink-2);font-weight:400;margin-top:2px}
+.cmp-row-topic{width:104px;background:#fafaf7;font-size:13px;color:var(--green-900);font-weight:700}
+.cmp-policy + .cmp-policy{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.cmp-title{display:block;margin:8px 0 4px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.55}
+.cmp-title:hover{color:var(--green-700);text-decoration:underline}
+.cmp-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+.cmp-evidence{margin:8px 0 6px;padding-left:16px;font-size:12px;line-height:1.7;color:var(--ink)}
+.cmp-evidence li{margin-bottom:4px}
+.cmp-ref{display:inline-block;margin-right:4px;color:var(--green-700);font-weight:600}
+.cmp-more{font-size:11.5px;color:var(--ink-2);margin-bottom:4px}
+.cmp-src{display:inline-block;font-size:11.5px;color:var(--green-700);font-weight:600}
+.cmp-src:hover{text-decoration:underline}
+.cmp-empty{font-size:12.5px;color:var(--ink-2);background:#fafaf7;border:1px dashed var(--line);border-radius:6px;padding:12px}
+@media(max-width:680px){
+  .cmp-wrap{padding:20px 0 50px}
+  /* 窄屏改为按事项堆叠卡片，避免 720px 宽表格横向滚动看不全 */
+  .cmp-table-wrap{overflow-x:visible;border:0;background:transparent;border-radius:0}
+  .cmp-table{display:block;min-width:0;table-layout:auto;width:100%}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .cmp-table tbody tr:last-child{margin-bottom:0}
+  .cmp-table tbody th.cmp-row-topic{display:block;width:auto;padding:9px 12px;background:#f4f6f1;border-right:0;border-bottom:1px solid var(--line);font-size:13px}
+  .cmp-table tbody td{display:block;width:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .cmp-table tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  .cmp-table tbody tr td:last-child{border-bottom:0}
+  .cmp-table tbody td::before{content:attr(data-province);display:block;margin-bottom:6px;padding-bottom:4px;
+    border-bottom:1px dashed var(--line);font-size:12.5px;font-weight:700;color:var(--green-900)}
+  .cmp-title{font-size:13px}
+}

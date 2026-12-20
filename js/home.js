@@ -1,6 +1,7 @@
 /* =============================================================
-   home.js — V4.1 首页数据与交互
-   统计数字、最新动态、数据状态概览全部由 data/policies.json 经 PolicyStats 实时计算
+   home.js — V4.1 Sprint 2 首页数据与交互
+   统计数字 / 数据状态概览 / 专题入口 / 最新动态三栏 / 地图
+   全部由 data/policies.json + data/topics.json 实时计算
    ============================================================= */
 (function () {
   'use strict';
@@ -22,65 +23,154 @@
     return Math.round((part / total) * 100) + '%';
   }
 
+  var state = { policies: [], meta: {}, stats: null };
+
+  /* ---------- Hero 统计 ---------- */
   function renderStats(s) {
     var el = document.getElementById('v4-stats');
     if (!el) return;
     var values = [s.total, s.effective, s.coveredCount];
-    var statEls = el.querySelectorAll('.v4-stat strong');
-    statEls.forEach(function (node, i) { node.textContent = values[i]; });
+    el.querySelectorAll('.v4-stat strong').forEach(function (node, i) { node.textContent = values[i]; });
     el.setAttribute('data-loaded', '1');
   }
 
-  function renderLatest(policies) {
-    var ul = document.getElementById('v4-latest');
-    if (!ul) return;
-    var latest = policies.filter(function (p) { return !!p.publishDate; })
-      .sort(function (a, b) { return String(b.publishDate).localeCompare(String(a.publishDate)); })
-      .slice(0, 5);
-    if (!latest.length) {
-      ul.innerHTML = '<li class="v4-empty">暂无政策数据</li>';
+  /* ---------- 专题检索入口（设施类型 / 土地属性 / 建设内容） ---------- */
+  function renderTopics(dict) {
+    var box = document.getElementById('v4-topic-groups');
+    if (!box) return;
+    var groups = (dict && dict.groups || []).filter(function (g) { return g.id !== 'management'; });
+    if (!groups.length) {
+      box.innerHTML = '<p class="v4-error">专题标签字典未加载。</p>';
       return;
     }
-    ul.innerHTML = latest.map(function (p) {
-      return '<li>' +
-        '<time datetime="' + esc(p.publishDate) + '">' + fmt(p.publishDate) + '</time>' +
-        '<div class="v4-latest-body">' +
-          '<div class="v4-latest-meta"><span class="v4-latest-prov">' + esc(p.regionLabel || p.province) + '</span>' +
-          '<span class="v4-latest-status v4-status-' + validityKey(p.validity) + '">' + esc(validityLabel(p.validity)) + '</span></div>' +
-          '<a class="v4-latest-title" href="detail.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' +
+    box.innerHTML = groups.map(function (g) {
+      return '<div class="v4-topic-group">' +
+        '<h3 class="v4-topic-title">' + esc(g.label) + '</h3>' +
+        '<div class="v4-topic-grid">' +
+          g.items.map(function (it) {
+            return '<a class="v4-topic-link" href="policies.html?q=' + encodeURIComponent(it.query || it.label) + '">' + esc(it.label) + '</a>';
+          }).join('') +
         '</div>' +
-      '</li>';
+      '</div>';
     }).join('');
   }
 
+  /* ---------- 最新动态：最新发布 / 征求意见 / 政策变化 ---------- */
+  function eventList() {
+    var events = [];
+    state.policies.forEach(function (p) {
+      (p.revisionHistory || []).forEach(function (r) {
+        if (r && r.date) events.push({ date: r.date, type: '修订', cls: 'amended', id: p.id, region: p.regionLabel || p.province, title: p.title, desc: r.summary || '' });
+      });
+      if (['amended', 'repealed', 'expired'].indexOf(p.validity) >= 0 && p.expiryDate) {
+        events.push({
+          date: p.expiryDate, type: validityLabel(p.validity), cls: validityKey(p.validity), id: p.id,
+          region: p.regionLabel || p.province, title: p.title,
+          desc: '失效日期 ' + fmt(p.expiryDate) + '，仅供政策沿革参考'
+        });
+      }
+    });
+    /* 本站新收录：只列晚于首批批量入库日期（最早 collectedDate）的增量记录，避免把整批旧档当成新政策 */
+    var baseline = '';
+    state.policies.forEach(function (p) {
+      if (p.collectedDate && (!baseline || p.collectedDate < baseline)) baseline = p.collectedDate;
+    });
+    state.policies.forEach(function (p) {
+      if (!p.collectedDate || !baseline || p.collectedDate <= baseline) return;
+      events.push({
+        date: p.collectedDate, type: '本站收录', cls: 'collected', id: p.id,
+        region: p.regionLabel || p.province, title: p.title,
+        desc: '本站收录日期（非政策发布日期）；文件发布日期 ' + fmt(p.publishDate)
+      });
+    });
+    events.sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date)) || String(a.id).localeCompare(String(b.id));
+    });
+    return events;
+  }
+
+  function renderLatestTab(tab) {
+    var box = document.getElementById('v4-latest-panel');
+    var note = document.getElementById('v4-latest-note');
+    if (!box) return;
+    var html = '';
+
+    if (tab === 'publish') {
+      var latest = state.policies.filter(function (p) { return !!p.publishDate; })
+        .sort(function (a, b) { return String(b.publishDate).localeCompare(String(a.publishDate)); })
+        .slice(0, 5);
+      html = latest.length ? latest.map(function (p) {
+        return '<li>' +
+          '<time datetime="' + esc(p.publishDate) + '">' + fmt(p.publishDate) + '</time>' +
+          '<div class="v4-latest-body">' +
+            '<div class="v4-latest-meta"><span class="v4-latest-prov">' + esc(p.regionLabel || p.province) + '</span>' +
+            '<span class="v4-latest-status v4-status-' + validityKey(p.validity) + '">' + esc(validityLabel(p.validity)) + '</span></div>' +
+            '<a class="v4-latest-title" href="detail.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' +
+          '</div>' +
+        '</li>';
+      }).join('') : '<li class="v4-empty">暂无政策数据</li>';
+      if (note) note.textContent = '按文件发布日期倒序，仅展示有可靠发布日期的记录。';
+    } else if (tab === 'draft') {
+      var drafts = state.policies.filter(function (p) { return p.status === '征求意见稿' || p.validity === 'pending_effective'; })
+        .sort(function (a, b) { return String(b.publishDate || '').localeCompare(String(a.publishDate || '')); });
+      html = drafts.length ? drafts.map(function (p) {
+        var deadline = p.commentDeadline
+          ? '意见征集截止：' + fmt(p.commentDeadline)
+          : '意见征集截止日期：数据库未收录，以官方公告为准';
+        return '<li>' +
+          '<time datetime="' + esc(p.publishDate) + '">' + fmt(p.publishDate) + '</time>' +
+          '<div class="v4-latest-body">' +
+            '<div class="v4-latest-meta"><span class="v4-latest-prov">' + esc(p.regionLabel || p.province) + '</span>' +
+            '<span class="v4-latest-status v4-status-pending">征求意见稿 · 尚未生效</span></div>' +
+            '<a class="v4-latest-title" href="detail.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' +
+            '<small class="v4-latest-extra">' + esc(deadline) + '</small>' +
+          '</div>' +
+        '</li>';
+      }).join('') : '<li class="v4-empty">暂无征求意见稿</li>';
+      if (note) note.textContent = '征求意见稿尚未生效，仅作政策趋势参考，不能作为审批或备案依据。';
+    } else {
+      var events = eventList().slice(0, 6);
+      html = events.length ? events.map(function (e) {
+        return '<li>' +
+          '<time datetime="' + esc(e.date) + '">' + fmt(e.date) + '</time>' +
+          '<div class="v4-latest-body">' +
+            '<div class="v4-latest-meta"><span class="v4-latest-prov">' + esc(e.region) + '</span>' +
+            '<span class="v4-latest-status v4-event-' + esc(e.cls) + '">' + esc(e.type) + '</span></div>' +
+            '<a class="v4-latest-title" href="detail.html?id=' + encodeURIComponent(e.id) + '">' + esc(e.title) + '</a>' +
+            (e.desc ? '<small class="v4-latest-extra">' + esc(e.desc) + '</small>' : '') +
+          '</div>' +
+        '</li>';
+      }).join('') : '<li class="v4-empty">暂无政策变化记录</li>';
+      if (note) note.textContent = '含政策修订、有效期届满/失效与本站新收录；「本站收录」为数据库录入日期，不是政策发布日期。';
+    }
+    box.innerHTML = '<ul class="v4-latest-list">' + html + '</ul>';
+  }
+
+  function bindTabs() {
+    var tabs = document.querySelectorAll('.v4-tab');
+    Array.prototype.slice.call(tabs).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.slice.call(tabs).forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderLatestTab(btn.getAttribute('data-tab'));
+      });
+    });
+  }
+
+  /* ---------- 数据状态概览 ---------- */
   function renderOverview(s) {
     var box = document.getElementById('v4-overview-grid');
     if (!box) return;
     var cards = [
-      {
-        n: s.total, label: '政策总数',
-        desc: '国家级 ' + s.byLevel.national + ' · 省级 ' + s.byLevel.province + ' · 市县级 ' + s.byLevel.local
-      },
-      {
-        n: s.effective, label: '现行有效',
-        desc: '占全部记录 ' + pct(s.effective, s.total) + '，可作为现行政策检索'
-      },
-      {
-        n: s.pending, label: '征求意见 / 尚未生效',
-        desc: '草案阶段，不能作为审批或备案依据'
-      },
-      {
-        n: s.historical, label: '历史失效',
-        desc: '已修订 ' + s.amended + ' · 已废止 ' + s.repealed + ' · 已失效 ' + s.expired + '，仅供沿革参考'
-      },
-      {
-        n: s.verified, label: '已核实',
-        desc: '已核对发文机关官网原文或政府公报，占 ' + pct(s.verified, s.total)
-      },
-      {
-        n: s.needsVerify, label: '待核验',
-        desc: '部分核实 ' + s.partial + ' · 待核实 ' + s.pendingVerify + ' · 存疑 ' + s.disputed + '，引用前须自行核对'
-      }
+      { n: s.total, label: '政策总数', desc: '国家级 ' + s.byLevel.national + ' · 省级 ' + s.byLevel.province + ' · 市县级 ' + s.byLevel.local },
+      { n: s.effective, label: '现行有效', desc: '占全部记录 ' + pct(s.effective, s.total) + '，可作为现行政策检索' },
+      { n: s.pending, label: '征求意见 / 尚未生效', desc: '草案阶段，不能作为审批或备案依据' },
+      { n: s.historical, label: '历史失效', desc: '已修订 ' + s.amended + ' · 已废止 ' + s.repealed + ' · 已失效 ' + s.expired + '，仅供沿革参考' },
+      { n: s.verified, label: '已核实', desc: '已核对发文机关官网原文或政府公报，占 ' + pct(s.verified, s.total) },
+      { n: s.needsVerify, label: '待核验', desc: '部分核实 ' + s.partial + ' · 待核实 ' + s.pendingVerify + ' · 存疑 ' + s.disputed + '，引用前须自行核对' }
     ];
     box.innerHTML = cards.map(function (c) {
       return '<div class="v4-overview-card">' +
@@ -91,7 +181,7 @@
     var notes = document.getElementById('v4-overview-notes');
     if (notes) {
       notes.innerHTML =
-        '<span><b>地区覆盖：</b>' + s.coveredCount + ' / ' + s.mainlandTotal + ' 个大陆省级行政区（全国级政策不计入；省级政策涉及 ' + s.provincialLevelCount + ' 个省级地区）</span>' +
+        '<span><b>地区覆盖：</b>' + s.coveredCount + ' / ' + s.mainlandTotal + ' 个大陆省级行政区（全国级政策不计入；省级政策涉及 ' + s.provincialLevelCount + ' 个省级地区；港澳台不纳入大陆统计口径）</span>' +
         '<span><b>统计口径：</b>政策层级、有效性、核验状态三套字段相互独立；核验状态不改变有效性归类</span>' +
         '<span><b>数据库更新时间：</b>' + esc(s.updatedAt || '—') + '（数据版本 ' + esc(s.dataVersion || '—') + '，不代表每条政策的核验日期）</span>';
     }
@@ -102,20 +192,27 @@
     var retry = '<button type="button" class="v4-retry" onclick="location.reload()">重新加载</button>';
     var st = document.getElementById('v4-stats');
     if (st) st.innerHTML = '<p class="v4-error">统计加载失败：' + msg + ' ' + retry + '</p>';
-    var ul = document.getElementById('v4-latest');
-    if (ul) ul.innerHTML = '<li class="v4-error">政策数据加载失败：' + msg + ' ' + retry + '</li>';
+    var panel = document.getElementById('v4-latest-panel');
+    if (panel) panel.innerHTML = '<p class="v4-error">政策数据加载失败：' + msg + ' ' + retry + '</p>';
     var box = document.getElementById('v4-overview-grid');
     if (box) box.innerHTML = '<p class="v4-error">数据概览加载失败：' + msg + ' ' + retry + '</p>';
     var notes = document.getElementById('v4-overview-notes');
     if (notes) notes.innerHTML = '';
+    var tg = document.getElementById('v4-topic-groups');
+    if (tg) tg.innerHTML = '<p class="v4-error">专题入口加载失败：' + msg + '</p>';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    bindTabs();
+    renderTopics(window.TOPIC_DICTIONARY);
     PolicyData.load()
       .then(function (data) {
+        state.policies = data.policies;
+        state.meta = data.meta;
         var s = window.PolicyStats.compute(data.policies, data.meta);
+        state.stats = s;
         renderStats(s);
-        renderLatest(data.policies);
+        renderLatestTab('publish');
         renderOverview(s);
         if (window.U && U.fillMetaUpdated) U.fillMetaUpdated(data.meta);
         if (window.MapView) window.MapView.init(data.policies);

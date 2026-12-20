@@ -69,6 +69,17 @@ const SOURCE_CN = {
   demo: '演示占位'
 };
 
+/* ---------- 专题标签字典（可选字段 standardTopics 校验用） ---------- */
+let TOPIC_CODES = null;
+try {
+  const topicPath = path.join(ROOT, 'data', 'topics.json');
+  if (fs.existsSync(topicPath)) {
+    const td = JSON.parse(fs.readFileSync(topicPath, 'utf8'));
+    TOPIC_CODES = new Set();
+    (td.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) { if (it && it.code) TOPIC_CODES.add(it.code); }); });
+  }
+} catch (e) { TOPIC_CODES = null; }
+
 /* ---------- 工具函数 ---------- */
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function todayStr() {
@@ -383,6 +394,25 @@ function main() {
     /* 14. 模板占位符残留 */
     const hit = findPlaceholder(p, '');
     if (hit) err('E_PLACEHOLDER', id, '字段 ' + hit + ' 仍含模板占位符，请替换为实际内容');
+
+    /* 14b. 专题标签 standardTopics（可选字段）：必须来自统一字典且带条款证据 */
+    if (p.standardTopics !== undefined) {
+      if (!Array.isArray(p.standardTopics)) {
+        err('E_TOPIC', id, 'standardTopics 应为数组（可为空数组）');
+      } else {
+        const seenCodes = new Set();
+        p.standardTopics.forEach(function (t, ti) {
+          const tag = 'standardTopics[' + ti + ']';
+          if (!isPlainObject(t)) { err('E_TOPIC', id, tag + ' 应为 {code, ref, evidence} 对象'); return; }
+          if (!isNonEmptyString(t.code)) { err('E_TOPIC', id, tag + '.code 不能为空'); return; }
+          if (TOPIC_CODES && !TOPIC_CODES.has(t.code)) err('E_TOPIC', id, tag + '.code「' + t.code + '」不在 data/topics.json 字典中');
+          if (seenCodes.has(t.code)) err('E_TOPIC', id, tag + '.code「' + t.code + '」重复');
+          seenCodes.add(t.code);
+          if (!isNonEmptyString(t.ref)) err('E_TOPIC', id, tag + '.ref 必须注明证据出处（关键条款标题或「政策摘要」）');
+          if (!isNonEmptyString(t.evidence)) err('E_TOPIC', id, tag + '.evidence 不能为空（标签必须保留原文证据）');
+        });
+      }
+    }
 
     /* 15. 文号收集（供重复文号检查） */
     if (isNonEmptyString(p.docNumber)) {

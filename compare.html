@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政策比较｜中国设施农业政策数据库</title>
+<meta name="description" content="选择 2–4 个省份与对比事项，按标准化条款标签并列查看设施农业政策的生产设施、辅助设施、土地属性、比例规模、备案、选址、建设限制与退出复垦等规定。">
+<meta name="theme-color" content="#1b3d2f">
+<link rel="stylesheet" href="css/v4.css">
+</head>
+<body>
+
+<header class="v4-header" id="top">
+  <div class="v4-container v4-header-inner">
+    <a class="v4-brand" href="index.html" aria-label="中国设施农业政策数据库 首页">
+      <span class="v4-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <path d="M7 27c4-9 11-14 20-16-1 9-6 16-15 19" fill="currentColor" opacity="0.18"/>
+          <path d="M7 27c5-6 11-10 19-13M13 30c3-8 8-13 16-17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M23 17c1 4 4 7 8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="v4-brand-text">
+        <strong>中国设施农业政策数据库</strong>
+        <small>Facility Agriculture Policy Database</small>
+      </span>
+    </a>
+    <nav class="v4-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="policies.html">政策查询</a>
+      <a href="compare.html" class="is-current" aria-current="page">政策比较</a>
+      <a href="index.html#overview">数据概览</a>
+      <a href="index.html#about">关于本站</a>
+    </nav>
+    <form class="v4-search" action="policies.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input type="search" name="q" placeholder="搜索省份、政策名称或文号" aria-label="全站搜索">
+    </form>
+  </div>
+</header>
+
+<main class="v4-container cmp-wrap">
+  <nav class="breadcrumb-v4" aria-label="面包屑导航">
+    <a href="index.html">首页</a><span>/</span><span>政策比较</span>
+  </nav>
+  <div class="p-head">
+    <h1>省份政策横向比较</h1>
+    <p class="p-hint">选择 2–4 个省份与对比事项，按标准化条款标签并列查看各省政策条款摘要。每格均标注政策名称、文号、有效性、核验状态，并可回溯政策详情与官方原文。</p>
+  </div>
+
+  <div class="cmp-disclaimer">
+    <strong>使用边界：</strong>比较结果是基于本站收录政策条款的资料检索辅助，不构成法律意见或审批依据，不替代项目所在地主管部门意见；「本站暂未收录相关条款」不等于该省没有相关规定，也不代表允许或禁止建设。涉及具体项目请以政策原文和主管部门答复为准。
+  </div>
+
+  <section class="cmp-controls" aria-label="比较条件">
+    <div class="cmp-control-block">
+      <div class="cmp-control-head">
+        <h2>1. 选择省份</h2>
+        <span class="cmp-prov-count" id="cmp-prov-count">已选 0 / 4</span>
+      </div>
+      <div class="cmp-chips" id="cmp-provinces"></div>
+    </div>
+    <div class="cmp-control-block">
+      <div class="cmp-control-head">
+        <h2>2. 选择对比事项</h2>
+        <button type="button" class="p-btn p-btn-ghost" id="cmp-clear">重置条件</button>
+      </div>
+      <div class="cmp-chips" id="cmp-topics"></div>
+    </div>
+  </section>
+
+  <p class="cmp-note">国家级政策适用于全国，不单独列入省份列，可在「政策查询」按地区「全国」查看。每个对比单元只展示本站收录政策中带证据标签的条款摘要；标签证据来自关键条款或政策摘要，原文请点击各政策的「查看官方原文」。</p>
+
+  <div class="cmp-result" id="cmp-result" aria-live="polite">
+    <div class="cmp-hint">正在载入政策数据…</div>
+  </div>
+</main>
+
+<footer class="v4-footer" id="about">
+  <div class="v4-container v4-footer-inner">
+    <div class="v4-footer-brand">
+      <strong>中国设施农业政策数据库</strong>
+      <small>Facility Agriculture Policy Database</small>
+      <p>全国政策地图 · 政策查询 · 政策比较 · 官方原文汇总</p>
+    </div>
+    <div class="v4-footer-meta">
+      <span>数据来源：各级政府部门官方网站</span>
+      <span data-meta-updated>数据库更新时间：—</span>
+      <span>网站版本 V4.1 · 数据版本 3.1.0</span>
+    </div>
+    <div class="v4-footer-links">
+      <a href="index.html#overview">数据概览</a>
+      <a href="policies.html">政策查询</a>
+      <a href="compare.html">政策比较</a>
+    </div>
+  </div>
+  <div class="v4-container v4-footer-bottom">
+    <span>© 2026 中国设施农业政策数据库 · V4.1</span>
+    <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
+  </div>
+</footer>
+
+<noscript><div class="v4-container"><p class="v4-error">政策比较依赖 JavaScript，请启用后重新访问。</p></div></noscript>
+
+<script src="data/topics.js"></script>
+<script src="js/common.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/data.js"></script>
+<script src="js/compare.js"></script>
+</body>
+</html>

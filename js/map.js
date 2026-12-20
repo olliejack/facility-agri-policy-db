@@ -21,6 +21,7 @@
   var activeCode = null;
   var scale = 1;
   var isTouch = false;
+  var NOT_COUNTED = { '710000': 1, '810000': 1, '820000': 1 }; // 港澳台：不纳入大陆省级政策统计口径
 
   /* ---------- 数据聚合：全部来自同一套政策 JSON（V4.1 统一用 PolicyStats 口径） ---------- */
   function aggregate(policies) {
@@ -96,7 +97,10 @@
     html += '<div class="v4-card-head"><strong>' + esc(meta.shortName || meta.name) + '</strong>' +
       (meta.nameEn ? '<small>' + esc(meta.nameEn) + '</small>' : '') + '</div>';
 
-    if (!d) {
+    if (NOT_COUNTED[code]) {
+      html += '<p class="v4-card-empty">港澳台地区不纳入当前大陆省级政策统计口径，本站暂未收录该地区设施农业用地政策。</p>' +
+        '<a class="v4-card-link" href="province.html?code=' + encodeURIComponent(code) + '">查看该地区页面 →</a>';
+    } else if (!d) {
       html += '<p class="v4-card-empty">本站暂未收录该地区政策资料（不代表该地区没有相关政策）</p>' +
         '<a class="v4-card-link" href="policies.html?province=' + encodeURIComponent(meta.name) + '">查看该地区政策 →</a>';
     } else {
@@ -105,6 +109,7 @@
         '<span><b>' + d.effective + '</b> 现行有效</span>' +
         '<span><b>' + (d.needsVerify || 0) + '</b> 待核验（部分核实 / 待核实 / 存疑）</span>' +
         '<span>' + fmtDate(d.latestPublish || d.latest) + ' 最新发布</span>' +
+        '<span>' + fmtDate(d.latestCollected) + ' 最新收录</span>' +
       '</div>';
       html += '<ul class="v4-card-titles">';
       d.top2.forEach(function (p) {
@@ -127,7 +132,7 @@
       var x = evt.clientX - rect.left + 16;
       var y = evt.clientY - rect.top + 16;
       if (x + 280 > rect.width) x = evt.clientX - rect.left - 296;
-      if (y + 190 > rect.height) y = evt.clientY - rect.top - 200;
+      if (y + 220 > rect.height) y = evt.clientY - rect.top - 230;
       cardEl.style.left = Math.max(8, x) + 'px';
       cardEl.style.top = Math.max(8, y) + 'px';
       cardEl.style.bottom = 'auto';
@@ -140,7 +145,7 @@
     activeCode = null;
   }
 
-  /* ---------- 着色：有数据 vs 无数据 ---------- */
+  /* ---------- 着色：有记录按数量分级 / 暂无收录 / 不纳入统计（港澳台） ---------- */
   function paintProvinces() {
     var paths = mapEl.querySelectorAll('path.province');
     Array.prototype.slice.call(paths).forEach(function (path) {
@@ -148,10 +153,21 @@
       var meta = provinceMeta[code];
       var name = meta ? meta.name : path.getAttribute('data-name');
       var d = byProvince[name];
-      path.classList.add(d ? 'has-data' : 'no-data');
       path.setAttribute('tabindex', '0');
       path.setAttribute('role', 'button');
-      path.setAttribute('aria-label', name + (d ? '，' + d.all.length + '条政策' : '，暂无政策'));
+      if (NOT_COUNTED[code]) {
+        path.classList.add('not-counted');
+        path.setAttribute('aria-label', name + '，不纳入当前大陆政策统计口径');
+        return;
+      }
+      if (d) {
+        var n = d.all.length;
+        path.classList.add('has-data', n >= 3 ? 'count-3' : (n === 2 ? 'count-2' : 'count-1'));
+        path.setAttribute('aria-label', name + '，本站收录 ' + n + ' 条政策，现行有效 ' + d.effective + ' 条，待核验 ' + (d.needsVerify || 0) + ' 条');
+      } else {
+        path.classList.add('no-data');
+        path.setAttribute('aria-label', name + '，本站暂未收录政策');
+      }
     });
   }
 
