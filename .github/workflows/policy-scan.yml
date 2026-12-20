@@ -1,0 +1,89 @@
+name: 自动检索候选（手动/定时兜底）
+
+# 任务书 §18A：
+# - GitHub 托管环境访问部分中国政府网站会 DNS 失败 / 超时，第一阶段主调度者是
+#   本地 Windows 节点（tools/run-daily.cmd + Windows 任务计划程序，每天 08:00）；
+#   本工作流是远程手动/定时兜底，扫描失败时只记录告警，不覆盖上一批候选。
+# - schedule 为 UTC 时间：'30 0 * * *' = 北京时间 08:30；GitHub 不保证准时触发。
+# - 只推送 bot 分支并创建 PR，不推送 main，不合并 PR，不修改 data/policies.json。
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅生成 PR 正文，不推送分支/创建 PR'
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    - cron: '30 0 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: policy-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 扫描监测源（失败时阈值保护，不覆盖旧候选）
+        id: scan
+        run: |
+          set +e
+          node tools/scan-sources.js
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then
+            echo "扫描脚本异常退出 code=$code" >&2
+            exit 1
+          fi
+          if [ "$code" = "2" ]; then
+            echo "### ⚠ 扫描成功源不足，已保留上一批候选" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 抓取正文与附件 / DeepSeek 抽取
+        if: steps.scan.outputs.exit_code == '0'
+        run: |
+          node tools/fetch-policy.js --limit 30
+          node tools/extract-policy.js --limit 30
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+
+      - name: 草稿校验（报告仅作审核输入，不自动放行）
+        run: node tools/validate-drafts.js --offline --no-fail
+
+      - name: 创建/更新待审核 PR
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+        run: node tools/open-pr.js --dry-run
+
+      - name: 推送 bot 分支并创建/更新 PR
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true) }}
+        run: node tools/open-pr.js
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 上传本次运行报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: policy-scan-report-${{ github.run_number }}
+          path: |
+            logs/run-*.json
+            logs/pr-body-*.md
+            data/review/review-report-*.md
+            data/source-health.json
+          if-no-files-found: warn
+          retention-days: 30

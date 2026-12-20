@@ -1,0 +1,73 @@
+name: GitHub Pages 部署
+
+# 任务书 §18C：仅 main 分支通过校验后部署；不部署草稿分支。
+# 前置条件：仓库 Pages 的 Build and deployment → Source 必须设为 “GitHub Actions”。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 正式数据严格校验
+        run: node tools/check-data.js --strict
+
+      - name: README 统计校验
+        run: node tools/check-readme.js
+
+      - name: 审核门槛复核
+        run: node tools/promote-drafts.js --check
+
+      - name: 兜底数据必须为最新生成结果
+        run: |
+          node tools/build-data.js
+          git diff --exit-code -- data/policies.js
+
+      - name: 构建仅含站点文件的 _site（排除草稿/工具/密钥）
+        run: node tools/build-site.js
+
+      - name: 页面与脚本基础测试
+        run: node tools/smoke-test.js --site _site
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传站点产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: 输出网站地址
+        run: echo "### 部署成功：${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

@@ -1,3 +1,6 @@
+# 构建产物（CI 由 tools/build-site.js 重新生成）
+_site/
+
 # 临时文件（探针页、截图、草稿）
 __t_*
 __tmp_*

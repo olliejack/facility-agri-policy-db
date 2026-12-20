@@ -16,6 +16,9 @@ if (i < 0 || j < 0 || j < i) {
   console.error('README.md 缺少 ' + lib.START + ' / ' + lib.END + ' 标记，未修改文件');
   process.exit(1);
 }
-const out = readme.slice(0, i) + block + readme.slice(j + lib.END.length);
+// 保持 README 既有行尾风格，避免 Windows/LF 混用产生无意义 diff
+const eol = readme.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
+const blockToWrite = eol === '\n' ? block : block.replace(/\n/g, '\r\n');
+const out = readme.slice(0, i) + blockToWrite + readme.slice(j + lib.END.length);
 fs.writeFileSync(file, out, 'utf8');
 console.log('[update-readme-stats] 已更新 README.md 统计区块（' + data.policies.length + ' 条记录）');

@@ -1,8 +1,9 @@
 name: 数据校验与维护提醒
 
 # 每天北京时间 08:30（UTC 00:30）检查数据一致性并生成待办报告；也可手动触发。
-# 注意：GitHub Actions 在海外，访问中国政府站点会 DNS 失败 / 超时，
-# 因此政策候选抓取由本地脚本 tools/daily-update.js 完成，不在此处执行。
+# 注意：GitHub Actions 在海外，访问中国政府站点会 DNS 失败 / 超时。
+# 政策候选抓取已拆到 policy-scan.yml（手动/定时兜底）与本地 tools/run-daily.cmd
+# （Windows 任务计划程序，主调度者）；本工作流只做正式数据校验与维护提醒，不抓取、不发布。
 on:
   schedule:
     - cron: '30 0 * * *'

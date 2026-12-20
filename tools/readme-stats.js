@@ -50,7 +50,8 @@ function check(root) {
   if (i < 0 || j < 0 || j < i) {
     return { ok: false, expected: expected, actual: null, message: 'README.md 缺少 ' + START + ' / ' + END + ' 统计区块标记' };
   }
-  const actual = readme.slice(i, j + END.length);
+  // Windows 工作区常为 CRLF，CI（Linux）为 LF；统计内容比较忽略行尾差异
+  const actual = readme.slice(i, j + END.length).replace(/\r\n/g, '\n');
   if (actual.trim() !== expected.trim()) {
     return { ok: false, expected: expected, actual: actual, message: 'README.md 统计区块与 data/policies.json 不一致' };
   }
