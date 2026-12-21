@@ -202,6 +202,15 @@
     if (tg) tg.innerHTML = '<p class="v4-error">专题入口加载失败：' + msg + '</p>';
   }
 
+  /* 首页内容由 JS 异步渲染，锚点需在渲染后再滚一次，否则会停在页面中段 */
+  function scrollToHash() {
+    var hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    var target = null;
+    try { target = document.querySelector(hash); } catch (e) { return; }
+    if (target) window.requestAnimationFrame(function () { target.scrollIntoView({ behavior: 'auto', block: 'start' }); });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     bindTabs();
     renderTopics(window.TOPIC_DICTIONARY);
@@ -216,6 +225,7 @@
         renderOverview(s);
         if (window.U && U.fillMetaUpdated) U.fillMetaUpdated(data.meta);
         if (window.MapView) window.MapView.init(data.policies);
+        scrollToHash();
       })
       .catch(renderError);
   });

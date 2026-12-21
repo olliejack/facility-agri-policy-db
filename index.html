@@ -33,6 +33,7 @@
       <a href="compare.html">政策比较</a>
       <a href="index.html#overview">数据概览</a>
       <a href="index.html#about">关于本站</a>
+    <span class="v4-header-updated" data-meta-updated-short>数据更新：—</span>
     </nav>
     <form class="v4-search" action="policies.html" method="get" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -50,6 +51,7 @@
         <p class="v4-eyebrow">全国设施农业政策信息平台</p>
         <h1 class="v4-hero-title">全国设施农业<br>政策一图通览</h1>
         <p class="v4-hero-tagline">权威 <span>·</span> 专业 <span>·</span> 及时</p>
+        <p class="v4-update-chip" data-meta-updated-short>数据更新：—</p>
         <div class="v4-stat-row" id="v4-stats" aria-live="polite">
           <div class="v4-stat"><strong>—</strong><span>政策总数</span></div>
           <div class="v4-stat"><strong>—</strong><span>现行有效</span></div>
@@ -112,11 +114,35 @@
     <p class="v4-section-desc">全部政策数据来自各级政府部门官方网站或官方转载，逐条标注来源、有效性与核验状态。有效性、核验状态与政策层级相互独立，可进入「政策查询」按对应条件筛选。</p>
     <div class="v4-overview-grid" id="v4-overview-grid"></div>
     <div class="v4-overview-notes" id="v4-overview-notes"></div>
+  
+  <!-- ============ 关于本站 ============ -->
+  <section class="v4-container v4-about" id="about">
+    <h2 class="v4-section-title">关于本站</h2>
+    <p class="v4-section-desc">本站是设施农业用地政策的公开检索工具，不替代官方原文，也不构成审批依据。</p>
+    <div class="v4-about-grid">
+      <article class="v4-about-card">
+        <h3>数据范围</h3>
+        <p>收录国家级、省级与市县级设施农业相关政策，每条记录标注来源、文号、发布日期、有效性与核验状态。政策总数、层级分布与地区覆盖以页首统计和「数据概览」为准，均由 <code>data/policies.json</code> 实时计算。</p>
+      </article>
+      <article class="v4-about-card">
+        <h3>来源与核验</h3>
+        <p>数据来自各级政府部门官方网站或官方转载，逐条保留原文与链接。文件状态、政策有效性、核验状态三者相互独立：已失效政策仅供沿革参考；待核实记录不作为现行审批或备案依据。</p>
+      </article>
+      <article class="v4-about-card">
+        <h3>更新机制</h3>
+        <p>自动检索当前覆盖 27 个来源（全国 + 17 个省级行政区），只生成候选与草稿。拟入库记录必须经人工逐条核对、批准并通过校验后才进入正式库。另有 14 个省级行政区尚未接入，名单与原因见监测配置。</p>
+      </article>
+      <article class="v4-about-card">
+        <h3>使用边界</h3>
+        <p>地图颜色只表示本站收录数量，不代表政策宽松程度；专题入口只是检索入口，不构成「可以建设」的结论。征求意见稿尚未生效，正式引用请以发文机关官网原文为准。</p>
+      </article>
+    </div>
+    <p class="v4-about-note">数据更新时间见页首「数据更新」标记与页脚数据库更新时间；本站不构成法律或行政审批依据。</p>
   </section>
 </main>
 
 <!-- ============ 页脚 ============ -->
-<footer class="v4-footer" id="about">
+<footer class="v4-footer" id="site-footer">
   <div class="v4-container v4-footer-inner">
     <div class="v4-footer-brand">
       <strong>中国设施农业政策数据库</strong>

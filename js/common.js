@@ -131,10 +131,11 @@ window.U = (function () {
 
   /** 把 meta.updatedAt 写入所有 [data-meta-updated] 占位，明确是数据库更新时间而非逐条核验日期 */
   function fillMetaUpdated(meta) {
-    var nodes = document.querySelectorAll('[data-meta-updated]');
-    if (!nodes.length) return;
     var date = (meta && meta.updatedAt) ? meta.updatedAt : '—';
     var ver = (meta && meta.version) ? meta.version : '—';
+    var shortNodes = document.querySelectorAll('[data-meta-updated-short]');
+    Array.prototype.slice.call(shortNodes).forEach(function (n) { n.textContent = '数据更新：' + date; });
+    var nodes = document.querySelectorAll('[data-meta-updated]');
     var text = '数据库更新时间：' + date + '（数据版本 ' + ver + '，非逐条核验日期）';
     Array.prototype.slice.call(nodes).forEach(function (n) { n.textContent = text; });
   }
