@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "draft-1.0",
+  "candidateId": "f9837f4e28c7",
+  "status": "draft_fetched",
+  "reviewStatus": "pending_review",
+  "firstSeenAt": "2026-12-15 13:59",
+  "lastSeenAt": "2026-12-20 21:42:51",
+  "fetchedAt": "2026-12-20 21:42:51",
+  "source": {
+    "sourceId": "js-nynct",
+    "sourceName": "江苏省农业农村厅 · 首页",
+    "agency": "江苏省农业农村厅",
+    "province": "江苏省",
+    "level": "province",
+    "columnType": "首页",
+    "pageUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+    "finalUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+    "httpStatus": 200
+  },
+  "listing": {
+    "title": "全省现代设施农业建设推进会召开",
+    "url": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+    "keywords": [
+      "设施农业"
+    ],
+    "signals": {
+      "titleKeyword": [
+        "设施农业"
+      ],
+      "columnType": "首页",
+      "policyTitleLike": false,
+      "newsLike": true,
+      "docNumberInTitle": "",
+      "dateGuess": "2026-12-11",
+      "score": 0
+    },
+    "candidateStatus": "needs_manual_check",
+    "statusReasons": [
+      "标题更像新闻/工作动态，非政策文件"
+    ]
+  },
+  "page": {
+    "title": "全省现代设施农业建设推进会召开",
+    "titleSource": "meta_article_title",
+    "publishDate": "2026-12-11",
+    "publishDateSource": "meta:pubdate",
+    "agencyHint": "",
+    "docNumber": "",
+    "wordCount": 647,
+    "bodyChars": 647,
+    "bodyMethod": "container",
+    "htmlHash": "7cbbdc41308ae2a906790514ffe3fcc7ffd4219f0d3887148e1740f71ce18363",
+    "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+    "rawBodyPath": "f9837f4e28c7/page.txt",
+    "bodyExcerpt": "12月10日，省农业农村厅在东台市召开全省现代设施农业建设推进会，总结交流现代设施农业发展经验，分析当前面临的形势任务，对推进现代设施农业高质量发展进行再动员、再部署。省委农办主任、省农业农村厅厅长季辉出席会议并讲话，副厅长卢刚主持会议。\n会议指出，发展现代设施农业是农业现代化的重要标志。江苏现代设施农业具备良好基础，设施种植业、畜牧业、渔业等领域涌现出一批好典型、好模式。要深刻认识发展现代设施农业对突破资源约束、提升生产效率、增强产业效益的重要意义，准确把握现代设施农业发展的方向路径，以设施农业高质量发展支撑在推进农业现代化上走在前。\n会议强调，发展现代设施农业要把握好县域特色、绿色智能、质量品牌三个关键。要围绕县域特色优势产业，不断强化绿色低碳和数字智能技术集成，推动设施装备升级，严把农产品质量安全关，积极培育品牌，努力形成特色鲜明、绿色智能、优质高效的设施农业发展格局。要持续营造良好发展环境，加强政策支持和要素保障，进一步凝聚推进现代设施农业高质量发展的合力。\n会上，还对切实加强在田作物管理、抓实抓牢农业安全生产、协同做好乡村振兴战略实绩考核、有力有序推进农业农村领域专项整治等近期重点工作进行了强调部署。盐城市、南京市溧水区、泰兴市等三个市、县（区）农业农村局作了交流，有关设施农业企业介绍了经验做法，视频连线展示了四个设施农业典型项目。会前，与会代表观摩了江苏嘉满仓番茄种植基地、江苏沿海开发（东台）条南数字渔场、中粮家佳康百万生态猪养殖基地。\n来源： 江苏省农业农村厅计划财务处",
+    "bodyText": "12月10日，省农业农村厅在东台市召开全省现代设施农业建设推进会，总结交流现代设施农业发展经验，分析当前面临的形势任务，对推进现代设施农业高质量发展进行再动员、再部署。省委农办主任、省农业农村厅厅长季辉出席会议并讲话，副厅长卢刚主持会议。\n会议指出，发展现代设施农业是农业现代化的重要标志。江苏现代设施农业具备良好基础，设施种植业、畜牧业、渔业等领域涌现出一批好典型、好模式。要深刻认识发展现代设施农业对突破资源约束、提升生产效率、增强产业效益的重要意义，准确把握现代设施农业发展的方向路径，以设施农业高质量发展支撑在推进农业现代化上走在前。\n会议强调，发展现代设施农业要把握好县域特色、绿色智能、质量品牌三个关键。要围绕县域特色优势产业，不断强化绿色低碳和数字智能技术集成，推动设施装备升级，严把农产品质量安全关，积极培育品牌，努力形成特色鲜明、绿色智能、优质高效的设施农业发展格局。要持续营造良好发展环境，加强政策支持和要素保障，进一步凝聚推进现代设施农业高质量发展的合力。\n会上，还对切实加强在田作物管理、抓实抓牢农业安全生产、协同做好乡村振兴战略实绩考核、有力有序推进农业农村领域专项整治等近期重点工作进行了强调部署。盐城市、南京市溧水区、泰兴市等三个市、县（区）农业农村局作了交流，有关设施农业企业介绍了经验做法，视频连线展示了四个设施农业典型项目。会前，与会代表观摩了江苏嘉满仓番茄种植基地、江苏沿海开发（东台）条南数字渔场、中粮家佳康百万生态猪养殖基地。\n来源： 江苏省农业农村厅计划财务处"
+  },
+  "attachments": [],
+  "dedupe": {
+    "status": "new",
+    "matches": [],
+    "suspectedUpdate": false,
+    "matchedPolicyIds": []
+  },
+  "risks": [
+    "未从页面或附件中识别到文号，需人工核对原文"
+  ],
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "status": "skipped_no_key",
+    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+    "attemptedAt": "2026-12-20 21:42:57",
+    "result": null,
+    "warnings": []
+  },
+  "validation": null,
+  "review": {
+    "status": "pending_review",
+    "reviewer": null,
+    "reviewedAt": null,
+    "comment": null
+  },
+  "history": [
+    {
+      "at": "2026-12-20 21:39:06",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:40:19",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-20 21:42:51",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    }
+  ]
+}

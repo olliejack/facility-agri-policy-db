@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "draft-1.0",
+  "candidateId": "d83db46d33d2",
+  "status": "draft_fetched",
+  "reviewStatus": "pending_review",
+  "firstSeenAt": "2026-12-20 20:35",
+  "lastSeenAt": "2026-12-20 21:42:51",
+  "fetchedAt": "2026-12-20 21:42:51",
+  "source": {
+    "sourceId": "js-nynct",
+    "sourceName": "江苏省农业农村厅 · 首页",
+    "agency": "江苏省农业农村厅",
+    "province": "江苏省",
+    "level": "province",
+    "columnType": "首页",
+    "pageUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
+    "finalUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
+    "httpStatus": 200
+  },
+  "listing": {
+    "title": "全省现代设施农业建设推进会召开",
+    "url": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
+    "keywords": [
+      "设施农业"
+    ],
+    "signals": {
+      "titleKeyword": [
+        "设施农业"
+      ],
+      "columnType": "首页",
+      "policyTitleLike": false,
+      "newsLike": true,
+      "docNumberInTitle": "",
+      "dateGuess": "2026-12-15",
+      "score": 0
+    },
+    "candidateStatus": "needs_manual_check",
+    "statusReasons": [
+      "标题更像新闻/工作动态，非政策文件"
+    ]
+  },
+  "page": {
+    "title": "全省现代设施农业建设推进会召开",
+    "titleSource": "meta_article_title",
+    "publishDate": "2026-12-15",
+    "publishDateSource": "meta:pubdate",
+    "agencyHint": "",
+    "docNumber": "",
+    "wordCount": 58,
+    "bodyChars": 58,
+    "bodyMethod": "line_window",
+    "htmlHash": "a0f13b12b411ed43ca33d307a547e3e203bb24b106627de18bf16ab0f379e405",
+    "contentHash": "0c63d68ce60f472e59d4f7bf7bf0548e6edf47f066daf43c355f583fda8e1afe",
+    "rawBodyPath": "d83db46d33d2/page.txt",
+    "bodyExcerpt": "江苏省农业农村厅 乡村振兴看江苏 全省现代设施农业建设推进会召开\n全省现代设施农业建设推进会召开\n2026-12-15\n大\n中\n小",
+    "bodyText": "江苏省农业农村厅 乡村振兴看江苏 全省现代设施农业建设推进会召开\n全省现代设施农业建设推进会召开\n2026-12-15\n大\n中\n小"
+  },
+  "attachments": [],
+  "dedupe": {
+    "status": "new",
+    "matches": [],
+    "suspectedUpdate": false,
+    "matchedPolicyIds": []
+  },
+  "risks": [
+    "页面正文抽取仅 58 字（可能为脚本渲染、视频页或正文位于附件），需人工核验原文",
+    "未从页面或附件中识别到文号，需人工核对原文"
+  ],
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "status": "skipped_no_key",
+    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+    "attemptedAt": "2026-12-20 21:42:57",
+    "result": null,
+    "warnings": []
+  },
+  "validation": null,
+  "review": {
+    "status": "pending_review",
+    "reviewer": null,
+    "reviewedAt": null,
+    "comment": null
+  },
+  "history": [
+    {
+      "at": "2026-12-20 21:39:06",
+      "event": "fetched",
+      "contentHash": "0c63d68ce60f472e59d4f7bf7bf0548e6edf47f066daf43c355f583fda8e1afe",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:40:19",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-20 21:42:51",
+      "event": "fetched",
+      "contentHash": "0c63d68ce60f472e59d4f7bf7bf0548e6edf47f066daf43c355f583fda8e1afe",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    }
+  ]
+}

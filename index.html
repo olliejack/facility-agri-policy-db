@@ -30,8 +30,9 @@
     <nav class="v4-nav" aria-label="主导航">
       <a href="index.html" class="is-current" aria-current="page">首页</a>
       <a href="policies.html">政策查询</a>
+      <a href="compare.html">政策比较</a>
       <a href="index.html#overview">数据概览</a>
-      <a href="index.html#about">关于我们</a>
+      <a href="index.html#about">关于本站</a>
     </nav>
     <form class="v4-search" action="policies.html" method="get" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -64,40 +65,53 @@
           <button type="button" id="v4-zoom-in" aria-label="放大地图">+</button>
           <button type="button" id="v4-zoom-out" aria-label="缩小地图">−</button>
         </div>
+        <div class="v4-map-legend" aria-label="地图图例">
+          <span><i class="lg lg-none"></i>暂无收录</span>
+          <span><i class="lg lg-c1"></i>1 条</span>
+          <span><i class="lg lg-c2"></i>2 条</span>
+          <span><i class="lg lg-c3"></i>3 条及以上</span>
+          <span><i class="lg lg-nc"></i>不纳入统计（港澳台）</span>
+          <small>颜色表示本站收录数量，不代表政策宽松程度或监管强度</small>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 快捷入口 + 最新动态 ============ -->
+  <!-- ============ 专题入口 + 最新动态 ============ -->
   <section class="v4-container v4-lower">
-    <div class="v4-panel v4-cats">
-      <h2 class="v4-panel-title">按业务需求快速查找 <span>→</span></h2>
-      <div class="v4-cat-grid" id="v4-categories">
-        <a href="policies.html?q=生产设施">生产设施用地</a>
-        <a href="policies.html?q=辅助设施">辅助设施用地</a>
-        <a href="policies.html?q=比例">用地比例与限制</a>
-        <a href="policies.html?q=备案">备案管理</a>
-        <a href="policies.html?q=配套设施">配套设施</a>
-        <a href="policies.html?q=水肥一体化">水肥一体化</a>
+    <div class="v4-panel v4-topics">
+      <div class="v4-panel-head">
+        <h2 class="v4-panel-title">专题检索入口</h2>
+        <a href="compare.html" class="v4-more">省份横向比较 →</a>
       </div>
+      <div class="v4-topic-groups" id="v4-topic-groups">
+        <p class="v4-loading">正在载入专题标签…</p>
+      </div>
+      <p class="v4-topic-note">专题分类仅作检索入口，不代表该设施在该类土地上当然允许建设；是否允许以政策原文和项目所在地主管部门意见为准。</p>
     </div>
 
     <div class="v4-panel v4-latest">
       <div class="v4-panel-head">
-        <h2 class="v4-panel-title">最新政策动态</h2>
+        <div class="v4-tabs" role="tablist" aria-label="政策动态分类">
+          <button type="button" class="v4-tab is-active" data-tab="publish" role="tab" aria-selected="true">最新发布</button>
+          <button type="button" class="v4-tab" data-tab="draft" role="tab" aria-selected="false">征求意见</button>
+          <button type="button" class="v4-tab" data-tab="change" role="tab" aria-selected="false">政策变化</button>
+        </div>
         <a href="policies.html" class="v4-more">查看更多 →</a>
       </div>
-      <ul class="v4-latest-list" id="v4-latest" aria-live="polite">
-        <li class="v4-loading">正在载入政策数据…</li>
-      </ul>
+      <div id="v4-latest-panel" aria-live="polite">
+        <ul class="v4-latest-list"><li class="v4-loading">正在载入政策数据…</li></ul>
+      </div>
+      <p class="v4-latest-note" id="v4-latest-note"></p>
     </div>
   </section>
 
-  <!-- ============ 数据概览 ============ -->
+  <!-- ============ 数据状态概览 ============ -->
   <section class="v4-container v4-overview" id="overview">
-    <h2 class="v4-section-title">数据概览</h2>
-    <p class="v4-section-desc">全部政策数据来自各级政府部门官方网站，逐条标注来源与有效性。点击省份地图或进入政策查询，查看完整信息。</p>
+    <h2 class="v4-section-title">数据状态概览</h2>
+    <p class="v4-section-desc">全部政策数据来自各级政府部门官方网站或官方转载，逐条标注来源、有效性与核验状态。有效性、核验状态与政策层级相互独立，可进入「政策查询」按对应条件筛选。</p>
     <div class="v4-overview-grid" id="v4-overview-grid"></div>
+    <div class="v4-overview-notes" id="v4-overview-notes"></div>
   </section>
 </main>
 
@@ -111,16 +125,17 @@
     </div>
     <div class="v4-footer-meta">
       <span>数据来源：各级政府部门官方网站</span>
-      <span id="v4-updated">最后更新：—</span>
+      <span data-meta-updated>数据库更新时间：—</span>
+      <span>网站版本 V4.1</span>
     </div>
     <div class="v4-footer-links">
-      <a href="index.html#overview">使用说明</a>
-      <a href="index.html#overview">数据说明</a>
-      <a href="mailto:contact@example.com">联系我们</a>
+      <a href="index.html#overview">数据概览</a>
+      <a href="policies.html">政策查询</a>
+      <a href="compare.html">政策比较</a>
     </div>
   </div>
   <div class="v4-container v4-footer-bottom">
-    <span>© 2026 中国设施农业政策数据库 · V4.0</span>
+    <span>© 2026 中国设施农业政策数据库 · V4.1</span>
     <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
   </div>
 </footer>
@@ -129,7 +144,9 @@
 
 <script src="data/china-map.js"></script>
 <script src="data/provinces.js"></script>
+<script src="data/topics.js"></script>
 <script src="js/common.js"></script>
+<script src="js/stats.js"></script>
 <script src="js/data.js"></script>
 <script src="js/map.js"></script>
 <script src="js/home.js"></script>

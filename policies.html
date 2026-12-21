@@ -4,91 +4,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>政策查询｜中国设施农业政策数据库</title>
+<meta name="description" content="设施农业政策检索：按关键词、地区、层级、类型、文件状态、有效性、核验状态与发布日期筛选国家、省级、市县三级政策。">
+<meta name="theme-color" content="#1b3d2f">
 <link rel="stylesheet" href="css/v4.css">
-<style>
-.p-wrap{padding:34px 0 70px}
-.p-wrap h1{font-family:"Songti SC",serif;font-size:30px;color:var(--green-900);margin:0 0 20px;font-weight:600}
-.p-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.p-filter input,.p-filter select{height:38px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fff;font-size:13px;color:var(--ink)}
-.p-filter input{flex:1;min-width:240px}
-.p-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.p-item{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-.p-item:hover{border-color:var(--green-500)}
-.p-item h3{margin:0 0 8px;font-size:14.5px;color:var(--ink)}
-.p-meta{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-2)}
-.p-count{font-size:13px;color:var(--ink-2);margin-bottom:14px}
-.p-hint{font-size:12px;color:var(--ink-2);margin:-10px 0 18px}
-@media(max-width:860px){.p-list{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
-<header class="v4-header"><div class="v4-container v4-header-inner">
-  <a class="v4-brand" href="index.html"><span class="v4-brand-text"><strong>中国设施农业政策数据库</strong><small>Facility Agriculture Policy Database</small></span></a>
-  <nav class="v4-nav"><a href="index.html">首页</a><a href="policies.html" class="is-current">政策查询</a></nav>
-</div></header>
-<main class="v4-container p-wrap">
-  <h1>政策查询</h1>
-  <div class="p-filter">
-    <input type="search" id="p-q" placeholder="政策名称、文号、发文机关或关键词">
-    <select id="p-province"><option value="">全部地区</option></select>
-    <select id="p-type"><option value="">全部类别</option></select>
-    <select id="p-validity"><option value="">全部有效性</option><option value="effective">现行有效</option><option value="pending_effective">尚未生效</option><option value="expired">已失效</option></select>
+
+<header class="v4-header" id="top">
+  <div class="v4-container v4-header-inner">
+    <a class="v4-brand" href="index.html" aria-label="中国设施农业政策数据库 首页">
+      <span class="v4-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <path d="M7 27c4-9 11-14 20-16-1 9-6 16-15 19" fill="currentColor" opacity="0.18"/>
+          <path d="M7 27c5-6 11-10 19-13M13 30c3-8 8-13 16-17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M23 17c1 4 4 7 8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="v4-brand-text">
+        <strong>中国设施农业政策数据库</strong>
+        <small>Facility Agriculture Policy Database</small>
+      </span>
+    </a>
+    <nav class="v4-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="policies.html" class="is-current" aria-current="page">政策查询</a>
+      <a href="compare.html">政策比较</a>
+      <a href="index.html#overview">数据概览</a>
+      <a href="index.html#about">关于本站</a>
+    </nav>
+    <form class="v4-search" action="policies.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input type="search" name="q" placeholder="搜索省份、政策名称或文号" aria-label="全站搜索">
+    </form>
   </div>
-  <p class="p-hint">搜索支持政策名称、文号、发文机关、摘要与关键条款。点击结果查看官方原文与附件。</p>
-  <div class="p-count" id="p-count">载入中…</div>
+</header>
+
+<main class="v4-container p-wrap">
+  <nav class="breadcrumb-v4" aria-label="面包屑导航">
+    <a href="index.html">首页</a><span>/</span><span>政策查询</span>
+  </nav>
+  <div class="p-head">
+    <h1>政策查询</h1>
+    <p class="p-hint">支持政策名称、文号、发文机关、摘要、关键条款与标签检索。检索结果仅作资料索引，不构成用地审批或备案依据；正式引用请以发文机关官网原文为准。</p>
+  </div>
+
+  <form class="p-filter" id="p-filter" role="search" onsubmit="return false">
+    <div class="p-filter-row">
+      <input type="search" id="f-q" placeholder="搜索政策名称、文号、发文机关、关键词" aria-label="关键词">
+      <button type="button" id="f-clear" class="p-btn p-btn-ghost" hidden>清除全部筛选</button>
+    </div>
+    <div class="p-filter-grid">
+      <label class="p-field"><span>地区</span><select id="f-province"><option value="">全部地区</option></select></label>
+      <label class="p-field"><span>市县</span><select id="f-city"><option value="">全部市县</option></select></label>
+      <label class="p-field"><span>政策层级</span><select id="f-level"><option value="">全部层级</option></select></label>
+      <label class="p-field"><span>政策类型</span><select id="f-type"><option value="">全部类型</option></select></label>
+      <label class="p-field"><span>文件状态</span><select id="f-status"><option value="">全部状态</option></select></label>
+      <label class="p-field"><span>政策有效性</span><select id="f-validity"><option value="">全部有效性</option></select></label>
+      <label class="p-field"><span>核验状态</span><select id="f-verification"><option value="">全部核验状态</option></select></label>
+      <label class="p-field"><span>发布日期从</span><input type="date" id="f-from"></label>
+      <label class="p-field"><span>发布日期至</span><input type="date" id="f-to"></label>
+    </div>
+  </form>
+
+  <div class="p-toolbar">
+    <div class="p-count" id="p-count" aria-live="polite">正在载入政策数据…</div>
+    <div class="p-active" id="p-active" aria-label="当前筛选条件"></div>
+  </div>
+
   <div class="p-list" id="p-list"></div>
+  <nav class="p-pager" id="p-pager" aria-label="分页导航"></nav>
 </main>
-<script src="data/china-map.js"></script><script src="data/provinces.js"></script>
-<script src="js/common.js"></script><script src="js/data.js"></script>
-<script>
-(function(){
-  'use strict';
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function fmt(s){return s?s.replace(/-/g,'.'):'—'}
-  var ALL=[],q=document.getElementById('p-q'),pv=document.getElementById('p-province'),
-      pt=document.getElementById('p-type'),va=document.getElementById('p-validity'),
-      list=document.getElementById('p-list'),count=document.getElementById('p-count');
-  var params=new URLSearchParams(location.search);
-  if(params.get('q'))q.value=params.get('q');
-  if(params.get('province'))pv.dataset.initial=params.get('province');
-  if(params.get('validity'))va.dataset.initial=params.get('validity');
-  if(params.get('type'))pt.dataset.initial=params.get('type');
-  function render(){
-    var term=q.value.trim().toLowerCase(),prov=pv.value,val=va.value,type=pt.value;
-    var terms=term?term.split(/[\s,，、]+/).filter(Boolean):[];
-    var rs=ALL.filter(function(p){
-      if(prov&&p.province!==prov)return false;
-      if(val&&p.validity!==val)return false;
-      if(type&&p.policyType!==type)return false;
-      if(terms.length){
-        var hay=(p.title+' '+p.docNumber+' '+p.agency+' '+(p._search||'')).toLowerCase();
-        if(!terms.every(function(t){return hay.indexOf(t)>=0}))return false;
-      }
-      return true;
-    });
-    count.textContent='共 '+rs.length+' 条政策';
-    list.innerHTML=rs.length?rs.map(function(p){
-      return '<a class="p-item" href="detail.html?id='+encodeURIComponent(p.id)+'"><h3>'+esc(p.title)+'</h3><div class="p-meta">'+
-        '<span>'+esc(p.regionLabel||p.province)+'</span><span>'+esc(p.docNumber)+'</span><span>发布 '+fmt(p.publishDate)+'</span>'+
-        '<span>'+esc((window.U&&U.VALIDITY_LABEL[p.validity])||p.validity)+'</span></div></a>';
-    }).join(''):'<p style="color:var(--ink-2)">没有符合条件的政策。</p>';
-  }
-  PolicyData.load().then(function(d){
-    ALL=d.policies;
-    var seen={},types={};
-    ALL.forEach(function(p){
-      if(p.province)seen[p.province]=1;
-      if(p.policyType)types[p.policyType]=1;
-    });
-    Object.keys(seen).sort().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;pv.appendChild(o)});
-    Object.keys(types).sort().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;pt.appendChild(o)});
-    if(pv.dataset.initial)pv.value=pv.dataset.initial;
-    if(va.dataset.initial)va.value=va.dataset.initial;
-    if(pt.dataset.initial)pt.value=pt.dataset.initial;
-    render();
-  }).catch(function(e){count.textContent='数据加载失败：'+e.message});
-  q.addEventListener('input',render);pv.addEventListener('change',render);pt.addEventListener('change',render);va.addEventListener('change',render);
-})();
-</script>
+
+<footer class="v4-footer" id="about">
+  <div class="v4-container v4-footer-inner">
+    <div class="v4-footer-brand">
+      <strong>中国设施农业政策数据库</strong>
+      <small>Facility Agriculture Policy Database</small>
+      <p>全国政策地图 · 政策查询 · 官方原文汇总</p>
+    </div>
+    <div class="v4-footer-meta">
+      <span>数据来源：各级政府部门官方网站</span>
+      <span data-meta-updated>数据库更新时间：—</span>
+      <span>网站版本 V4.1</span>
+    </div>
+    <div class="v4-footer-links">
+      <a href="index.html#overview">数据概览</a>
+      <a href="policies.html">政策查询</a>
+      <a href="compare.html">政策比较</a>
+      <a href="index.html#about">关于本站</a>
+    </div>
+  </div>
+  <div class="v4-container v4-footer-bottom">
+    <span>© 2026 中国设施农业政策数据库 · V4.1</span>
+    <span>政策原文以发文机关官网为准；征求意见稿尚未生效；本站不构成法律或行政审批依据。</span>
+  </div>
+</footer>
+
+<noscript><div class="v4-container"><p class="v4-error">政策查询依赖 JavaScript，请启用后重新访问。</p></div></noscript>
+
+<script src="js/common.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/data.js"></script>
+<script src="js/policies.js"></script>
 </body>
 </html>

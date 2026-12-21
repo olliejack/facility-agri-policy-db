@@ -1,0 +1,59 @@
+name: PR 校验门槛（草稿与正式数据）
+
+# 任务书 §18B：PR 创建/更新时执行草稿校验、审核门槛检查、正式数据严格校验、
+# 兜底数据同步与页面/脚本基础测试；任何一步失败都阻止合并。
+# 注意：validate-drafts 只生成审核报告，草稿中的阻断项由人工逐条处理；
+# 真正的发布门禁是 promote-drafts.js --check（已批准草稿与正式记录一一对应）。
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 草稿技术校验（生成报告，不自动放行）
+        run: node tools/validate-drafts.js --offline --no-fail
+
+      - name: 审核门槛（批准 ↔ 正式记录一致性，禁止未审核入库）
+        run: node tools/promote-drafts.js --check
+
+      - name: 正式数据严格校验
+        run: node tools/check-data.js --strict
+
+      - name: README 统计校验
+        run: node tools/check-readme.js
+
+      - name: 兜底数据文件必须为最新生成结果
+        run: |
+          node tools/build-data.js
+          git diff --exit-code -- data/policies.js
+
+      - name: 生成站点并做基础测试
+        run: |
+          node tools/build-site.js
+          node tools/smoke-test.js --site _site
+
+      - name: 上传草稿校验报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: policy-validate-report-${{ github.run_number }}
+          path: |
+            data/review/review-report-*.md
+            data/review/review-report-*.json
+          if-no-files-found: warn
+          retention-days: 30
