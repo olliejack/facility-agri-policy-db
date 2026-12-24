@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-24 06:34:07",
+  "date": "2026-12-24",
+  "offline": true,
+  "summary": {
+    "total": 7,
+    "passed": 0,
+    "blocked": 7,
+    "suspectedUpdates": 0,
+    "possibleDuplicates": 0,
+    "aiStatus": {
+      "skipped_no_key": 7
+    }
+  },
+  "sourceHealthAlert": "",
+  "items": [
+    {
+      "candidateId": "1d81b9c22489",
+      "title": "云南省自然资源厅 云南省农业农村厅关于进一步改进设施农业用地管理有关问题的通知",
+      "sourceUrl": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/t20200928_3658667.html",
+      "sourceName": "云南省自然资源厅 · 行政规范性文件",
+      "province": "云南省",
+      "draftPath": "data/drafts/2026-12/candidate-1d81b9c22489.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "2b77f297df35",
+      "title": "设施农业应对强降雪天气指导意见",
+      "sourceUrl": "https://nmt.nmg.gov.cn/xw/nmyw/202612/t20261207_2986971.html",
+      "sourceName": "内蒙古自治区农牧厅 · 首页",
+      "province": "内蒙古自治区",
+      "draftPath": "data/drafts/2026-12/candidate-2b77f297df35.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "80c6840ea7f0",
+      "title": "自然资源部相关司局负责人解读《关于完善设施农用地管理的通知》",
+      "sourceUrl": "https://zrzyt.shaanxi.gov.cn/zcfg/zcjd/202611/t20261102_3709027.html",
+      "sourceName": "陕西省自然资源厅 · 政策文件",
+      "province": "陕西省",
+      "draftPath": "data/drafts/2026-12/candidate-80c6840ea7f0.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "a4ac37f60a2d",
+      "title": "《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行） 》政策解读",
+      "sourceUrl": "http://dnr.henan.gov.cn/2025/11-13/3245103.html",
+      "sourceName": "河南省自然资源厅 · 法规文件",
+      "province": "河南省",
+      "draftPath": "data/drafts/2026-12/candidate-a4ac37f60a2d.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "cd3ba6e2b27c",
+      "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+      "sourceUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+      "sourceName": "山东省自然资源厅 · 意见征集",
+      "province": "山东省",
+      "draftPath": "data/drafts/2026-12/candidate-cd3ba6e2b27c.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "d83db46d33d2",
+      "title": "全省现代设施农业建设推进会召开",
+      "sourceUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
+      "sourceName": "江苏省农业农村厅 · 首页",
+      "province": "江苏省",
+      "draftPath": "data/drafts/2026-12/candidate-d83db46d33d2.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "f9837f4e28c7",
+      "title": "全省现代设施农业建设推进会召开",
+      "sourceUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+      "sourceName": "江苏省农业农村厅 · 首页",
+      "province": "江苏省",
+      "draftPath": "data/drafts/2026-12/candidate-f9837f4e28c7.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    }
+  ]
+}
