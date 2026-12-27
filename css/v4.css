@@ -426,6 +426,13 @@ button,input{font-family:inherit}
 .cmp-title{display:block;margin:8px 0 4px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.55}
 .cmp-title:hover{color:var(--green-700);text-decoration:underline}
 .cmp-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+.cmp-block{margin:8px 0 6px}
+.cmp-block-label{display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:3px;background:#e7f0e9;color:var(--green-900);font-size:11px;font-weight:700;letter-spacing:.02em}
+.cmp-def-list{margin:0;padding-left:16px;font-size:12px;line-height:1.65;color:var(--ink);word-break:break-word}
+.cmp-def-list li{margin-bottom:4px}
+.cmp-dim-list{margin:0;padding:0;list-style:none}
+.cmp-dim-list li{margin-bottom:5px;padding:5px 8px;background:#f6f8f4;border-left:2px solid var(--green-500);border-radius:4px;font-size:11.5px;line-height:1.55;color:var(--ink);word-break:break-word}
+.cmp-dim-label{display:inline-block;margin-right:6px;padding:0 5px;background:#e7f0e9;color:var(--green-900);border-radius:3px;font-size:11px;font-weight:600;white-space:nowrap}
 .cmp-evidence{margin:8px 0 6px;padding-left:16px;font-size:12px;line-height:1.7;color:var(--ink)}
 .cmp-evidence li{margin-bottom:4px}
 .cmp-ref{display:inline-block;margin-right:4px;color:var(--green-700);font-weight:600}
