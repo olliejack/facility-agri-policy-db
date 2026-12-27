@@ -1,25 +1,17 @@
-name: 自动检索候选（手动/定时兜底）
+name: 自动检索候选（仅手动应急扫描，不推送）
 
-# 任务书 §18A：
-# - GitHub 托管环境访问部分中国政府网站会 DNS 失败 / 超时，第一阶段主调度者是
-#   本地 Windows 节点（tools/run-daily.cmd + Windows 任务计划程序，每天 08:00）；
-#   本工作流是远程手动/定时兜底，扫描失败时只记录告警，不覆盖上一批候选。
-# - schedule 为 UTC 时间：'30 0 * * *' = 北京时间 08:30；GitHub 不保证准时触发。
-# - 只推送 bot 分支并创建 PR，不推送 main，不合并 PR，不修改 data/policies.json。
+# 调度架构（2026-12-27 P0 起）：
+# - 唯一政策采集调度者是本地 WorkBuddy 自动化（每日运行 tools/daily-update.js → tools/open-pr.js）。
+# - 本工作流已移除 schedule 定时触发；仅在人工需要时通过 workflow_dispatch 手动触发。
+# - 手动触发只做扫描、抓取、草稿校验与报告上传（artifact）：不写仓库、不推送 bot 分支、
+#   不创建/更新 PR，因此不会覆盖本地采集生成的候选、草稿或任何已有分支。
+# - 正式数据校验由 monitor.yml 负责；PR 校验门槛由 policy-validate.yml 负责；
+#   站点部署由 pages-deploy.yml 负责。三者均保留。
 on:
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: '仅生成 PR 正文，不推送分支/创建 PR'
-        type: boolean
-        required: false
-        default: false
-  schedule:
-    - cron: '30 0 * * *'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: policy-scan
@@ -65,15 +57,8 @@ jobs:
       - name: 草稿校验（报告仅作审核输入，不自动放行）
         run: node tools/validate-drafts.js --offline --no-fail
 
-      - name: 创建/更新待审核 PR
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+      - name: 生成 PR 正文预览（不推送、不建 PR）
         run: node tools/open-pr.js --dry-run
-
-      - name: 推送 bot 分支并创建/更新 PR
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true) }}
-        run: node tools/open-pr.js
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 上传本次运行报告
         if: always()

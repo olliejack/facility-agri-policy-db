@@ -87,7 +87,8 @@ button,input{font-family:inherit}
 .v4-zoom button:hover{background:#fff}
 
 /* ---------- 下方双栏 ---------- */
-.v4-lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px;margin-bottom:56px}
+.v4-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:8px;margin-bottom:56px}
+.v4-lower>.v4-panel{min-width:0}
 .v4-panel{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:12px;padding:22px 26px}
 .v4-panel-head{display:flex;align-items:center;justify-content:space-between}
 .v4-panel-title{margin:0 0 18px;font-size:15px;font-weight:700;color:var(--green-900);letter-spacing:.02em}
@@ -148,7 +149,7 @@ button,input{font-family:inherit}
   .v4-hero-inner{grid-template-columns:1fr;padding-top:28px}
   .v4-hero-copy{padding:0}
   .v4-map-wrap{height:460px}
-  .v4-lower{grid-template-columns:1fr}
+  .v4-lower{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:680px){
   html,body{overflow-x:hidden}

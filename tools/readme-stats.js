@@ -13,6 +13,7 @@ const ROOT = path.join(__dirname, '..');
 const START = '<!-- STATS:START -->';
 const END = '<!-- STATS:END -->';
 const SITE_VERSION = 'V4.1';
+const AUTOMATION_VERSION = 'V5.0';
 
 function loadData(root) {
   const p = path.join(root || ROOT, 'data', 'policies.json');
@@ -25,7 +26,7 @@ function renderBlock(s) {
     START,
     '> 以下统计区块由 `node tools/update-readme-stats.js` 从 `data/policies.json` 自动生成，`node tools/check-readme.js` 校验；请勿手动修改数字。',
     '',
-    '- **版本信息**：网站版本 ' + SITE_VERSION + ' · 数据版本 `' + s.dataVersion + '` · Schema 版本 `' + s.schemaVersion + '` · 数据库更新时间 ' + s.updatedAt,
+    '- **版本信息**：网站版本 ' + SITE_VERSION + ' · 后台自动化版本 ' + AUTOMATION_VERSION + ' · 数据版本 `' + s.dataVersion + '` · Schema 版本 `' + s.schemaVersion + '` · 数据库更新时间 ' + s.updatedAt,
     '- **当前数据**：**' + s.total + ' 条政策**（国家级 ' + s.byLevel.national + ' 条、省级 ' + s.byLevel.province + ' 条、市县级 ' + s.byLevel.local + ' 条）',
     '- **有效性**：现行有效 ' + s.effective + ' 条 · 尚未生效 ' + s.pending + ' 条 · 已修订 ' + s.amended + ' 条 · 已废止 ' + s.repealed + ' 条 · 已失效 ' + s.expired + ' 条（历史失效合计 ' + s.historical + ' 条）',
     '- **核验状态**：已核实 ' + s.verified + ' 条 · 部分核实 ' + s.partial + ' 条 · 待核实 ' + s.pendingVerify + ' 条 · 存疑 ' + s.disputed + ' 条（待核验合计 ' + s.needsVerify + ' 条）',
@@ -58,4 +59,4 @@ function check(root) {
   return { ok: true, expected: expected, actual: actual, message: 'README.md 统计区块与 data/policies.json 一致' };
 }
 
-module.exports = { ROOT, START, END, SITE_VERSION, loadData, renderBlock, readReadme, check };
+module.exports = { ROOT, START, END, SITE_VERSION, AUTOMATION_VERSION, loadData, renderBlock, readReadme, check };
