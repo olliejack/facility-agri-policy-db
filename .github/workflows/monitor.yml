@@ -2,8 +2,10 @@ name: 数据校验与维护提醒
 
 # 每天北京时间 08:30（UTC 00:30）检查数据一致性并生成待办报告；也可手动触发。
 # 注意：GitHub Actions 在海外，访问中国政府站点会 DNS 失败 / 超时。
-# 政策候选抓取已拆到 policy-scan.yml（手动/定时兜底）与本地 tools/run-daily.cmd
-# （Windows 任务计划程序，主调度者）；本工作流只做正式数据校验与维护提醒，不抓取、不发布。
+# 调度架构（2026-12-27 P0 起）：唯一政策采集调度者是本地 WorkBuddy 自动化
+# （每日运行 tools/daily-update.js → tools/open-pr.js）；policy-scan.yml 仅保留
+# workflow_dispatch 手动应急扫描（只出报告，不推送）。本工作流只做正式数据校验与
+# 维护提醒，不抓取、不推送、不发布。
 on:
   schedule:
     - cron: '30 0 * * *'

@@ -654,9 +654,11 @@ a.related-item:hover { border-color: var(--green-300); box-shadow: var(--shadow-
   margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line-2);
   flex-wrap: wrap;
 }
-.detail-nav .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.detail-nav > * { min-width: 0; }
+.detail-nav .nav-links { display: flex; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .pager {
   display: flex; flex-direction: column; gap: 1px;
+  min-width: 0;
   max-width: 320px;
   padding: 9px 14px;
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s);
@@ -775,8 +777,9 @@ a.related-item:hover { border-color: var(--green-300); box-shadow: var(--shadow-
   .related-item { padding: 11px 13px; gap: 10px; }
   .related-meta { white-space: normal; line-height: 1.55; }
   .keypoints li { gap: 12px; }
-  .detail-nav { flex-direction: column; align-items: stretch; }
-  .pager { max-width: none; }
+  .detail-nav { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+  .detail-nav .nav-links { flex-direction: column; align-items: stretch; }
+  .pager { width: 100%; max-width: 100%; }
 }
 
 @media print {

@@ -2,12 +2,14 @@
 /* =============================================================
    tools/open-pr.js — 自动化分支 + Pull Request（V5.0 Sprint 4）
 
-   职责（任务书 §17 / §18A）：
+   职责（任务书 §17 / §18A；2026-12-27 P0 调整）：
    - 从 origin/main（或 --base 指定分支）切出自动化分支 bot/policy-drafts-YYYY-MM-DD；
    - 只提交「候选 / 来源健康 / 草稿 / 校验报告 / 候选清单」这些数据产物，
      绝不提交 data/policies.json、原始附件目录 _raw、.env、日志；
    - 推送分支并通过 GitHub API 创建或更新 Pull Request（标题：政策更新待审核｜YYYY-MM-DD｜N条候选）；
    - 不直接推送 main，不合并 PR；PR 正文列出候选、原文链接、附件、AI 字段、证据、风险与审核步骤。
+   - 安全约束（P0）：不使用 force push；目标分支在本地或远端已存在时直接中止，
+     绝不覆盖已有 bot 分支；git fetch 失败自动重试（应对 TLS 偶发中断）。
 
    用法：
      node tools/open-pr.js                       # 生成分支 + 创建/更新 PR
@@ -125,7 +127,7 @@ function buildPrBody(root, date) {
   const L = [];
   L.push('## 政策更新待审核｜' + date);
   L.push('');
-  L.push('> 本 PR 由自动化脚本（`tools/open-pr.js`）创建，**只包含候选、草稿、来源健康与审核报告，不包含 `data/policies.json` 变更**。');
+  L.push('> 本 PR 由本地 WorkBuddy 自动化调用 `tools/open-pr.js` 创建（唯一采集调度者；GitHub Actions 不再定时扫描），**只包含候选、草稿、来源健康与审核报告，不包含 `data/policies.json` 变更**。');
   L.push('> 未经人工审核批准，不得合并；合并本 PR 不会新增任何正式政策记录。正式记录只能由审核人逐条批准后运行 `tools/promote-drafts.js --apply` 写入。');
   L.push('');
   if (alerts.length) {
@@ -341,9 +343,21 @@ async function main() {
     return;
   }
 
-  // 1. 拉取基线分支到临时 worktree
-  const fetched = git(['fetch', args.remote, args.base]);
-  if (!fetched.ok) throw new Error('git fetch ' + args.remote + ' ' + args.base + ' 失败：' + fetched.stderr.trim());
+  // 安全约束（P0）：目标分支已存在时中止，绝不覆盖本地或远端已有分支
+  const localExists = git(['show-ref', '--verify', '--quiet', 'refs/heads/' + args.branch]).ok;
+  if (localExists) throw new Error('本地分支已存在：' + args.branch + '；为避免覆盖已有自动化成果，已中止。如需新分支请用 --branch 指定其他名称。');
+  const remoteExists = git(['ls-remote', '--heads', args.remote, 'refs/heads/' + args.branch]);
+  if (!remoteExists.ok) throw new Error('检查远端分支失败（' + args.remote + '）：' + remoteExists.stderr.trim());
+  if ((remoteExists.stdout || '').trim()) throw new Error('远端分支已存在：' + args.remote + '/' + args.branch + '；为避免覆盖已有自动化成果，已中止。如需新分支请用 --branch 指定其他名称。');
+
+  // 1. 拉取基线分支到临时 worktree（TLS 偶发中断时重试）
+  let fetched = git(['fetch', args.remote, args.base]);
+  for (let attempt = 2; !fetched.ok && attempt <= 3; attempt++) {
+    console.log('git fetch 失败，第 ' + attempt + ' 次重试：' + fetched.stderr.trim().split('\n')[0]);
+    await new Promise(function (r) { setTimeout(r, 1500 * attempt); });
+    fetched = git(['fetch', args.remote, args.base]);
+  }
+  if (!fetched.ok) throw new Error('git fetch ' + args.remote + ' ' + args.base + ' 失败（已重试 3 次）：' + fetched.stderr.trim());
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fapd-bot-'));
   const wt = path.join(tmpRoot, 'wt');
   let added = false;
@@ -353,7 +367,7 @@ async function main() {
     added = true;
     git(['-C', wt, 'config', 'user.name', 'policy-bot']);
     git(['-C', wt, 'config', 'user.email', 'policy-bot@users.noreply.github.com']);
-    const checkout = run('git', ['-C', wt, 'checkout', '-B', args.branch]);
+    const checkout = run('git', ['-C', wt, 'checkout', '-b', args.branch]);
     if (!checkout.ok) throw new Error('创建分支失败：' + checkout.stderr.trim());
 
     // 2. 复制产物（绝不复制 data/policies.json）
@@ -377,9 +391,14 @@ async function main() {
     const sha = run('git', ['-C', wt, 'rev-parse', '--short', 'HEAD']).stdout.trim();
     console.log('已提交 ' + sha + '：' + changedFiles.length + ' 个文件');
 
-    const push = run('git', ['-C', wt, 'push', '--force', args.remote, 'HEAD:refs/heads/' + args.branch]);
-    if (!push.ok) throw new Error('git push 失败：' + push.stderr.trim());
-    console.log('已推送分支 ' + args.branch + ' → ' + args.remote + '（未触碰 ' + args.base + '）');
+    // 推送前再次确认远端分支不存在（防止并发运行覆盖）
+    const remoteRecheck = git(['ls-remote', '--heads', args.remote, 'refs/heads/' + args.branch]);
+    if (!remoteRecheck.ok) throw new Error('推送前检查远端分支失败：' + remoteRecheck.stderr.trim());
+    if ((remoteRecheck.stdout || '').trim()) throw new Error('推送前发现远端分支已存在：' + args.remote + '/' + args.branch + '；已中止，不覆盖。');
+
+    const push = run('git', ['-C', wt, 'push', args.remote, 'HEAD:refs/heads/' + args.branch]);
+    if (!push.ok) throw new Error('git push 失败（未使用 force，不会覆盖远端分支）：' + push.stderr.trim());
+    console.log('已推送分支 ' + args.branch + ' → ' + args.remote + '（未触碰 ' + args.base + '；非强制推送）');
 
     if (args.localOnly) {
       console.log('--local-only：跳过 GitHub API，未创建 PR。');

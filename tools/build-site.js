@@ -21,7 +21,7 @@ const CHECK = argv.includes('--check');
 const outIdx = argv.indexOf('--out');
 const OUT = path.resolve(ROOT, outIdx !== -1 && argv[outIdx + 1] ? argv[outIdx + 1] : '_site');
 
-const HTML_FILES = ['index.html', 'policies.html', 'province.html', 'detail.html', 'compare.html', '.nojekyll'];
+const HTML_FILES = ['index.html', 'policies.html', 'province.html', 'detail.html', 'compare.html', '.nojekyll', 'favicon.ico'];
 const DATA_FILES = ['policies.json', 'policies.js', 'provinces.json', 'provinces.js', 'china-map.js', 'topics.json', 'topics.js'];
 const DIRS = ['css', 'js', 'assets'];
 
