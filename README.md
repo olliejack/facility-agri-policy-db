@@ -5,24 +5,24 @@
 > 版本说明：网站版本 V4.1；后台自动化版本 V5.0（后台自动化处于验证阶段，尚未完成真实 AI 提取与审核入库的端到端验证，不宣称已实现完整自动更新系统）。
 
 - **技术栈**：原生 HTML + CSS + JavaScript，无框架、无构建、无后端
-- **数据格式**：JSON（`data/policies.json`，Schema 1.3，28 个字段；V4.1 Sprint 2 追加专题标签字段 `standardTopics` 与元数据版本号，V5.0 Sprint 3 自动检索链路只读不写正式库；2026-12-27 P0 修复补录 14 条官方原文并修正来源 / 有效性 / 核验口径，2026-12-29 将 8 条待确认政策统一标记为待核实；同日新增 1 条转载解读 `cn-2026-03`，记录 48 条，数据版本 `3.2.0`）
+- **数据格式**：JSON（`data/policies.json`，Schema 1.3，28 个字段；V4.1 Sprint 2 追加专题标签字段 `standardTopics` 与元数据版本号，V5.0 Sprint 3 自动检索链路只读不写正式库；2026-12-27 P0 修复补录 14 条官方原文并修正来源 / 有效性 / 核验口径，2026-12-29 将 8 条待确认政策统一标记为待核实；同日新增 1 条转载解读 `cn-2026-03`、按官方 PDF 原件核实 `neimenggu-2024-01`（402号）并新增 `neimenggu-2025-01`（81号，未找到正文来源），记录 49 条，数据版本 `3.3.0`）
 - **运行方式**：双击 `index.html` 即可，或使用任意静态服务器
 - **线上地址**：**https://olliejack.github.io/facility-agri-policy-db/**（GitHub Pages；`main` 通过 `pages-deploy` 工作流校验后部署，草稿分支不部署；无自有域名）
 
 <!-- STATS:START -->
 > 以下统计区块由 `node tools/update-readme-stats.js` 从 `data/policies.json` 自动生成，`node tools/check-readme.js` 校验；请勿手动修改数字。
 
-- **版本信息**：网站版本 V4.1 · 后台自动化版本 V5.0 · 数据版本 `3.2.0` · Schema 版本 `1.3` · 数据库更新时间 2026-12-29
-- **当前数据**：**48 条政策**（国家级 4 条、省级 41 条、市县级 3 条）
-- **有效性**：现行有效 28 条 · 尚未生效 3 条 · 已修订 0 条 · 已废止 0 条 · 已失效 17 条（历史失效合计 17 条）
-- **核验状态**：已核实 39 条 · 部分核实 0 条 · 待核实 9 条 · 存疑 0 条（待核验合计 9 条）
+- **版本信息**：网站版本 V4.1 · 后台自动化版本 V5.0 · 数据版本 `3.3.0` · Schema 版本 `1.3` · 数据库更新时间 2026-12-29
+- **当前数据**：**49 条政策**（国家级 4 条、省级 42 条、市县级 3 条）
+- **有效性**：现行有效 29 条 · 尚未生效 3 条 · 已修订 0 条 · 已废止 0 条 · 已失效 17 条（历史失效合计 17 条）
+- **核验状态**：已核实 40 条 · 部分核实 0 条 · 待核实 9 条 · 存疑 0 条（待核验合计 9 条）
 - **地区覆盖**：31 / 31 个大陆省级行政区有政策记录（不含「全国」记录，港澳台地图单元不纳入大陆覆盖统计）；省级政策涉及 30 个省级地区
 - **统计口径**：政策层级、有效性、核验状态三套字段相互独立；全国级政策不计入省份覆盖数；待核验 = 部分核实 + 待核实 + 存疑，不改变有效性归类
 <!-- STATS:END -->
 
 - **V4.1 重点（Sprint 1）**：统一统计口径（`js/stats.js` 浏览器/Node 共用，首页、查询页、省份页、地图卡片、README 全部由 `data/policies.json` 计算）；有效性与核验状态分离展示（列表卡片固定显示层级 / 文件状态 / 有效性 / 核验状态四个标识，省份页「待核验」独立提示不再混入征求意见稿）；`policies.html` 重做（地区 / 市县 / 层级 / 类型 / 文件状态 / 有效性 / 核验状态 / 发布日期起止 + 关键词，全部写入 URL，分页每页 8 条）；详情页跳转统一指向 `policies.html` 并补充核验状态说明；删除页脚占位邮箱，统一页头页脚与版本号，展示 `meta.updatedAt` 并注明为数据库更新时间；README 统计区块由脚本自动生成并校验。
 - **V4.1 重点（Sprint 2）**：① 首页新增「专题检索入口」（按设施类型 / 土地属性 / 建设内容 3 组 17 个专题，点击跳转查询页关键词检索）与「最新动态」三标签切换（最新发布 / 征求意见 / 政策变化，变化事件来自修订记录、失效日期与本站收录增量）；② 地图着色改为分级图例（暂无收录 / 1 条 / 2 条 / 3 条及以上 / 不纳入统计（港澳台）），并注明「颜色表示收录数量，不代表政策宽松程度或监管强度」；③ 新增 `compare.html` 省份政策横向比较页（2–4 个省份 × 最多 9 个对比事项，按 `standardTopics` 证据条款并列展示，找不到只写「本站暂未收录相关条款」，不推断「没有规定」或「允许建设」）；④ 新增标准化专题标签字典 `data/topics.json`（4 组 27 个 code）与抽取脚本 `tools/tag-topics.js`，45/47 条政策共 385 个标签，每条标签保留条款出处与证据摘要（evidence 多数来自要点摘要改写，并非逐字原文；2026-12-27 核查 385 个标签中仅 6 个 evidence 能在原文逐字命中，详见 `docs/V5.0-P0稳定性修复记录.md`）；⑤ 窄屏下比较表格改为按事项堆叠卡片，避免横向滚动看不全。
-- **V5.0 重点（Sprint 3，本地运行、不推送 main）**：① 监测源配置升级到 v2.0（`id/name/province/agency/url/method/columnType/keywords/excludeKeywords/enabled/lastSuccessAt/lastError/checkInterval/priority`），启用 27 个源覆盖全国 + 17 个省级行政区，未配置的 14 个省级行政区逐条写明原因，不虚报全国覆盖；② 扫描脚本升级：关键词 + 栏目类型 + 政策标题特征 + 新闻特征综合判定，候选状态 `new / possible_duplicate / already_in_library / fetch_failed / needs_manual_check`，按 URL / 文号+机关 / 标题+机关+日期 / 内容 Hash / 相似标题去重（只标记不合并），失败源旧候选结转、成功源不足时保留上一批候选，健康状态写入 `data/source-health.json`；③ 新增 `tools/fetch-policy.js`：抓取正文与 PDF/DOC/DOCX 附件（原始文件仅存本机 `data/drafts/_raw/`，已 gitignore），纯 Node 解析 DOCX 与基础 PDF、可选 PyMuPDF 兜底，扫描件/旧版 doc 标记人工核验，生成正文 Hash 与「疑似政策更新」提示；④ 新增 `tools/extract-policy.js`：DeepSeek 严格 JSON 抽取字段 + 逐字证据，`verificationStatus` 强制 `pending`，未配置 `DEEPSEEK_API_KEY` 时跳过并保留候选；⑤ 新增 `tools/validate-drafts.js`：12 项门禁校验并输出 `data/review/review-report-YYYY-MM-DD.md`；⑥ `daily-update.js` 改为本地串联全流程，**不再提交或推送到 main**。详见 `docs/自动检索与草稿说明.md`。
+- **V5.0 重点（Sprint 3，本地运行、不推送 main）**：① 监测源配置升级到 v2.0（`id/name/province/agency/url/method/columnType/keywords/excludeKeywords/enabled/lastSuccessAt/lastError/checkInterval/priority`），启用 28 个源覆盖全国 + 17 个省级行政区，未配置的 14 个省级行政区逐条写明原因，不虚报全国覆盖；② 扫描脚本升级：关键词 + 栏目类型 + 政策标题特征 + 新闻特征综合判定，候选状态 `new / possible_duplicate / already_in_library / fetch_failed / needs_manual_check`，按 URL / 文号+机关 / 标题+机关+日期 / 内容 Hash / 相似标题去重（只标记不合并），失败源旧候选结转、成功源不足时保留上一批候选，健康状态写入 `data/source-health.json`；③ 新增 `tools/fetch-policy.js`：抓取正文与 PDF/DOC/DOCX 附件（原始文件仅存本机 `data/drafts/_raw/`，已 gitignore），纯 Node 解析 DOCX 与基础 PDF、可选 PyMuPDF 兜底，扫描件/旧版 doc 标记人工核验，生成正文 Hash 与「疑似政策更新」提示；④ 新增 `tools/extract-policy.js`：DeepSeek 严格 JSON 抽取字段 + 逐字证据，`verificationStatus` 强制 `pending`，未配置 `DEEPSEEK_API_KEY` 时跳过并保留候选；⑤ 新增 `tools/validate-drafts.js`：12 项门禁校验并输出 `data/review/review-report-YYYY-MM-DD.md`；⑥ `daily-update.js` 改为本地串联全流程，**不再提交或推送到 main**。详见 `docs/自动检索与草稿说明.md`。
 - **V5.0 重点（Sprint 4，PR 审核与自动部署）**：① 新增 `tools/open-pr.js`：只把候选 / 健康状态 / 草稿 / 校验报告推送到 `bot/policy-drafts-YYYY-MM-DD` 分支并创建标题为「政策更新待审核｜YYYY-MM-DD｜N条候选」的 PR，PR 正文逐条列出原文、附件、AI 建议字段、证据、风险与审核步骤，从不提交 `data/policies.json`；② 新增 `tools/review-draft.js` 与 `tools/promote-drafts.js`：只有人工记录的 `approved` 草稿（含审核人、时间、核验状态）才能写入正式库，`verificationStatus=verified` 需人工勾选四项核对清单，校验失败整体回滚；③ 新增 `.github/workflows/policy-scan.yml`（2026-12-27 P0 起移除定时触发，仅保留手动 `workflow_dispatch` 应急扫描：只读权限、只出报告与 artifact，不推送分支、不建 PR）、`policy-validate.yml`（PR 校验门槛）、`pages-deploy.yml`（仅 main 通过校验后部署 `_site`），原有 `monitor.yml` 保留为正式数据校验与提醒；④ 新增 `tools/build-site.js`（只打包白名单站点文件，排除草稿/工具/密钥）、`tools/smoke-test.js`（脚本语法、页面引用、数据同步、统计与部署目录检查）；⑤ 本地 Windows 计划任务脚本 `tools/install-schedule.ps1` / `tools/run-daily.cmd`（可选备用，当前未注册；唯一采集调度者为本地 WorkBuddy 自动化，每天 09:00）。详见 `docs/自动发布与审核流程.md`。
 - **V4.0 重点**：首页重做为「全国政策地图」——34 省级行政区交互式 SVG（含台湾、港澳、南海诸岛附图）、hover 政策信息卡、点击进省份页；新增 `province.html`（省份政策详情）、重做 `policies.html`（名称/文号/机关/类别/有效性检索）；`detail.html` 适配 V4 导航。地图着色、统计数字、最新动态、省份页、查询页全部由同一份 `data/policies.json` 实时计算，无硬编码。
 - **V3.0 重点**：按用户要求将网站扩展为全国政策数据基础——① 读取本地政策资料文件夹（只读）提取 41 份 Word/Excel 文档文本；② 网络检索全部省级行政区政策原文并逐条核实（三组并行检索）；③ **失效政策重新收录并明确标注「已失效」**（用户口径变更），含有效期届满日期与失效依据；④ 政策覆盖从 7 个省级行政区扩展到 31 个（全国大陆省级行政区全覆盖）；⑤ 保留 V2.2 已补录的上海 2026-11-19 征求意见稿与 146 号文官方原文。不新增页面版式，不做自动采集。
@@ -560,7 +560,7 @@ powershell -File tools\install-schedule.ps1 -Uninstall
 
 ### 当前监测范围（截至 2026-12-20 实测）
 
-- **启用 27 个源，覆盖全国 + 17 个省级行政区**：全国（自然资源部通知公告、农业农村部通知公告、国家林草局意见征集）；上海（规资局首页、浦东新区政策文件、农业农村委调查征集与首页）、山东（省厅意见征集与首页）、安徽（省厅首页与通知公告）、浙江（省农业农村厅首页）、江苏（省自然资源厅首页、省农业农村厅首页）、四川（省自然资源厅首页、省农业农村厅首页）、内蒙古（农牧厅首页；自然资源厅原域名无法解析已停用）、河南（省厅法规文件）、湖北（省厅政策文件）、湖南（省厅政策法规）、海南（省厅政策文件）、云南（省厅行政规范性文件）、陕西（省厅政策文件）、宁夏（省厅政策文件）、黑龙江（省厅规范性文件）、辽宁（省厅规范性文件）、福建（省厅政策法规）。
+- **启用 28 个源，覆盖全国 + 17 个省级行政区**：全国（自然资源部通知公告、农业农村部通知公告、国家林草局意见征集）；上海（规资局首页、浦东新区政策文件、农业农村委调查征集与首页）、山东（省厅意见征集与首页）、安徽（省厅首页与通知公告）、浙江（省农业农村厅首页）、江苏（省自然资源厅首页、省农业农村厅首页）、四川（省自然资源厅首页、省农业农村厅首页）、内蒙古（自然资源厅首页 zrzy.nmg.gov.cn、农牧厅首页）、河南（省厅法规文件）、湖北（省厅政策文件）、湖南（省厅政策法规）、海南（省厅政策文件）、云南（省厅行政规范性文件）、陕西（省厅政策文件）、宁夏（省厅政策文件）、黑龙江（省厅规范性文件）、辽宁（省厅规范性文件）、福建（省厅政策法规）。
 - **未配置 14 个省级行政区**：北京、天津、河北、山西、吉林、江西、广东、广西、重庆、贵州、西藏、甘肃、青海、新疆；原因逐条记录在 `tools/monitor-config.json` 的 `coverage.provincesNotYetConfigured`（多为栏目页脚本渲染、跳转页、HTTP 412 受限或栏目以矿业权为主）。**未配置不等于当地没有政策，也不声称已监测。**
 - **扩展方式**：在 `sources` 中追加一条（`id` / `name` / `province` / `agency` / `level` / `url` / `method` / `columnType` / `keywords` / `excludeKeywords` / `enabled` / `priority`），先 `node tools/scan-sources.js --dry-run` 验证真实输出，再启用；页面地区筛选按 `data/policies.json` 自动聚合，无需改前端代码。
 
