@@ -627,7 +627,7 @@ node tools/tag-topics.js --write    # 写入 standardTopics、更新 meta 并生
 | --- | --- | --- |
 | 本地采集（唯一调度者） | 本地 WorkBuddy 自动化（每天 09:00）：`tools/daily-update.js` → `tools/open-pr.js` | 只推 bot 分支、只提交候选/草稿/报告，不写 `data/policies.json`；无 force push，分支已存在即中止 |
 | 手动应急扫描 | `.github/workflows/policy-scan.yml`（仅 `workflow_dispatch`） | 只读权限，只出报告与 artifact，不推送分支、不建 PR；不再定时触发 |
-| 人工审核 | `tools/review-draft.js --approve/--reject`、`tools/promote-drafts.js --apply` | 审核人 / 时间 / 核验状态齐全；`verified` 需四项核对清单；校验失败整体回滚 |
+| 人工审核 | 本地审核台 `tools/review-server.js`（网页，推荐，仅本机 127.0.0.1）、`tools/review-draft.js --approve/--reject`、`tools/promote-drafts.js --apply` | 审核人 / 时间 / 核验状态齐全；`verified` 需四项核对清单；校验失败整体回滚；审核台不部署到公开网站 |
 | PR 校验 | `.github/workflows/policy-validate.yml` | `promote-drafts.js --check` + `check-data --strict` + `check-readme` + 兜底数据同步 + 站点基础测试 |
 | 部署 | `.github/workflows/pages-deploy.yml` | 仅 `main` 通过校验后构建 `_site` 并部署；草稿分支不部署 |
 | 回滚 | `git revert <合并提交>` | 禁止用旧 JSON 直接覆盖历史；部署随 main 自动回滚 |
