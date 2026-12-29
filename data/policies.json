@@ -1,9 +1,9 @@
 {
   "meta": {
     "dataset": "中国设施农业政策数据库（真实政策数据集）",
-    "version": "3.1.1",
+    "version": "3.1.2",
     "schemaVersion": "1.3",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-29",
     "recordCount": 47,
     "isDemo": false,
     "disclaimer": "本站收录现行有效、征求意见阶段及已失效的设施农业相关政策，全部来自各级政府部门官方原文或官方转载，并逐条标注来源与核验状态；已失效政策明确标注失效日期，仅供政策沿革参考，不作为现行审批或备案依据。正式引用请以发文机关官网原文为准；本站不构成法律或行政审批依据。"
@@ -1817,7 +1817,7 @@
         }
       ],
       "sourceType": "official_repost",
-      "verificationStatus": "partial",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [
         "cn-2026-01"
@@ -2295,7 +2295,7 @@
       "sourceUrl": "https://ghhzrzy.tj.gov.cn/ztzl_143/gzjwqhg0812/gdbh/202012/t20201206_4590641.html",
       "attachments": [],
       "sourceType": "official_original",
-      "verificationStatus": "verified",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [
         "tianjin-2025-01"
@@ -2390,7 +2390,7 @@
       "sourceUrl": "https://zrzy.hebei.gov.cn/heb/gongk/gkml/zcwj/zcfgk/zck/101597139577814.html",
       "attachments": [],
       "sourceType": "official_original",
-      "verificationStatus": "verified",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [],
       "revisionHistory": [],
@@ -2493,7 +2493,7 @@
       "sourceUrl": "https://zrzyt.shanxi.gov.cn/zwgk/zwgkjbml/zcfg/dzgll/202109/t20210903_1845861.shtml",
       "attachments": [],
       "sourceType": "official_original",
-      "verificationStatus": "verified",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [],
       "revisionHistory": [],
@@ -3553,7 +3553,7 @@
       "sourceUrl": "https://zrzyt.hunan.gov.cn/zrzyt/tgfxwj/202310/t20231008_31621612.html",
       "attachments": [],
       "sourceType": "official_original",
-      "verificationStatus": "verified",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [],
       "revisionHistory": [],
@@ -4055,7 +4055,7 @@
       "sourceUrl": "https://zrzyt.xizang.gov.cn/gk/xzgfxwj/202605/t20260505_538290.html",
       "attachments": [],
       "sourceType": "official_original",
-      "verificationStatus": "partial",
+      "verificationStatus": "pending",
       "collectedDate": "2026-12-15",
       "relatedPolicyIds": [],
       "revisionHistory": [],
