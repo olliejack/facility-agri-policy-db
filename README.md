@@ -110,6 +110,7 @@ facility-agri-policy-db/
 │   ├── daily-update.js               本地串联：扫描 → 抓取 → AI 抽取 → 草稿校验 → 正式库校验 → 运行报告（不推送 Git）
 │   ├── review-draft.js               人工审核决定记录：--approve / --reject / --reset（只改草稿 review 字段）
 │   ├── promote-drafts.js             仅审核通过的草稿写入正式库：--apply / --check / --list / --dry-run
+│   ├── publish-approved.js           用户确认后一键发布：审核记录 → 入库 → 校验 → PR → 合并 → 部署 → 线上核验
 │   ├── open-pr.js                    推送 bot 分支并创建/更新待审核 PR（不写 policies.json、不推 main；无 force push，目标分支已存在即中止）
 │   ├── build-site.js                 生成仅含站点白名单文件的 _site（排除草稿/工具/密钥/报告）
 │   ├── smoke-test.js                 基础测试：脚本语法、页面引用、数据同步、统计与部署目录
@@ -526,7 +527,7 @@ V1.0 的搜索、分类入口、详情页、上/下一条、移动端布局全�
 
 | 组件 | 角色 | 触发 | 权限与行为 |
 | --- | --- | --- | --- |
-| 本地 WorkBuddy 自动化 | **唯一采集调度者** | 每天 09:00（本机） | 依次执行 `daily-update.js` → `open-pr.js`：扫描 27 个监测源 → 抓取 → AI 抽取（有 Key 时）→ 草稿校验 → 创建 `bot/policy-drafts-YYYY-MM-DD` 分支并开 / 更新待审核 PR；不写 `data/policies.json`、不推 main；无 force push，目标分支已存在即中止 |
+| 本地 WorkBuddy 自动化 | **唯一采集调度者** | 每天 09:00（本机） | `daily-update.js` → WorkBuddy 抽取字段 → `apply-ai.js --all` → `validate-drafts.js --no-fail` → 输出编号「待审核清单」；不写 `data/policies.json`、不建 PR、不推分支。用户回复确认后，由 WorkBuddy 运行 `publish-approved.js` 一键完成审核记录、入库、PR、合并与部署 |
 | `.github/workflows/policy-scan.yml` | 手动应急扫描（不再是调度者） | 仅 `workflow_dispatch` | `contents: read`；只出报告并上传 artifact，不推送分支、不建 PR；定时 cron 已删除 |
 | `.github/workflows/monitor.yml` | 正式数据校验与维护提醒 | 每日定时 + 手动 | 只读：校验正式库并生成提醒，不抓取、不推送、不发布 |
 | `.github/workflows/policy-validate.yml` | PR 校验门槛 | PR 事件 | 校验草稿与正式库；失败阻断合并 |
@@ -627,12 +628,12 @@ node tools/tag-topics.js --write    # 写入 standardTopics、更新 meta 并生
 | --- | --- | --- |
 | 本地采集（唯一调度者） | 本地 WorkBuddy 自动化（每天 09:00）：`tools/daily-update.js` → `tools/open-pr.js` | 只推 bot 分支、只提交候选/草稿/报告，不写 `data/policies.json`；无 force push，分支已存在即中止 |
 | 手动应急扫描 | `.github/workflows/policy-scan.yml`（仅 `workflow_dispatch`） | 只读权限，只出报告与 artifact，不推送分支、不建 PR；不再定时触发 |
-| 人工审核 | 本地审核台 `tools/review-server.js`（网页，推荐，仅本机 127.0.0.1）、`tools/review-draft.js --approve/--reject`、`tools/promote-drafts.js --apply` | 审核人 / 时间 / 核验状态齐全；`verified` 需四项核对清单；校验失败整体回滚；审核台不部署到公开网站 |
+| 人工审核与一键发布 | 对话式确认编号 + `tools/publish-approved.js`（推荐）；本地审核台 `tools/review-server.js`、分步 `review-draft.js` / `promote-drafts.js` 保留备用 | 用户只确认最新草稿；确认后脚本自动完成审核记录、入库、校验、PR、合并、Pages 部署与线上核验；审核人 / 时间 / 核验状态齐全，`verified` 需四项核对清单；失败整体回滚 |
 | PR 校验 | `.github/workflows/policy-validate.yml` | `promote-drafts.js --check` + `check-data --strict` + `check-readme` + 兜底数据同步 + 站点基础测试 |
 | 部署 | `.github/workflows/pages-deploy.yml` | 仅 `main` 通过校验后构建 `_site` 并部署；草稿分支不部署 |
 | 回滚 | `git revert <合并提交>` | 禁止用旧 JSON 直接覆盖历史；部署随 main 自动回滚 |
 
-完整操作步骤、权限设置、审核字段、告警与回滚说明见 **`docs/自动发布与审核流程.md`**。当前状态：调度已统一为本地 WorkBuddy 自动化（唯一采集调度者），GitHub Actions 仅承担校验、PR 门槛、部署与手动应急扫描；后台自动化的真实 AI 提取与审核入库尚未完成端到端验证，不对外宣称完整自动更新系统。
+完整操作步骤、权限设置、审核字段、告警与回滚说明见 **`docs/自动发布与审核流程.md`**。当前状态：采集调度统一为本地 WorkBuddy 自动化（唯一采集调度者），用户只需对最新草稿确认，确认后由 `publish-approved.js` 一键完成入库到上线；GitHub Actions 仅承担校验、PR 门槛、部署与手动应急扫描。
 
 © 2026 中国设施农业政策数据库 · 网站版本 V4.1 · 后台自动化版本 V5.0（全国政策地图版）
 
