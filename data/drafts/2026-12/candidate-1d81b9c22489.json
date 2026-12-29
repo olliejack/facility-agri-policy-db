@@ -4,8 +4,8 @@
   "status": "draft_fetched",
   "reviewStatus": "pending_review",
   "firstSeenAt": "2026-12-20 20:43",
-  "lastSeenAt": "2026-12-20 21:42:53",
-  "fetchedAt": "2026-12-20 21:42:53",
+  "lastSeenAt": "2026-12-29 09:19:09",
+  "fetchedAt": "2026-12-29 09:19:09",
   "source": {
     "sourceId": "yn-xzgfx",
     "sourceName": "云南省自然资源厅 · 行政规范性文件",
@@ -52,7 +52,7 @@
     "wordCount": 4188,
     "bodyChars": 4188,
     "bodyMethod": "container",
-    "htmlHash": "ed98dd3e3347e2f16be35aeb0515e780b851d6d1a26212722422d3a9f9c772ac",
+    "htmlHash": "057f3b4b868277f11b918fc35cd3929b96e4116284f19b7df916128508ad921d",
     "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
     "rawBodyPath": "1d81b9c22489/page.txt",
     "bodyExcerpt": "各州、市自然资源和规划局、农业农村局：\n为进一步规范设施农业用地管理，促进现代农业健康发展，根据《自然资源部 农业农村部关于设施农业用地管理有关问题的通知》（自然资规〔2019〕4号）精神和要求，结合云南实际，现就进一步改进设施农业用地管理有关问题通知如下：\n一、严格界定设施农业用地范围\n设施农业用地包括农业生产中直接用于作物种植和畜禽水产养殖的设施用地。\n（一）作物种植设施用地\n1.生产设施用地。直接用于作物种植（含工厂化作物栽培）和食用菌生产有钢架结构的玻璃或PC板连栋大棚、温室、以及符合“农村道路”标准的棚间道路等设施用地。\n2.辅助设施用地。直接服务于作物种植的看护房、检验检疫监测、疫病虫害防控设施，农机具存放、有机肥处理和自用种植原材料堆放等场所，以及与生产农产品直接关联的烘干晾晒、分拣包装、保鲜储藏、组织培养等设施用地。\n（二）畜禽水产养殖设施用地\n1.生产设施用地。直接用于畜禽和水产养殖的畜禽圈舍、养殖池、有机物处置、育种育苗设施、饲料存贮和配制、绿化隔离带、进排水渠道，符合“农村道路”标准的场区内通道等设施用地。\n2.辅助设施用地。与畜禽和水产养殖直接关联的粪污废弃物处置、检验检疫、疫情防治、洗消转运，水产养殖用水和尾水处理等设施用地。不包括屠宰和肉类加工场所等用地。\n二、引导设施农业用地科学选址\n（三）规划统筹。县级人民政府应充分依据乡（镇）国土空间规划和村庄规划，结合乡村振兴战略和农业产业发展，统筹布局，集中兴建农业辅助设施，节约集约用地。规划集中兴建的经营性农业辅助设施应当使用建设用地。\n（四）生态保护。设施农业用地选址应符合生态环境保护要求，不得在九大高原湖泊生态保护核心区、自然保护地核心区和国家规定的公共设施安全区等禁止区域布置设施农业用地，原已备案的设施农业用地应逐步退出。\n（五）耕地保护。设施农业可以使用一般耕地，不需落实占补平衡。种植设施可以",
@@ -159,7 +159,7 @@
     "model": "deepseek-chat",
     "status": "skipped_no_key",
     "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-20 21:42:57",
+    "attemptedAt": "2026-12-29 09:19:20",
     "result": null,
     "warnings": []
   },
@@ -189,6 +189,76 @@
     },
     {
       "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-22 09:17:21",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-22 09:17:25",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-23 09:14:07",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-23 09:14:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-24 09:02:19",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-24 09:02:23",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-26 10:07:52",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-26 10:07:59",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-27 12:06:05",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-27 12:06:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-28 09:12:47",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-28 09:12:53",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-29 09:19:09",
+      "event": "fetched",
+      "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-29 09:19:20",
       "event": "ai_skipped_no_key"
     }
   ]

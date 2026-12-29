@@ -4,8 +4,8 @@
   "status": "draft_fetched",
   "reviewStatus": "pending_review",
   "firstSeenAt": "2026-12-20 20:43",
-  "lastSeenAt": "2026-12-20 21:42:53",
-  "fetchedAt": "2026-12-20 21:42:53",
+  "lastSeenAt": "2026-12-29 09:19:04",
+  "fetchedAt": "2026-12-29 09:19:04",
   "source": {
     "sourceId": "sn-zcfg",
     "sourceName": "陕西省自然资源厅 · 政策文件",
@@ -71,7 +71,7 @@
     "model": "deepseek-chat",
     "status": "skipped_no_key",
     "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-20 21:42:57",
+    "attemptedAt": "2026-12-29 09:19:20",
     "result": null,
     "warnings": []
   },
@@ -101,6 +101,76 @@
     },
     {
       "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-22 09:17:21",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-22 09:17:25",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-23 09:14:07",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-23 09:14:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-24 09:02:18",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-24 09:02:23",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-26 10:07:50",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-26 10:07:59",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-27 12:06:04",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-27 12:06:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-28 09:12:45",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-28 09:12:53",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-29 09:19:04",
+      "event": "fetched",
+      "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-29 09:19:20",
       "event": "ai_skipped_no_key"
     }
   ]

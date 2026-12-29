@@ -4,8 +4,8 @@
   "status": "draft_fetched",
   "reviewStatus": "pending_review",
   "firstSeenAt": "2026-12-15 13:59",
-  "lastSeenAt": "2026-12-20 21:42:51",
-  "fetchedAt": "2026-12-20 21:42:51",
+  "lastSeenAt": "2026-12-29 09:19:01",
+  "fetchedAt": "2026-12-29 09:19:01",
   "source": {
     "sourceId": "js-nynct",
     "sourceName": "江苏省农业农村厅 · 首页",
@@ -36,7 +36,8 @@
     },
     "candidateStatus": "needs_manual_check",
     "statusReasons": [
-      "标题更像新闻/工作动态，非政策文件"
+      "标题更像新闻/工作动态，非政策文件",
+      "与其他候选疑似重复：d83db46d33d2(sameTitle)"
     ]
   },
   "page": {
@@ -70,7 +71,7 @@
     "model": "deepseek-chat",
     "status": "skipped_no_key",
     "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-20 21:42:57",
+    "attemptedAt": "2026-12-29 09:19:20",
     "result": null,
     "warnings": []
   },
@@ -100,6 +101,76 @@
     },
     {
       "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-22 09:17:19",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-22 09:17:25",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-23 09:14:05",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-23 09:14:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-24 09:02:17",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-24 09:02:23",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-26 10:07:48",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-26 10:07:59",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-27 12:06:03",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-27 12:06:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-28 09:12:45",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-28 09:12:53",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-29 09:19:01",
+      "event": "fetched",
+      "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-29 09:19:20",
       "event": "ai_skipped_no_key"
     }
   ]

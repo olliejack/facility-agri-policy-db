@@ -4,8 +4,8 @@
   "status": "draft_fetched",
   "reviewStatus": "pending_review",
   "firstSeenAt": "2026-12-20 20:43",
-  "lastSeenAt": "2026-12-20 21:42:53",
-  "fetchedAt": "2026-12-20 21:42:53",
+  "lastSeenAt": "2026-12-29 09:19:06",
+  "fetchedAt": "2026-12-29 09:19:06",
   "source": {
     "sourceId": "hen-fgwj",
     "sourceName": "河南省自然资源厅 · 法规文件",
@@ -51,7 +51,7 @@
     "wordCount": 1472,
     "bodyChars": 1472,
     "bodyMethod": "container",
-    "htmlHash": "7102d4b518c23af733cf6219a0ba95642b0f9923f0c01499d87819a0a4418a22",
+    "htmlHash": "83a195f197827483e263cb7359d480f84864685c801970786bca6432d9d8137b",
     "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
     "rawBodyPath": "a4ac37f60a2d/page.txt",
     "bodyExcerpt": "为支持我省现代设施种植业高质量发展，省自然资源、农业农村、林业等部门联合印发了《关于进一步做好设施种植业发展用地保障的通知》。该文件旨在精准解决设施种植业发展中的用地难题，为促进农民增收、推进乡村全面振兴提供坚实的土地要素保障。以下是本次政策的核心要点解读：\n一、核心目标：明确设施种植业范围和用地规则\n政策的核心目标是厘清范围、明确政策、简化流程、强化监管。通过明确界定不同设施用地性质和管理方式，既为合规的设施种植业项目提供政策支持，保障其合理用地需求，又坚决守住“农地农用”的底线，防止耕地“非农化”。\n二、四大亮点解读\n1.清晰界定用地性质，解决“地类不清”的困惑\n明确范围：文件详细列出了什么是设施种植业用地，包括生产设施（如各类种植大棚温室及催芽室、养菌室等育种育苗设施）、附属设施（如农资农机具存放、水肥一体化首部及农业四情监测、农产品质量检测等监测检测设施）和配套设施（如烘干晾晒场、保鲜库等）。\n分类管理：根据是否破坏耕作层，用地按不同地类管理：\n未破坏耕作层（包括使用透水可拆卸材料进行点线状铺装、宽度小于2米的通道等情形）：种植蔬菜、食用菌、草本瓜果，以及在国土调查工作中可按耕地认定的中药材和浅根系作物的，按耕地管理，无需办理设施农业用地手续，视同普通种植行为。\n破坏耕作层：对于破坏耕作层的生产设施用地（如工厂化种植）和附属、配套设施用地，按设施农用地管理，需办理设施农业用地手续。\n建设餐饮、住宿、加工厂等非农设施：按建设用地管理，必须依法办理建设用地审批，严禁以设施农业用地为名从事非农建设。\n2.实行分类精准保障，破解“用地难”问题\n优先使用：鼓励优先使用未利用地、低效闲置用地以及存量设施农业用地。\n简化流程：对于在耕地上建设但未破坏耕作层的项目（如种植蔬菜、食用菌的棚室），或者直接利用有合法用地手续的设施农用地、建设用地，无需办理设施农业用地手续，大大降低用地成",
@@ -80,7 +80,7 @@
     "model": "deepseek-chat",
     "status": "skipped_no_key",
     "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-20 21:42:57",
+    "attemptedAt": "2026-12-29 09:19:20",
     "result": null,
     "warnings": []
   },
@@ -110,6 +110,76 @@
     },
     {
       "at": "2026-12-20 21:42:57",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-22 09:17:21",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-22 09:17:25",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-23 09:14:07",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-23 09:14:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-24 09:02:18",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-24 09:02:23",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-26 10:07:51",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-26 10:07:59",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-27 12:06:05",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-27 12:06:12",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-28 09:12:46",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-28 09:12:53",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-29 09:19:06",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-29 09:19:20",
       "event": "ai_skipped_no_key"
     }
   ]
