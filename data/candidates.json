@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20 21:42",
+  "generatedAt": "2026-12-29 13:30",
   "configVersion": "2.0",
   "provinces": [
     "全国",
@@ -39,22 +39,21 @@
   ],
   "summary": {
     "sourcesTotal": 28,
-    "sourcesEnabled": 27,
-    "sourcesDisabled": 1,
-    "sourcesOk": 27,
-    "sourcesNoNew": 19,
+    "sourcesEnabled": 28,
+    "sourcesDisabled": 0,
+    "sourcesOk": 28,
+    "sourcesNoNew": 21,
     "sourcesFailed": 0,
     "sourcesBlocked": 0,
     "sourcesStructureChanged": 0,
-    "itemsTotal": 9,
-    "newItems": 4,
+    "itemsTotal": 8,
+    "newItems": 2,
     "possibleDuplicates": 1,
-    "inLibrary": 2,
+    "inLibrary": 3,
     "needsManualCheck": 2,
     "fetchFailed": 0,
     "carriedOver": 0,
-    "aborted": false,
-    "fetchedOk": 7
+    "aborted": false
   },
   "failedSources": [],
   "items": [
@@ -68,9 +67,9 @@
       "province": "江苏省",
       "level": "province",
       "columnType": "首页",
-      "publishedDate": "2026-12-15",
+      "publishedDate": "",
       "dateGuess": "2026-12-15",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施农业"
       ],
@@ -87,28 +86,14 @@
       },
       "status": "needs_manual_check",
       "statusReasons": [
-        "标题更像新闻/工作动态，非政策文件"
+        "标题更像新闻/工作动态，非政策文件",
+        "与其他候选疑似重复：f9837f4e28c7(sameTitle)"
       ],
       "duplicates": [],
       "firstSeenAt": "2026-12-20 20:35",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:51",
-        "httpStatus": 200,
-        "finalUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
-        "title": "全省现代设施农业建设推进会召开",
-        "publishDate": "2026-12-15",
-        "docNumber": "",
-        "bodyChars": 58,
-        "contentHash": "0c63d68ce60f472e59d4f7bf7bf0548e6edf47f066daf43c355f583fda8e1afe",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-d83db46d33d2.json",
-        "suspectedUpdate": false
-      },
+      "fetch": null,
       "possibleDuplicates": [
         {
           "id": "f9837f4e28c7",
@@ -127,9 +112,9 @@
       "province": "江苏省",
       "level": "province",
       "columnType": "首页",
-      "publishedDate": "2026-12-11",
+      "publishedDate": "",
       "dateGuess": "2026-12-11",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施农业"
       ],
@@ -146,87 +131,20 @@
       },
       "status": "needs_manual_check",
       "statusReasons": [
-        "标题更像新闻/工作动态，非政策文件"
+        "标题更像新闻/工作动态，非政策文件",
+        "与其他候选疑似重复：d83db46d33d2(sameTitle)"
       ],
       "duplicates": [],
       "firstSeenAt": "2026-12-15 13:59",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:51",
-        "httpStatus": 200,
-        "finalUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
-        "title": "全省现代设施农业建设推进会召开",
-        "publishDate": "2026-12-11",
-        "docNumber": "",
-        "bodyChars": 647,
-        "contentHash": "f2ac1c532b6913ff9f60a44f849f733956af7e318935e853f9b9297aa4ab1349",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-f9837f4e28c7.json",
-        "suspectedUpdate": false
-      },
+      "fetch": null,
       "possibleDuplicates": [
         {
           "id": "d83db46d33d2",
           "by": "sameTitle"
         }
       ],
-      "inLibrary": false
-    },
-    {
-      "id": "2b77f297df35",
-      "title": "设施农业应对强降雪天气指导意见",
-      "url": "https://nmt.nmg.gov.cn/xw/nmyw/202612/t20261207_2986971.html",
-      "sourceId": "nmg-nmt",
-      "sourceName": "内蒙古自治区农牧厅 · 首页",
-      "agency": "内蒙古自治区农牧厅",
-      "province": "内蒙古自治区",
-      "level": "province",
-      "columnType": "首页",
-      "publishedDate": "2026-12-05",
-      "dateGuess": "2026-12-07",
-      "publishDateSource": "meta:pubdate",
-      "keywords": [
-        "设施农业"
-      ],
-      "signals": {
-        "titleKeyword": [
-          "设施农业"
-        ],
-        "columnType": "首页",
-        "policyTitleLike": true,
-        "newsLike": false,
-        "docNumberInTitle": "",
-        "dateGuess": "2026-12-07",
-        "score": 3
-      },
-      "status": "new",
-      "statusReasons": [
-        "标题含政策文件特征词"
-      ],
-      "duplicates": [],
-      "firstSeenAt": "2026-12-15 13:59",
-      "lastSeenAt": "2026-12-20 21:42",
-      "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:52",
-        "httpStatus": 200,
-        "finalUrl": "https://nmt.nmg.gov.cn/xw/nmyw/202612/t20261207_2986971.html",
-        "title": "设施农业应对强降雪天气指导意见",
-        "publishDate": "2026-12-05",
-        "docNumber": "",
-        "bodyChars": 1143,
-        "contentHash": "a905886b67f8ee1ca9a58fdcad0dc0b2b8653b10dab599e5d5b76a187f6e7806",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-2b77f297df35.json",
-        "suspectedUpdate": false
-      },
       "inLibrary": false
     },
     {
@@ -239,9 +157,9 @@
       "province": "山东省",
       "level": "province",
       "columnType": "意见征集",
-      "publishedDate": "2026-11-30",
+      "publishedDate": "",
       "dateGuess": "2026-11-30",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施农用地"
       ],
@@ -263,24 +181,9 @@
       ],
       "duplicates": [],
       "firstSeenAt": "2026-12-15 14:04",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:52",
-        "httpStatus": 200,
-        "finalUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
-        "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
-        "publishDate": "2026-11-30",
-        "docNumber": "",
-        "bodyChars": 148,
-        "contentHash": "22a7fc55223da8017326763518d3789805e792b54c7c82ec5b86a627a0481343",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-cd3ba6e2b27c.json",
-        "suspectedUpdate": false
-      },
+      "fetch": null,
       "inLibrary": false
     },
     {
@@ -293,9 +196,9 @@
       "province": "陕西省",
       "level": "province",
       "columnType": "政策文件",
-      "publishedDate": "2026-11-02",
+      "publishedDate": "",
       "dateGuess": "2026-11-02",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施农用地"
       ],
@@ -310,32 +213,24 @@
         "dateGuess": "2026-11-02",
         "score": 4
       },
-      "status": "new",
+      "status": "already_in_library",
       "statusReasons": [
         "标题含政策文件特征词",
-        "来源栏目为政策文件"
+        "来源栏目为政策文件",
+        "与正式库已有记录重复：cn-2026-03(url)"
       ],
-      "duplicates": [],
+      "duplicates": [
+        {
+          "policyId": "cn-2026-03",
+          "by": "url",
+          "score": 1
+        }
+      ],
       "firstSeenAt": "2026-12-20 20:43",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:53",
-        "httpStatus": 200,
-        "finalUrl": "https://zrzyt.shaanxi.gov.cn/zcfg/zcjd/202611/t20261102_3709027.html",
-        "title": "自然资源部相关司局负责人解读《关于完善设施农用地管理的通知》",
-        "publishDate": "2026-11-02",
-        "docNumber": "",
-        "bodyChars": 4623,
-        "contentHash": "de8a1b8d3ab65b7a8fb59d80beebda8e3a58b5284551607fb8b252f8fdd30c1c",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-80c6840ea7f0.json",
-        "suspectedUpdate": false
-      },
-      "inLibrary": false
+      "fetch": null,
+      "inLibrary": true
     },
     {
       "id": "4e773f5723f5",
@@ -378,7 +273,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15 14:04",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
       "fetch": null,
       "inLibrary": true
@@ -393,9 +288,9 @@
       "province": "河南省",
       "level": "province",
       "columnType": "政策文件",
-      "publishedDate": "2025-11-12",
+      "publishedDate": "",
       "dateGuess": "2025-11-13",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施种植"
       ],
@@ -424,24 +319,9 @@
         }
       ],
       "firstSeenAt": "2026-12-20 20:43",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:42:53",
-        "httpStatus": 200,
-        "finalUrl": "https://dnr.henan.gov.cn:443/2025/11-13/3245103.html",
-        "title": "《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行） 》政策解读",
-        "publishDate": "2025-11-12",
-        "docNumber": "",
-        "bodyChars": 1472,
-        "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
-        "attachments": 0,
-        "attachmentsOk": 0,
-        "attachmentsTextOk": 0,
-        "draftPath": "data/drafts/2026-12/candidate-a4ac37f60a2d.json",
-        "suspectedUpdate": false
-      },
+      "fetch": null,
       "inLibrary": false
     },
     {
@@ -454,9 +334,9 @@
       "province": "云南省",
       "level": "province",
       "columnType": "政策文件",
-      "publishedDate": "2020-09-28",
+      "publishedDate": "",
       "dateGuess": "2020-09-28",
-      "publishDateSource": "meta:pubdate",
+      "publishDateSource": "url_guess",
       "keywords": [
         "设施农业",
         "设施农业用地"
@@ -480,24 +360,9 @@
       ],
       "duplicates": [],
       "firstSeenAt": "2026-12-20 20:43",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
-      "fetch": {
-        "ok": true,
-        "fetchedAt": "2026-12-20 21:44:53",
-        "httpStatus": 200,
-        "finalUrl": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/t20200928_3658667.html",
-        "title": "云南省自然资源厅 云南省农业农村厅关于进一步改进设施农业用地管理有关问题的通知",
-        "publishDate": "2020-09-28",
-        "docNumber": "云自然资规〔2020〕6号",
-        "bodyChars": 4188,
-        "contentHash": "23dbd4df5862bd65a8994ac64091e430be53af77b9d2bd26fe1d500aed6ac980",
-        "attachments": 5,
-        "attachmentsOk": 5,
-        "attachmentsTextOk": 4,
-        "draftPath": "../reports/sprint3/test-drafts/2026-12/candidate-1d81b9c22489.json",
-        "suspectedUpdate": false
-      },
+      "fetch": null,
       "inLibrary": false
     },
     {
@@ -540,11 +405,10 @@
         }
       ],
       "firstSeenAt": "2026-12-20 20:43",
-      "lastSeenAt": "2026-12-20 21:42",
+      "lastSeenAt": "2026-12-29 13:30",
       "carriedOver": false,
       "fetch": null,
       "inLibrary": true
     }
-  ],
-  "fetchedAt": "2026-12-20 21:44:57"
+  ]
 }
