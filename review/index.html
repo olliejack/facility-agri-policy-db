@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>政策草稿审核台 · 本地</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/review.css">
+</head>
+<body>
+<header class="rv-header">
+  <div class="rv-header-inner">
+    <div class="rv-brand">
+      <strong>政策草稿审核台</strong>
+      <span>本地工具 · 仅本机 127.0.0.1 可访问 · 不部署到公开网站</span>
+    </div>
+    <div class="rv-actions">
+      <button id="btn-validate" class="rv-btn">重新校验草稿</button>
+      <button id="btn-refresh" class="rv-btn">刷新列表</button>
+    </div>
+  </div>
+</header>
+
+<div class="rv-stats">
+  <div class="rv-stats-inner" id="stats"></div>
+</div>
+
+<main class="rv-main">
+  <aside class="rv-list" id="list"></aside>
+  <section class="rv-detail" id="detail">
+    <div class="rv-empty">从左侧选择一份草稿查看详情</div>
+  </section>
+</main>
+
+<div class="rv-log" id="log" hidden>
+  <div class="rv-log-head"><span>操作输出</span><button id="log-close" title="关闭">×</button></div>
+  <pre id="log-body"></pre>
+</div>
+
+<script src="/review.js"></script>
+</body>
+</html>
