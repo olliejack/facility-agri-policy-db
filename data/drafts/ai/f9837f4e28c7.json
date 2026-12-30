@@ -1,0 +1,115 @@
+{
+  "candidateId": "f9837f4e28c7",
+  "result": {
+    "title": "全省现代设施农业建设推进会召开",
+    "agency": "江苏省农业农村厅",
+    "docNumber": "无文号",
+    "publishDate": "2026-12-11",
+    "effectiveDate": "",
+    "expiryDate": "",
+    "level": "province",
+    "province": "江苏省",
+    "city": "",
+    "regionLabel": "江苏省",
+    "policyType": "工作动态",
+    "status": "工作部署",
+    "validity": "",
+    "summary": "江苏省农业农村厅在东台市召开全省现代设施农业建设推进会，总结交流发展经验、部署推动现代设施农业高质量发展，强调把握县域特色、绿色智能、质量品牌三个关键，加强政策支持和要素保障。该文为会议新闻，非政策文件。",
+    "keyPoints": [
+      {
+        "label": "会议基本情况",
+        "content": "12月10日省农业农村厅在东台市召开全省现代设施农业建设推进会，总结交流经验、再动员再部署。"
+      },
+      {
+        "label": "三个关键",
+        "content": "发展现代设施农业要把握好县域特色、绿色智能、质量品牌三个关键。"
+      },
+      {
+        "label": "重点任务保障",
+        "content": "围绕县域特色优势产业强化绿色低碳和数字智能技术集成，推动设施装备升级，加强政策支持和要素保障。"
+      },
+      {
+        "label": "近期重点工作",
+        "content": "对在田作物管理、农业安全生产、乡村振兴实绩考核、农业农村领域专项整治等近期重点工作进行强调部署。"
+      }
+    ],
+    "tags": [
+      "设施农业",
+      "江苏省",
+      "工作动态"
+    ],
+    "sourceUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+    "attachments": [],
+    "sourceType": "official_original",
+    "verificationStatus": "pending",
+    "evidence": {
+      "title": [
+        {
+          "quote": "12月10日，省农业农村厅在东台市召开全省现代设施农业建设推进会",
+          "location": "正文第1段",
+          "source": "page"
+        }
+      ],
+      "agency": [
+        {
+          "quote": "来源： 江苏省农业农村厅计划财务处",
+          "location": "正文末尾",
+          "source": "page"
+        }
+      ],
+      "docNumber": [],
+      "publishDate": [
+        {
+          "quote": "2026-12-11",
+          "location": "页面发布日期（meta:pubdate），草稿 page.publishDate",
+          "source": "page"
+        }
+      ],
+      "effectiveDate": [],
+      "expiryDate": [],
+      "status": [
+        {
+          "quote": "对推进现代设施农业高质量发展进行再动员、再部署。",
+          "location": "正文第1段（会议新闻）",
+          "source": "page"
+        }
+      ],
+      "validity": [],
+      "summary": [
+        {
+          "quote": "会议强调，发展现代设施农业要把握好县域特色、绿色智能、质量品牌三个关键。",
+          "location": "正文第4段",
+          "source": "page"
+        }
+      ],
+      "keyPoints": [
+        {
+          "quote": "总结交流现代设施农业发展经验，分析当前面临的形势任务，对推进现代设施农业高质量发展进行再动员、再部署。",
+          "location": "正文第1段",
+          "source": "page"
+        },
+        {
+          "quote": "发展现代设施农业要把握好县域特色、绿色智能、质量品牌三个关键。",
+          "location": "正文第4段",
+          "source": "page"
+        },
+        {
+          "quote": "要持续营造良好发展环境，加强政策支持和要素保障，进一步凝聚推进现代设施农业高质量发展的合力。",
+          "location": "正文第4段",
+          "source": "page"
+        },
+        {
+          "quote": "还对切实加强在田作物管理、抓实抓牢农业安全生产、协同做好乡村振兴战略实绩考核、有力有序推进农业农村领域专项整治等近期重点工作进行了强调部署。",
+          "location": "正文第5段",
+          "source": "page"
+        }
+      ]
+    },
+    "warnings": [
+      "本文为会议新闻（工作动态），非政策文件，建议拒绝。",
+      "会议日期为12月10日，页面发布日期为2026-12-11（meta:pubdate）；正文未载明文号、实施日期、有效期，validity 留空；status 暂按“工作部署”归类。",
+      "与 d83db46d33d2 同题（均为“全省现代设施农业建设推进会召开”），疑为同一会议的不同栏目发布，需人工比对。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+    ]
+  }
+}
