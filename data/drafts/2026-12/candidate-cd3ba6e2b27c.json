@@ -1,11 +1,11 @@
 {
   "schemaVersion": "draft-1.0",
   "candidateId": "cd3ba6e2b27c",
-  "status": "draft_fetched",
+  "status": "ai_extracted",
   "reviewStatus": "rejected",
   "firstSeenAt": "2026-12-15 14:04",
-  "lastSeenAt": "2026-12-29 12:50:05",
-  "fetchedAt": "2026-12-29 12:50:05",
+  "lastSeenAt": "2026-12-30 09:44:30",
+  "fetchedAt": "2026-12-30 09:44:30",
   "source": {
     "sourceId": "sd-yjzj",
     "sourceName": "山东省自然资源厅 · 意见征集",
@@ -67,20 +67,132 @@
     "未从页面或附件中识别到文号，需人工核对原文"
   ],
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "status": "skipped_no_key",
-    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-29 12:50:09",
-    "result": null,
-    "warnings": []
+    "provider": "workbuddy",
+    "model": "workbuddy-agent",
+    "status": "ok",
+    "attemptedAt": "2026-12-30 09:46:06",
+    "durationMs": 0,
+    "usage": null,
+    "result": {
+      "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+      "agency": "山东省自然资源厅",
+      "docNumber": "无文号",
+      "publishDate": "2026-11-30",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "山东省",
+      "city": "",
+      "regionLabel": "山东省",
+      "policyType": "意见征集",
+      "status": "工作部署",
+      "validity": "",
+      "summary": "山东省自然资源厅就《山东省设施农用地管理办法（征求意见稿）》公开征求意见情况作出说明：2026年10月12日至11月11日公示征求意见，收到修改意见或建议24条，采纳18条（含明确设施农用地概念、统一规范名称、厘清部门职责等），其他6条未采纳。",
+      "keyPoints": [
+        {
+          "label": "征求意见时间",
+          "content": "2026年10月12日至2026年11月11日向社会各界公示征求意见。"
+        },
+        {
+          "label": "意见采纳结果",
+          "content": "期间收到修改意见或建议24条，经逐条研究采纳18条，其他6条未采纳。"
+        },
+        {
+          "label": "采纳内容示例",
+          "content": "采纳“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议。"
+        }
+      ],
+      "tags": [
+        "设施农用地",
+        "征求意见",
+        "山东省"
+      ],
+      "sourceUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "pending",
+      "evidence": {
+        "title": [
+          {
+            "quote": "《山东省设施农用地管理办法（征求意见稿）》于2026年10月12日至2026年11月11日，向社会各界公示征求意见。",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ],
+        "agency": [
+          {
+            "quote": "山东省自然资源厅",
+            "location": "正文落款",
+            "source": "page"
+          }
+        ],
+        "docNumber": [],
+        "publishDate": [
+          {
+            "quote": "2026年11月30日",
+            "location": "正文落款",
+            "source": "page"
+          }
+        ],
+        "effectiveDate": [],
+        "expiryDate": [],
+        "status": [
+          {
+            "quote": "特此说明。",
+            "location": "正文第1段（意见征集及采纳情况说明）",
+            "source": "page"
+          }
+        ],
+        "validity": [],
+        "summary": [
+          {
+            "quote": "期间收到修改意见或建议24条，经逐条认真研究，采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ],
+        "keyPoints": [
+          {
+            "quote": "于2026年10月12日至2026年11月11日，向社会各界公示征求意见。",
+            "location": "正文第1段",
+            "source": "page"
+          },
+          {
+            "quote": "采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ]
+      },
+      "warnings": [
+        "本文为征求意见稿意见征集及采纳情况说明，非政策文件条文，建议拒绝。",
+        "无文号、无实施日期、无有效期，validity 留空；status 暂按“工作部署”归类。",
+        "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+        "关键字段 docNumber 缺少原文证据，需人工核对",
+        "关键字段 validity 为空，需人工核对原文补充",
+        "关键字段 validity 缺少原文证据，需人工核对"
+      ]
+    },
+    "warnings": [
+      "本文为征求意见稿意见征集及采纳情况说明，非政策文件条文，建议拒绝。",
+      "无文号、无实施日期、无有效期，validity 留空；status 暂按“工作部署”归类。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+      "关键字段 docNumber 缺少原文证据，需人工核对",
+      "关键字段 validity 为空，需人工核对原文补充",
+      "关键字段 validity 缺少原文证据，需人工核对"
+    ],
+    "meta": {
+      "legalEffectNote": "status / validity 为 WorkBuddy 抽取建议值，须人工核定；verificationStatus 强制为 pending，AI 不得设置为 verified",
+      "sourceNote": "由本地 WorkBuddy 自动化任务阅读草稿正文后按字段规范抽取，未调用外部 API；evidence.quote 已与草稿正文逐字比对，未命中项记入 warnings",
+      "bodyChars": 150
+    }
   },
   "validation": null,
   "review": {
     "status": "rejected",
     "reviewer": "头儿",
-    "reviewedAt": "2026-12-29 13:12:57",
-    "comment": "用户审核：征求意见稿意见征集说明，非政策文件，拒绝",
+    "reviewedAt": "2026-12-30 10:24:48",
+    "comment": "用户2026-12-30回复“全部按建议”：按清单建议拒绝",
     "verificationStatus": null,
     "policyId": null,
     "overrides": {},
@@ -189,6 +301,28 @@
     },
     {
       "at": "2026-12-29 13:12:57",
+      "event": "review_reject",
+      "reviewer": "头儿",
+      "status": "rejected"
+    },
+    {
+      "at": "2026-12-30 09:44:30",
+      "event": "fetched",
+      "contentHash": "22a7fc55223da8017326763518d3789805e792b54c7c82ec5b86a627a0481343",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-30 09:44:36",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-30 09:46:06",
+      "event": "ai_extracted",
+      "model": "workbuddy-agent",
+      "via": "apply-ai.js"
+    },
+    {
+      "at": "2026-12-30 10:24:48",
       "event": "review_reject",
       "reviewer": "头儿",
       "status": "rejected"

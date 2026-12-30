@@ -1,0 +1,100 @@
+{
+  "candidateId": "cd3ba6e2b27c",
+  "result": {
+    "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+    "agency": "山东省自然资源厅",
+    "docNumber": "无文号",
+    "publishDate": "2026-11-30",
+    "effectiveDate": "",
+    "expiryDate": "",
+    "level": "province",
+    "province": "山东省",
+    "city": "",
+    "regionLabel": "山东省",
+    "policyType": "意见征集",
+    "status": "工作部署",
+    "validity": "",
+    "summary": "山东省自然资源厅就《山东省设施农用地管理办法（征求意见稿）》公开征求意见情况作出说明：2026年10月12日至11月11日公示征求意见，收到修改意见或建议24条，采纳18条（含明确设施农用地概念、统一规范名称、厘清部门职责等），其他6条未采纳。",
+    "keyPoints": [
+      {
+        "label": "征求意见时间",
+        "content": "2026年10月12日至2026年11月11日向社会各界公示征求意见。"
+      },
+      {
+        "label": "意见采纳结果",
+        "content": "期间收到修改意见或建议24条，经逐条研究采纳18条，其他6条未采纳。"
+      },
+      {
+        "label": "采纳内容示例",
+        "content": "采纳“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议。"
+      }
+    ],
+    "tags": [
+      "设施农用地",
+      "征求意见",
+      "山东省"
+    ],
+    "sourceUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+    "attachments": [],
+    "sourceType": "official_original",
+    "verificationStatus": "pending",
+    "evidence": {
+      "title": [
+        {
+          "quote": "《山东省设施农用地管理办法（征求意见稿）》于2026年10月12日至2026年11月11日，向社会各界公示征求意见。",
+          "location": "正文第1段",
+          "source": "page"
+        }
+      ],
+      "agency": [
+        {
+          "quote": "山东省自然资源厅",
+          "location": "正文落款",
+          "source": "page"
+        }
+      ],
+      "docNumber": [],
+      "publishDate": [
+        {
+          "quote": "2026年11月30日",
+          "location": "正文落款",
+          "source": "page"
+        }
+      ],
+      "effectiveDate": [],
+      "expiryDate": [],
+      "status": [
+        {
+          "quote": "特此说明。",
+          "location": "正文第1段（意见征集及采纳情况说明）",
+          "source": "page"
+        }
+      ],
+      "validity": [],
+      "summary": [
+        {
+          "quote": "期间收到修改意见或建议24条，经逐条认真研究，采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。",
+          "location": "正文第1段",
+          "source": "page"
+        }
+      ],
+      "keyPoints": [
+        {
+          "quote": "于2026年10月12日至2026年11月11日，向社会各界公示征求意见。",
+          "location": "正文第1段",
+          "source": "page"
+        },
+        {
+          "quote": "采纳了“明确设施农用地概念、统一规范名称、厘清部门职责”等18条建议，其他6条未采纳。",
+          "location": "正文第1段",
+          "source": "page"
+        }
+      ]
+    },
+    "warnings": [
+      "本文为征求意见稿意见征集及采纳情况说明，非政策文件条文，建议拒绝。",
+      "无文号、无实施日期、无有效期，validity 留空；status 暂按“工作部署”归类。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "draft-1.0",
   "candidateId": "2b77f297df35",
-  "status": "draft_fetched",
+  "status": "ai_extracted",
   "reviewStatus": "rejected",
   "firstSeenAt": "2026-12-15 13:59",
   "lastSeenAt": "2026-12-24 09:02:18",
@@ -66,20 +66,160 @@
     "未从页面或附件中识别到文号，需人工核对原文"
   ],
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "status": "skipped_no_key",
-    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-29 12:50:09",
-    "result": null,
-    "warnings": []
+    "provider": "workbuddy",
+    "model": "workbuddy-agent",
+    "status": "ok",
+    "attemptedAt": "2026-12-30 09:46:06",
+    "durationMs": 0,
+    "usage": null,
+    "result": {
+      "title": "设施农业应对强降雪天气指导意见",
+      "agency": "内蒙古自治区农牧业技术推广中心",
+      "docNumber": "无文号（技术指导意见）",
+      "publishDate": "2026-12-05",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "内蒙古自治区",
+      "city": "",
+      "regionLabel": "内蒙古自治区",
+      "policyType": "技术指导",
+      "status": "工作部署",
+      "validity": "",
+      "summary": "内蒙古自治区农牧业技术推广中心针对强降雪降温天气，从排查加固、加强保温、及时清雪、保光补温、分段揭被、分类补救等方面提出设施农业防灾减灾技术措施，目的是减轻积雪压棚和低温冻害风险，保障棚室骨架和作物安全。",
+      "keyPoints": [
+        {
+          "label": "排查加固保温",
+          "content": "全面排查棚室骨架、压膜线及墙体状况，跨度较大或骨架老化变形时增设临时立柱；加强保温，出入口增设缓冲间或厚棉门帘。"
+        },
+        {
+          "label": "及时清雪与卷被",
+          "content": "边下边清，优先清除前屋面和后坡积雪；强降雪期间不宜放下保温棉被，应保持卷起状态；有坍塌风险时果断划破棚膜保住骨架。"
+        },
+        {
+          "label": "分段揭被",
+          "content": "大雪过后采用“三段式揭被法”，让作物逐步适应光照，严禁久阴乍晴一次性全部揭开。"
+        },
+        {
+          "label": "增温补光补救",
+          "content": "棚温临近临界低温时及时启用热风炉、电热风机、增温块人工增温；寡照天气每天补光4至8小时。"
+        }
+      ],
+      "tags": [
+        "设施农业",
+        "防灾减灾",
+        "强降雪",
+        "内蒙古自治区"
+      ],
+      "sourceUrl": "https://nmt.nmg.gov.cn/xw/nmyw/202612/t20261207_2986971.html",
+      "attachments": [],
+      "sourceType": "official_original",
+      "verificationStatus": "pending",
+      "evidence": {
+        "title": [
+          {
+            "quote": "设施农业应对强降雪天气指导意见",
+            "location": "页面标题（meta_article_title）",
+            "source": "page"
+          }
+        ],
+        "agency": [
+          {
+            "quote": "内蒙古自治区农牧业技术推广中心结合我区设施农业生产实际，制定本指导意见。",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ],
+        "docNumber": [],
+        "publishDate": [
+          {
+            "quote": "2026-12-05",
+            "location": "页面发布日期（meta:pubdate），草稿 page.publishDate",
+            "source": "page"
+          }
+        ],
+        "effectiveDate": [],
+        "expiryDate": [],
+        "status": [
+          {
+            "quote": "为科学有序做好防范应对工作，最大限度减轻灾害损失，切实保障设施农业生产安全，内蒙古自治区农牧业技术推广中心结合我区设施农业生产实际，制定本指导意见。",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ],
+        "validity": [
+          {
+            "quote": "受较强冷空气影响，我区将出现一轮强降雪天气。",
+            "location": "正文第1段（针对本轮天气的应急技术指导）",
+            "source": "page"
+          }
+        ],
+        "summary": [
+          {
+            "quote": "一要排查加固。全面排查棚室骨架、立柱、连接点、压膜线及墙体状况",
+            "location": "正文一、排查加固，加强保温",
+            "source": "page"
+          },
+          {
+            "quote": "应采用“三段式揭被法”",
+            "location": "正文三、分段揭被，分类补救",
+            "source": "page"
+          }
+        ],
+        "keyPoints": [
+          {
+            "quote": "及时增设临时立柱或支架，增强承压能力",
+            "location": "正文一、一要排查加固",
+            "source": "page"
+          },
+          {
+            "quote": "优先清除前屋面和后坡积雪。",
+            "location": "正文二、一要及时清雪",
+            "source": "page"
+          },
+          {
+            "quote": "严禁久阴乍晴一次性全部揭开。",
+            "location": "正文三、一要分段揭被",
+            "source": "page"
+          },
+          {
+            "quote": "寡照天气每天补光4至8小时，但不宜连续多日全天补光",
+            "location": "正文三、三要增温补光",
+            "source": "page"
+          }
+        ]
+      },
+      "warnings": [
+        "本文为设施农业防灾减灾技术指导意见（工作部署类），非设施农业用地政策文件，建议拒绝。",
+        "发布机关为内蒙古自治区农牧业技术推广中心（信息来源：内蒙古自治区农牧业技术推广中心经济作物技术处），页面发布栏目为内蒙古自治区农牧厅首页。",
+        "发布日期取自页面元数据（2026-12-05），正文未载明发布日期；正文未载明文号、实施日期、有效期，validity 无法从原文判定，留空。",
+        "本文为历史残留草稿（12月上旬抓取），本次未在当日候选清单中。",
+        "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+        "关键字段 docNumber 缺少原文证据，需人工核对"
+      ]
+    },
+    "warnings": [
+      "本文为设施农业防灾减灾技术指导意见（工作部署类），非设施农业用地政策文件，建议拒绝。",
+      "发布机关为内蒙古自治区农牧业技术推广中心（信息来源：内蒙古自治区农牧业技术推广中心经济作物技术处），页面发布栏目为内蒙古自治区农牧厅首页。",
+      "发布日期取自页面元数据（2026-12-05），正文未载明发布日期；正文未载明文号、实施日期、有效期，validity 无法从原文判定，留空。",
+      "本文为历史残留草稿（12月上旬抓取），本次未在当日候选清单中。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+      "关键字段 docNumber 缺少原文证据，需人工核对",
+      "字段 title 的证据引文未在草稿正文逐字命中（可能来自附件或经改写），需人工核对：设施农业应对强降雪天气指导意见",
+      "字段 publishDate 的证据引文未在草稿正文逐字命中（可能来自附件或经改写），需人工核对：2026-12-05"
+    ],
+    "meta": {
+      "legalEffectNote": "status / validity 为 WorkBuddy 抽取建议值，须人工核定；verificationStatus 强制为 pending，AI 不得设置为 verified",
+      "sourceNote": "由本地 WorkBuddy 自动化任务阅读草稿正文后按字段规范抽取，未调用外部 API；evidence.quote 已与草稿正文逐字比对，未命中项记入 warnings",
+      "bodyChars": 1151
+    }
   },
   "validation": null,
   "review": {
     "status": "rejected",
     "reviewer": "头儿",
-    "reviewedAt": "2026-12-29 13:12:57",
-    "comment": "用户审核：技术指导意见（工作部署），非用地政策，拒绝",
+    "reviewedAt": "2026-12-30 10:24:48",
+    "comment": "用户2026-12-30回复“全部按建议”：按清单建议拒绝",
     "verificationStatus": null,
     "policyId": null,
     "overrides": {},
@@ -158,6 +298,22 @@
     },
     {
       "at": "2026-12-29 13:12:57",
+      "event": "review_reject",
+      "reviewer": "头儿",
+      "status": "rejected"
+    },
+    {
+      "at": "2026-12-30 09:44:36",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-30 09:46:06",
+      "event": "ai_extracted",
+      "model": "workbuddy-agent",
+      "via": "apply-ai.js"
+    },
+    {
+      "at": "2026-12-30 10:24:48",
       "event": "review_reject",
       "reviewer": "头儿",
       "status": "rejected"

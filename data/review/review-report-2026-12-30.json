@@ -1,0 +1,568 @@
+{
+  "generatedAt": "2026-12-30 10:24:51",
+  "date": "2026-12-30",
+  "offline": false,
+  "summary": {
+    "total": 7,
+    "passed": 5,
+    "blocked": 2,
+    "suspectedUpdates": 1,
+    "possibleDuplicates": 1,
+    "aiStatus": {
+      "ok": 6,
+      "skipped_no_key": 1
+    }
+  },
+  "sourceHealthAlert": "",
+  "items": [
+    {
+      "candidateId": "1d81b9c22489",
+      "title": "云南省自然资源厅 云南省农业农村厅关于进一步改进设施农业用地管理有关问题的通知",
+      "sourceUrl": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/t20200928_3658667.html",
+      "sourceName": "云南省自然资源厅 · 行政规范性文件",
+      "province": "云南省",
+      "draftPath": "data/drafts/2026-12/candidate-1d81b9c22489.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "正式文件",
+        "validity": "",
+        "docNumber": "无文号（原文字面有局部缺失，待全文核对）",
+        "publishDate": "2020-09-28",
+        "verificationStatus": "pending"
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "正文未载明文号；页面元数据中的“云国土资〔2016〕174号”系被废止旧文件文号，已忽略。本文件文号需人工核对原件。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "正文未载明具体实施日期，effectiveDate 留空，expiryDate 无法确定，validity 留空；正文载明“本《通知》有效期为5年”，落款日期“2020年9月10日”，按此推算有效期约至2025年9月，可能已到期（expired），具体到期日与当前效力需人工确认后补填 expiryDate 并核定 validity。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "附件“下载文字版”（.doc 旧格式）与“下载图片版”（PDF 无文字层）无法自动解析文字，需人工核验；附件1-3（docx）文字已解析。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "库内另有云南省现行文件 yunnan-2025-01（云自然资〔2025〕172号，2025-10-16，effective），本文件为2020年旧文件，未检出明确废止关系，需人工核对是否已被替代。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "evidence 中 status / validity 的引文仅间接证明正式通知性质与5年有效期，属推断性依据，需人工复核。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "ATTACHMENT_TEXT_UNPARSED",
+          "message": "附件无法自动解析（doc_legacy_format_unsupported），需人工核验：下载文字版"
+        },
+        {
+          "level": "manual",
+          "code": "ATTACHMENT_TEXT_UNPARSED",
+          "message": "附件无法自动解析（pdf_no_text_layer），需人工核验：下载图片版"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_QUOTE_NOT_FOUND",
+          "message": "字段 publishDate 的证据引文未在已存正文中逐字命中（可能来自附件或经改写），需人工核对：2020年9月28日"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "附件需人工核验：下载文字版（doc_legacy_format_unsupported）"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "附件需人工核验：下载图片版（pdf_no_text_layer）"
+        }
+      ],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "2b77f297df35",
+      "title": "设施农业应对强降雪天气指导意见",
+      "sourceUrl": "https://nmt.nmg.gov.cn/xw/nmyw/202612/t20261207_2986971.html",
+      "sourceName": "内蒙古自治区农牧厅 · 首页",
+      "province": "内蒙古自治区",
+      "draftPath": "data/drafts/2026-12/candidate-2b77f297df35.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "工作部署",
+        "validity": "",
+        "docNumber": "无文号（技术指导意见）",
+        "publishDate": "2026-12-05",
+        "verificationStatus": "pending"
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "本文为设施农业防灾减灾技术指导意见（工作部署类），非设施农业用地政策文件，建议拒绝。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "发布机关为内蒙古自治区农牧业技术推广中心（信息来源：内蒙古自治区农牧业技术推广中心经济作物技术处），页面发布栏目为内蒙古自治区农牧厅首页。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "发布日期取自页面元数据（2026-12-05），正文未载明发布日期；正文未载明文号、实施日期、有效期，validity 无法从原文判定，留空。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "本文为历史残留草稿（12月上旬抓取），本次未在当日候选清单中。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 expiryDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "未从页面或附件中识别到文号，需人工核对原文"
+        }
+      ],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "80c6840ea7f0",
+      "title": "自然资源部相关司局负责人解读《关于完善设施农用地管理的通知》",
+      "sourceUrl": "https://zrzyt.shaanxi.gov.cn/zcfg/zcjd/202611/t20261102_3709027.html",
+      "sourceName": "陕西省自然资源厅 · 政策文件",
+      "province": "陕西省",
+      "draftPath": "data/drafts/2026-12/candidate-80c6840ea7f0.json",
+      "aiStatus": "skipped_no_key",
+      "aiMessage": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
+      "fields": {
+        "status": "",
+        "validity": "",
+        "docNumber": "",
+        "publishDate": "",
+        "verificationStatus": ""
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "AI_NOT_READY",
+          "message": "AI 抽取未完成（状态 skipped_no_key），草稿不得进入可发布队列：未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行"
+        }
+      ],
+      "warnings": [],
+      "manual": [],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "a4ac37f60a2d",
+      "title": "《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行） 》政策解读",
+      "sourceUrl": "https://dnr.henan.gov.cn/2025/11-13/3245103.html",
+      "sourceName": "河南省自然资源厅 · 法规文件",
+      "province": "河南省",
+      "draftPath": "data/drafts/2026-12/candidate-a4ac37f60a2d.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "转载解读",
+        "validity": "effective",
+        "docNumber": "无文号（政策解读，页面未载明文号）",
+        "publishDate": "2025-11-12",
+        "verificationStatus": "pending"
+      },
+      "errors": [
+        {
+          "level": "error",
+          "code": "DUPLICATE_IN_LIBRARY",
+          "message": "与正式库记录重复：henan-2025-01(similarTitle)、ha-2025-01(url)"
+        }
+      ],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "SUSPECTED_UPDATE",
+          "message": "正文 Hash 与库内记录或历史版本不一致，进入「疑似政策更新」队列，不自动覆盖旧记录"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "本文为政策解读，非正式文件条文；对应的正式文件 henan-2025-01（豫自然资规〔2025〕12号）已在库内，本页URL（3245103）与库内正式文件URL（3245100）不同。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "agency 取页面来源机关“河南省自然资源厅”（页面未署解读发布机关）；解读所涉三部门联合发文见正文第1段。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "发布日期取自页面元数据（2025-11-12），正文未载明发布日期；页面URL路径日期为2025-11-13。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "正文未载明文号、实施日期、有效期；validity 按现行有效文件对应的解读填 effective，需人工核对。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 expiryDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "未从页面或附件中识别到文号，需人工核对原文"
+        }
+      ],
+      "suspectedUpdate": true,
+      "dupMatches": [
+        {
+          "policyId": "henan-2025-01",
+          "by": "similarTitle",
+          "score": 0.96
+        },
+        {
+          "policyId": "ha-2025-01",
+          "by": "url",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "cd3ba6e2b27c",
+      "title": "《山东省设施农用地管理办法（征求意见稿）》意见征集及采纳情况说明",
+      "sourceUrl": "http://dnr.shandong.gov.cn/online_30077/yjzj/202611/t20261130_5041151.html",
+      "sourceName": "山东省自然资源厅 · 意见征集",
+      "province": "山东省",
+      "draftPath": "data/drafts/2026-12/candidate-cd3ba6e2b27c.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "工作部署",
+        "validity": "",
+        "docNumber": "无文号",
+        "publishDate": "2026-11-30",
+        "verificationStatus": "pending"
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "本文为征求意见稿意见征集及采纳情况说明，非政策文件条文，建议拒绝。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "无文号、无实施日期、无有效期，validity 留空；status 暂按“工作部署”归类。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 为空，需人工核对原文补充"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 expiryDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 validity 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "未从页面或附件中识别到文号，需人工核对原文"
+        }
+      ],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "d83db46d33d2",
+      "title": "全省现代设施农业建设推进会召开",
+      "sourceUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/15/art_12590_11874999.html",
+      "sourceName": "江苏省农业农村厅 · 首页",
+      "province": "江苏省",
+      "draftPath": "data/drafts/2026-12/candidate-d83db46d33d2.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "工作部署",
+        "validity": "",
+        "docNumber": "无文号",
+        "publishDate": "2026-12-15",
+        "verificationStatus": "pending"
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "页面正文仅58字，未获取实质内容（可能为脚本渲染或视频页），未识别到任何政策条款，建议拒绝或人工浏览器核验原文。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "标题为会议新闻，属工作动态类报道，建议拒绝。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "与 f9837f4e28c7 同题（均为“全省现代设施农业建设推进会召开”），疑为同一会议的不同栏目转载，需人工比对。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "无文号、无实施日期、无有效期，validity 留空；status 暂按“工作部署”归类。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 为空，需人工核对原文补充"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 expiryDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 validity 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "页面正文抽取仅 58 字（可能为脚本渲染、视频页或正文位于附件），需人工核验原文"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "未从页面或附件中识别到文号，需人工核对原文"
+        }
+      ],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    },
+    {
+      "candidateId": "f9837f4e28c7",
+      "title": "全省现代设施农业建设推进会召开",
+      "sourceUrl": "https://nynct.jiangsu.gov.cn/art/2026/12/11/art_12433_11873455.html",
+      "sourceName": "江苏省农业农村厅 · 首页",
+      "province": "江苏省",
+      "draftPath": "data/drafts/2026-12/candidate-f9837f4e28c7.json",
+      "aiStatus": "ok",
+      "aiMessage": "",
+      "fields": {
+        "status": "工作部署",
+        "validity": "",
+        "docNumber": "无文号",
+        "publishDate": "2026-12-11",
+        "verificationStatus": "pending"
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "本文为会议新闻（工作动态），非政策文件，建议拒绝。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "会议日期为12月10日，页面发布日期为2026-12-11（meta:pubdate）；正文未载明文号、实施日期、有效期，validity 留空；status 暂按“工作部署”归类。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "与 d83db46d33d2 同题（均为“全省现代设施农业建设推进会召开”），疑为同一会议的不同栏目发布，需人工比对。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 为空，需人工核对原文补充"
+        },
+        {
+          "level": "warning",
+          "code": "AI_WARNING",
+          "message": "关键字段 validity 缺少原文证据，需人工核对"
+        }
+      ],
+      "manual": [
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 docNumber 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 effectiveDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 expiryDate 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "EVIDENCE_MISSING",
+          "message": "字段 validity 缺少原文证据，需人工核对"
+        },
+        {
+          "level": "manual",
+          "code": "DRAFT_RISK",
+          "message": "未从页面或附件中识别到文号，需人工核对原文"
+        }
+      ],
+      "suspectedUpdate": false,
+      "dupMatches": []
+    }
+  ]
+}

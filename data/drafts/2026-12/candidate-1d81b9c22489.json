@@ -1,11 +1,11 @@
 {
   "schemaVersion": "draft-1.0",
   "candidateId": "1d81b9c22489",
-  "status": "draft_fetched",
+  "status": "ai_extracted",
   "reviewStatus": "rejected",
   "firstSeenAt": "2026-12-20 20:43",
-  "lastSeenAt": "2026-12-29 12:50:06",
-  "fetchedAt": "2026-12-29 12:50:06",
+  "lastSeenAt": "2026-12-30 09:44:31",
+  "fetchedAt": "2026-12-30 09:44:31",
   "source": {
     "sourceId": "yn-xzgfx",
     "sourceName": "云南省自然资源厅 · 行政规范性文件",
@@ -153,24 +153,206 @@
   },
   "risks": [
     "附件需人工核验：下载文字版（doc_legacy_format_unsupported）",
-    "附件需人工核验：下载图片版（pdf_no_text_layer）",
-    "与上次抓取相比正文 Hash 已变化，已重置 AI 抽取结果，需重新审核"
+    "附件需人工核验：下载图片版（pdf_no_text_layer）"
   ],
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "status": "skipped_no_key",
-    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-29 12:50:09",
-    "result": null,
-    "warnings": []
+    "provider": "workbuddy",
+    "model": "workbuddy-agent",
+    "status": "ok",
+    "attemptedAt": "2026-12-30 09:46:06",
+    "durationMs": 0,
+    "usage": null,
+    "result": {
+      "title": "云南省自然资源厅 云南省农业农村厅关于进一步改进设施农业用地管理有关问题的通知",
+      "agency": "云南省自然资源厅、云南省农业农村厅",
+      "docNumber": "无文号（原文字面有局部缺失，待全文核对）",
+      "publishDate": "2020-09-28",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "云南省",
+      "city": "",
+      "regionLabel": "云南省",
+      "policyType": "用地管理",
+      "status": "正式文件",
+      "validity": "",
+      "summary": "云南省明确设施农业用地范围与选址要求，规定种植辅助设施不超过生产用地10%且最多15亩，养殖辅助设施不超过10%且最多20亩。实行乡镇备案、县级监管，使用永久基本农田须先踏勘补划。文件有效期5年，并同时废止云国土资〔2016〕174号。",
+      "keyPoints": [
+        {
+          "label": "辅助设施规模上限",
+          "content": "作物种植类辅助设施不超过种植生产用地规模的10%且最多15亩；畜禽水产养殖类不超过养殖生产用地规模的10%且最多20亩；利用非耕地或规模化生猪养殖的可适当扩大，最高不超过25亩。同一设施农业项目不得分拆备案。"
+        },
+        {
+          "label": "占用永久基本农田",
+          "content": "种植设施可使用永久基本农田，破坏耕作层的必须补划；养殖设施原则上不得使用，确实难以避让的不超过养殖设施总用地面积的5%、总面积最多不超过5亩。"
+        },
+        {
+          "label": "乡镇备案与时限",
+          "content": "实行乡（镇）人民政府备案制；用地协议签订后5个工作日内向乡镇备案，乡镇在完成备案后10个工作日内汇交县级自然资源主管部门，县级按月录入监管系统。"
+        },
+        {
+          "label": "看护房与多层养殖",
+          "content": "看护房单独设置的不超过15平方米、按单层建设；养殖设施在符合规划、建设安全和生物防疫要求前提下允许建设多层建筑。"
+        },
+        {
+          "label": "有效期与废止",
+          "content": "本《通知》有效期为5年，并同时废止《云南省设施农用地实施管理细则（试行）》（云国土资〔2016〕174号）。"
+        }
+      ],
+      "tags": [
+        "设施农业用地",
+        "云南省",
+        "辅助设施规模",
+        "永久基本农田",
+        "备案管理"
+      ],
+      "sourceUrl": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/t20200928_3658667.html",
+      "attachments": [
+        {
+          "name": "下载文字版",
+          "url": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/W020260901579395169884.doc"
+        },
+        {
+          "name": "下载图片版",
+          "url": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/W020260901579395694154.pdf"
+        },
+        {
+          "name": "1.设施农业用地范围与规模控制细化表",
+          "url": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/P020260901579397564696.docx"
+        },
+        {
+          "name": "2.设施农业用地备案表及要件资料清单",
+          "url": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/P020260901579397700183.docx"
+        },
+        {
+          "name": "3.设施农业用地使用永久基本农田踏勘意见及补划情况表",
+          "url": "https://dnr.yn.gov.cn/zwgk/zcwj/xzgfxwj/202009/P020260901579397841099.docx"
+        }
+      ],
+      "sourceType": "official_original",
+      "verificationStatus": "pending",
+      "evidence": {
+        "title": [
+          {
+            "quote": "云南省自然资源厅 云南省农业农村厅关于进一步改进设施农业用地管理有关问题的通知",
+            "location": "页面标题（meta_article_title）",
+            "source": "page"
+          }
+        ],
+        "agency": [
+          {
+            "quote": "云南省自然资源厅 云南省农业农村厅",
+            "location": "正文落款",
+            "source": "page"
+          }
+        ],
+        "docNumber": [],
+        "publishDate": [
+          {
+            "quote": "2020年9月28日",
+            "location": "页面发布日期（meta:pubdate），草稿 page.publishDate",
+            "source": "page"
+          }
+        ],
+        "effectiveDate": [],
+        "expiryDate": [
+          {
+            "quote": "本《通知》有效期为5年。",
+            "location": "正文第六部分（十六）",
+            "source": "page"
+          }
+        ],
+        "status": [
+          {
+            "quote": "各州、市自然资源和规划局、农业农村局：",
+            "location": "正文第1段（行文式正式通知）",
+            "source": "page"
+          }
+        ],
+        "validity": [
+          {
+            "quote": "本《通知》有效期为5年。",
+            "location": "正文第六部分（十六）",
+            "source": "page"
+          }
+        ],
+        "summary": [
+          {
+            "quote": "设施农业用地包括农业生产中直接用于作物种植和畜禽水产养殖的设施用地。",
+            "location": "正文一、严格界定设施农业用地范围",
+            "source": "page"
+          },
+          {
+            "quote": "作物种植类辅助设施用地规模控制在种植生产用地规模的10%以内，最多不得超过15亩；",
+            "location": "正文三（六）",
+            "source": "page"
+          },
+          {
+            "quote": "本《通知》有效期为5年。",
+            "location": "正文第六部分（十六）",
+            "source": "page"
+          }
+        ],
+        "keyPoints": [
+          {
+            "quote": "利用非耕地建设种植类或养殖类辅助设施，以及规模化生猪养殖的，其用地规模可适当扩大，但最高不得超过25亩。同一设施农业项目用地不得分拆备案。",
+            "location": "正文三（六）",
+            "source": "page"
+          },
+          {
+            "quote": "种植设施可以使用永久基本农田，破坏耕地耕作层的必须补划。养殖设施原则上不得使用永久基本农田，对确实难以避让的，使用面积不得超过养殖设施总用地面积的5%，总面积最多不得超过5亩。",
+            "location": "正文二（五）",
+            "source": "page"
+          },
+          {
+            "quote": "不涉及使用永久基本农田的，设施农业经营者与农村集体经济组织或农户就用地事宜协商一致并签订用地协议后即可建设",
+            "location": "正文四（八）",
+            "source": "page"
+          },
+          {
+            "quote": "看护房单独设置的，应严格执行“大棚房”整治整改标准，其用地规模不得超过15平方米，按单层建设。",
+            "location": "正文三（七）",
+            "source": "page"
+          },
+          {
+            "quote": "本《通知》印发后，《云南省国土资源厅 云南省农业厅关于印发〈云南省设施农用地实施管理细则（试行）〉的通知》（云国土资〔2016〕174号）同时废止。",
+            "location": "正文第六部分（十六）",
+            "source": "page"
+          }
+        ]
+      },
+      "warnings": [
+        "正文未载明文号；页面元数据中的“云国土资〔2016〕174号”系被废止旧文件文号，已忽略。本文件文号需人工核对原件。",
+        "正文未载明具体实施日期，effectiveDate 留空，expiryDate 无法确定，validity 留空；正文载明“本《通知》有效期为5年”，落款日期“2020年9月10日”，按此推算有效期约至2025年9月，可能已到期（expired），具体到期日与当前效力需人工确认后补填 expiryDate 并核定 validity。",
+        "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+        "附件“下载文字版”（.doc 旧格式）与“下载图片版”（PDF 无文字层）无法自动解析文字，需人工核验；附件1-3（docx）文字已解析。",
+        "库内另有云南省现行文件 yunnan-2025-01（云自然资〔2025〕172号，2025-10-16，effective），本文件为2020年旧文件，未检出明确废止关系，需人工核对是否已被替代。",
+        "evidence 中 status / validity 的引文仅间接证明正式通知性质与5年有效期，属推断性依据，需人工复核。",
+        "关键字段 docNumber 缺少原文证据，需人工核对"
+      ]
+    },
+    "warnings": [
+      "正文未载明文号；页面元数据中的“云国土资〔2016〕174号”系被废止旧文件文号，已忽略。本文件文号需人工核对原件。",
+      "正文未载明具体实施日期，effectiveDate 留空，expiryDate 无法确定，validity 留空；正文载明“本《通知》有效期为5年”，落款日期“2020年9月10日”，按此推算有效期约至2025年9月，可能已到期（expired），具体到期日与当前效力需人工确认后补填 expiryDate 并核定 validity。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+      "附件“下载文字版”（.doc 旧格式）与“下载图片版”（PDF 无文字层）无法自动解析文字，需人工核验；附件1-3（docx）文字已解析。",
+      "库内另有云南省现行文件 yunnan-2025-01（云自然资〔2025〕172号，2025-10-16，effective），本文件为2020年旧文件，未检出明确废止关系，需人工核对是否已被替代。",
+      "evidence 中 status / validity 的引文仅间接证明正式通知性质与5年有效期，属推断性依据，需人工复核。",
+      "关键字段 docNumber 缺少原文证据，需人工核对",
+      "字段 publishDate 的证据引文未在草稿正文逐字命中（可能来自附件或经改写），需人工核对：2020年9月28日"
+    ],
+    "meta": {
+      "legalEffectNote": "status / validity 为 WorkBuddy 抽取建议值，须人工核定；verificationStatus 强制为 pending，AI 不得设置为 verified",
+      "sourceNote": "由本地 WorkBuddy 自动化任务阅读草稿正文后按字段规范抽取，未调用外部 API；evidence.quote 已与草稿正文逐字比对，未命中项记入 warnings",
+      "bodyChars": 6255
+    }
   },
   "validation": null,
   "review": {
     "status": "rejected",
     "reviewer": "头儿",
-    "reviewedAt": "2026-12-29 13:12:56",
-    "comment": "用户审核：2020 年旧文件，拒绝收录",
+    "reviewedAt": "2026-12-30 10:24:48",
+    "comment": "用户2026-12-30回复“全部按建议”：按清单建议拒绝",
     "verificationStatus": null,
     "policyId": null,
     "overrides": {},
@@ -279,6 +461,28 @@
     },
     {
       "at": "2026-12-29 13:12:56",
+      "event": "review_reject",
+      "reviewer": "头儿",
+      "status": "rejected"
+    },
+    {
+      "at": "2026-12-30 09:44:31",
+      "event": "fetched",
+      "contentHash": "4682f5eb3f490a008fbb948c95c1d1374d7ddabefce24c848a086bd431994bae",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-30 09:44:36",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-30 09:46:06",
+      "event": "ai_extracted",
+      "model": "workbuddy-agent",
+      "via": "apply-ai.js"
+    },
+    {
+      "at": "2026-12-30 10:24:48",
       "event": "review_reject",
       "reviewer": "头儿",
       "status": "rejected"

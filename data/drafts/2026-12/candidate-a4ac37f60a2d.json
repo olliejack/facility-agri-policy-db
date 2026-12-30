@@ -1,11 +1,11 @@
 {
   "schemaVersion": "draft-1.0",
   "candidateId": "a4ac37f60a2d",
-  "status": "draft_fetched",
-  "reviewStatus": "rejected",
+  "status": "promoted",
+  "reviewStatus": "approved",
   "firstSeenAt": "2026-12-20 20:43",
-  "lastSeenAt": "2026-12-29 12:50:05",
-  "fetchedAt": "2026-12-29 12:50:05",
+  "lastSeenAt": "2026-12-30 09:44:30",
+  "fetchedAt": "2026-12-30 09:44:30",
   "source": {
     "sourceId": "hen-fgwj",
     "sourceName": "河南省自然资源厅 · 法规文件",
@@ -76,24 +76,176 @@
     "未从页面或附件中识别到文号，需人工核对原文"
   ],
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "status": "skipped_no_key",
-    "message": "未配置 DEEPSEEK_API_KEY：候选与草稿已保留，等待人工处理或配置 Key 后重新运行",
-    "attemptedAt": "2026-12-29 12:50:09",
-    "result": null,
-    "warnings": []
+    "provider": "workbuddy",
+    "model": "workbuddy-agent",
+    "status": "ok",
+    "attemptedAt": "2026-12-30 09:46:06",
+    "durationMs": 0,
+    "usage": null,
+    "result": {
+      "title": "《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行） 》政策解读",
+      "agency": "河南省自然资源厅",
+      "docNumber": "无文号（政策解读，页面未载明文号）",
+      "publishDate": "2025-11-12",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "level": "province",
+      "province": "河南省",
+      "city": "",
+      "regionLabel": "河南省",
+      "policyType": "政策解读",
+      "status": "转载解读",
+      "validity": "effective",
+      "summary": "河南省自然资源厅发布对《关于进一步做好设施种植业发展用地保障的通知（试行）》的政策解读，围绕厘清范围、分类保障、规范备案和强化监管四大亮点展开。页面列明未破坏耕作层的设施种植视同普通种植，附属配套设施控制在项目总规模的10%以内、最多不超过30亩。本页为政策解读，正式文件见对应库内记录。",
+      "keyPoints": [
+        {
+          "label": "分类管理规则",
+          "content": "未破坏耕作层的种植蔬菜、食用菌、草本瓜果等按耕地管理，无需办理设施农业用地手续；破坏耕作层的生产及附属、配套设施按设施农用地管理；餐饮、住宿、加工厂等非农设施按建设用地管理。"
+        },
+        {
+          "label": "规模控制",
+          "content": "附属配套设施用地规模控制在项目总规模的10%以内，最多不超过30亩。"
+        },
+        {
+          "label": "联合踏勘审核",
+          "content": "乡镇政府牵头，县级自然资源、农业农村等部门联合现场勘查（涉及占用林地的并请县级林业部门参加），各部门并联审核，用地备案后及时“上图入库”。"
+        },
+        {
+          "label": "耕地保护要求",
+          "content": "严禁占用永久基本农田进行破坏耕作层的种植设施建设；使用一般耕地破坏耕作层的，需落实耕地占补平衡。"
+        },
+        {
+          "label": "宽严相济执法",
+          "content": "不得将合规的、未破坏耕作层的设施种植项目误判为违法占地；对情节轻微的优先采取教育、警示等非强制措施；对借设施农业之名搞“大棚房”的依法依规严肃查处。"
+        }
+      ],
+      "tags": [
+        "设施种植业",
+        "用地保障",
+        "政策解读",
+        "河南省"
+      ],
+      "sourceUrl": "https://dnr.henan.gov.cn/2025/11-13/3245103.html",
+      "attachments": [],
+      "sourceType": "official_repost",
+      "verificationStatus": "pending",
+      "evidence": {
+        "title": [
+          {
+            "quote": "《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用地保障的通知（试行） 》政策解读",
+            "location": "页面标题（meta_article_title）",
+            "source": "page"
+          }
+        ],
+        "agency": [
+          {
+            "quote": "省自然资源、农业农村、林业等部门联合印发了《关于进一步做好设施种植业发展用地保障的通知》。",
+            "location": "正文第1段（所解读文件发文部门）",
+            "source": "page"
+          }
+        ],
+        "docNumber": [],
+        "publishDate": [
+          {
+            "quote": "2025-11-12",
+            "location": "页面发布日期（meta:pubdate），草稿 page.publishDate",
+            "source": "page"
+          }
+        ],
+        "effectiveDate": [],
+        "expiryDate": [],
+        "status": [
+          {
+            "quote": "以下是本次政策的核心要点解读：",
+            "location": "正文第1段",
+            "source": "page"
+          }
+        ],
+        "validity": [
+          {
+            "quote": "以下是本次政策的核心要点解读：",
+            "location": "正文第1段（对试行文件的解读，未载明有效期）",
+            "source": "page"
+          }
+        ],
+        "summary": [
+          {
+            "quote": "政策的核心目标是厘清范围、明确政策、简化流程、强化监管。",
+            "location": "正文一、核心目标",
+            "source": "page"
+          },
+          {
+            "quote": "附属配套设施用地规模控制在项目总规模的10%以内，最多不超过30亩。",
+            "location": "正文二、3.规模控制",
+            "source": "page"
+          }
+        ],
+        "keyPoints": [
+          {
+            "quote": "建设餐饮、住宿、加工厂等非农设施：按建设用地管理，必须依法办理建设用地审批，严禁以设施农业用地为名从事非农建设。",
+            "location": "正文二、1.分类管理",
+            "source": "page"
+          },
+          {
+            "quote": "附属配套设施用地规模控制在项目总规模的10%以内，最多不超过30亩。",
+            "location": "正文二、3.规模控制",
+            "source": "page"
+          },
+          {
+            "quote": "各部门按职责并联审核，用地备案后及时“上图入库”，实现信息化动态监管，确保信息透明、可查询、可追溯。",
+            "location": "正文二、3.联合审核、上图入库",
+            "source": "page"
+          },
+          {
+            "quote": "明确严禁占用永久基本农田进行破坏耕作层的种植设施建设；使用一般耕地破坏耕作层的，需落实耕地占补平衡。",
+            "location": "正文二、2.严格保护",
+            "source": "page"
+          },
+          {
+            "quote": "对符合条件但手续不全、或情节轻微的违规行为，优先采取教育、警示等非强制措施，引导经营者主动纠正。",
+            "location": "正文二、4.柔性执法",
+            "source": "page"
+          }
+        ]
+      },
+      "warnings": [
+        "本文为政策解读，非正式文件条文；对应的正式文件 henan-2025-01（豫自然资规〔2025〕12号）已在库内，本页URL（3245103）与库内正式文件URL（3245100）不同。",
+        "agency 取页面来源机关“河南省自然资源厅”（页面未署解读发布机关）；解读所涉三部门联合发文见正文第1段。",
+        "发布日期取自页面元数据（2025-11-12），正文未载明发布日期；页面URL路径日期为2025-11-13。",
+        "正文未载明文号、实施日期、有效期；validity 按现行有效文件对应的解读填 effective，需人工核对。",
+        "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+        "关键字段 docNumber 缺少原文证据，需人工核对"
+      ]
+    },
+    "warnings": [
+      "本文为政策解读，非正式文件条文；对应的正式文件 henan-2025-01（豫自然资规〔2025〕12号）已在库内，本页URL（3245103）与库内正式文件URL（3245100）不同。",
+      "agency 取页面来源机关“河南省自然资源厅”（页面未署解读发布机关）；解读所涉三部门联合发文见正文第1段。",
+      "发布日期取自页面元数据（2025-11-12），正文未载明发布日期；页面URL路径日期为2025-11-13。",
+      "正文未载明文号、实施日期、有效期；validity 按现行有效文件对应的解读填 effective，需人工核对。",
+      "2026-12-29 用户审核记录为“拒绝”（草稿 review.status=rejected）。本次仍按待审核列出以便复核；如需维持拒绝，请勿在回复中将本编号列为“通过”。",
+      "关键字段 docNumber 缺少原文证据，需人工核对",
+      "字段 title 的证据引文未在草稿正文逐字命中（可能来自附件或经改写），需人工核对：《河南省自然资源厅 河南省农业农村厅 河南省林业局关于进一步做好设施种植业发展用",
+      "字段 publishDate 的证据引文未在草稿正文逐字命中（可能来自附件或经改写），需人工核对：2025-11-12"
+    ],
+    "meta": {
+      "legalEffectNote": "status / validity 为 WorkBuddy 抽取建议值，须人工核定；verificationStatus 强制为 pending，AI 不得设置为 verified",
+      "sourceNote": "由本地 WorkBuddy 自动化任务阅读草稿正文后按字段规范抽取，未调用外部 API；evidence.quote 已与草稿正文逐字比对，未命中项记入 warnings",
+      "bodyChars": 1500
+    }
   },
   "validation": null,
   "review": {
-    "status": "rejected",
+    "status": "approved",
     "reviewer": "头儿",
-    "reviewedAt": "2026-12-29 13:12:57",
-    "comment": "用户审核：政策解读，且与库内 henan-2025-01 疑似重复，拒绝",
-    "verificationStatus": null,
+    "reviewedAt": "2026-12-30 10:24:47",
+    "comment": "用户2026-12-30回复“全部按建议”：通过，按“转载解读”入库（对应正式文件 henan-2025-01 已在库），核验状态 pending",
+    "verificationStatus": "pending",
     "policyId": null,
+    "collectedDate": null,
     "overrides": {},
-    "checklist": null
+    "checklist": null,
+    "promotedPolicyId": "ha-2025-01",
+    "promotedAt": "2026-12-30 10:24:48"
   },
   "history": [
     {
@@ -201,6 +353,40 @@
       "event": "review_reject",
       "reviewer": "头儿",
       "status": "rejected"
+    },
+    {
+      "at": "2026-12-30 09:44:30",
+      "event": "fetched",
+      "contentHash": "58cef16af6a912e1d800ba133303b9d86796539a232367bae2f9464ca1a4b4d9",
+      "contentChanged": false
+    },
+    {
+      "at": "2026-12-30 09:44:36",
+      "event": "ai_skipped_no_key"
+    },
+    {
+      "at": "2026-12-30 09:46:06",
+      "event": "ai_extracted",
+      "model": "workbuddy-agent",
+      "via": "apply-ai.js"
+    },
+    {
+      "at": "2026-12-30 10:24:37",
+      "event": "review_reset",
+      "reviewer": "头儿",
+      "status": "pending_review"
+    },
+    {
+      "at": "2026-12-30 10:24:47",
+      "event": "review_approve",
+      "reviewer": "头儿",
+      "status": "approved"
+    },
+    {
+      "at": "2026-12-30 10:24:48",
+      "event": "promoted",
+      "policyId": "ha-2025-01",
+      "reviewer": "头儿"
     }
   ]
 }
