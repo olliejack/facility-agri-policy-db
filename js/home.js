@@ -55,7 +55,8 @@
     }).join('');
   }
 
-  /* ---------- 最新动态：最新发布 / 征求意见 / 政策变化 ---------- */
+  /* ---------- 最新动态：最新发布 / 征求意见 / 政策变化 / 最近收录 ---------- */
+  /* 政策变化：只列政策事件（修订、废止、失效），不含「本站收录」这类站点维护事件 */
   function eventList() {
     var events = [];
     state.policies.forEach(function (p) {
@@ -70,23 +71,28 @@
         });
       }
     });
-    /* 本站新收录：只列晚于首批批量入库日期（最早 collectedDate）的增量记录，避免把整批旧档当成新政策 */
-    var baseline = '';
-    state.policies.forEach(function (p) {
-      if (p.collectedDate && (!baseline || p.collectedDate < baseline)) baseline = p.collectedDate;
-    });
-    state.policies.forEach(function (p) {
-      if (!p.collectedDate || !baseline || p.collectedDate <= baseline) return;
-      events.push({
-        date: p.collectedDate, type: '本站收录', cls: 'collected', id: p.id,
-        region: p.regionLabel || p.province, title: p.title,
-        desc: '本站收录日期（非政策发布日期）；文件发布日期 ' + fmt(p.publishDate)
-      });
-    });
     events.sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date)) || String(a.id).localeCompare(String(b.id));
     });
     return events;
+  }
+
+  /* 最近收录：只列「发布后 30 天内即被本站收录」的新发布政策，补录的旧文件不算 */
+  function recentCollected() {
+    var DAY = 86400000;
+    function gapDays(p) {
+      if (!p.collectedDate || !p.publishDate) return Infinity;
+      var c = Date.parse(p.collectedDate + 'T00:00:00Z');
+      var d = Date.parse(p.publishDate + 'T00:00:00Z');
+      if (isNaN(c) || isNaN(d)) return Infinity;
+      return Math.round((c - d) / DAY);
+    }
+    return state.policies.filter(function (p) {
+      var g = gapDays(p);
+      return g >= 0 && g <= 30;
+    }).sort(function (a, b) {
+      return String(b.collectedDate).localeCompare(String(a.collectedDate)) || String(b.publishDate).localeCompare(String(a.publishDate)) || String(a.id).localeCompare(String(b.id));
+    });
   }
 
   function renderLatestTab(tab) {
@@ -128,6 +134,19 @@
         '</li>';
       }).join('') : '<li class="v4-empty">暂无征求意见稿</li>';
       if (note) note.textContent = '征求意见稿尚未生效，仅作政策趋势参考，不能作为审批或备案依据。';
+    } else if (tab === 'collected') {
+      var fresh = recentCollected().slice(0, 6);
+      html = fresh.length ? fresh.map(function (p) {
+        return '<li>' +
+          '<time datetime="' + esc(p.collectedDate) + '">' + fmt(p.collectedDate) + '</time>' +
+          '<div class="v4-latest-body">' +
+            '<div class="v4-latest-meta"><span class="v4-latest-prov">' + esc(p.regionLabel || p.province) + '</span>' +
+            '<span class="v4-latest-status v4-event-collected">发布 ' + fmt(p.publishDate) + '</span></div>' +
+            '<a class="v4-latest-title" href="detail.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' +
+          '</div>' +
+        '</li>';
+      }).join('') : '<li class="v4-empty">近期暂无新发布政策被收录</li>';
+      if (note) note.textContent = '左侧日期为本站收录日期；仅列发布日期与收录日期相差 30 天以内的新发布政策，补录的旧文件不在此展示。';
     } else {
       var events = eventList().slice(0, 6);
       html = events.length ? events.map(function (e) {
@@ -141,7 +160,7 @@
           '</div>' +
         '</li>';
       }).join('') : '<li class="v4-empty">暂无政策变化记录</li>';
-      if (note) note.textContent = '含政策修订、有效期届满/失效与本站新收录；「本站收录」为数据库录入日期，不是政策发布日期。';
+      if (note) note.textContent = '仅列政策修订、废止与有效期届满/失效，按政策事件日期倒序；不含本站收录日期（收录日期见各政策详情页）。';
     }
     box.innerHTML = '<ul class="v4-latest-list">' + html + '</ul>';
   }
